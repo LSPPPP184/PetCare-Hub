@@ -2,7 +2,6 @@ package com.petcare.domain.order;
 
 import com.petcare.domain.Order;
 
-/** State mặc định từ chối; từng trạng thái chỉ mở các hành động hợp lệ. */
 public abstract class AbstractOrderState implements OrderState {
     private InvalidStateTransitionException invalid(String action) {
         return new InvalidStateTransitionException("Không thể " + action + " đơn hàng ở trạng thái " + getLabel() + ".");

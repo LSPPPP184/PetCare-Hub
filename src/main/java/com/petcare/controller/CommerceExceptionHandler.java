@@ -11,7 +11,6 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-/** Chuyển lỗi nghiệp vụ thành flash, chỉ điều hướng đến các đường dẫn nội bộ cố định. */
 @org.springframework.core.annotation.Order(0)
 @ControllerAdvice(assignableTypes = {CartController.class, OrderController.class, StaffOrderController.class})
 public class CommerceExceptionHandler {

@@ -1,4 +1,4 @@
-# Giai đoạn 2 — Sản phẩm
+# Giai đoạn 2 - Sản phẩm
 
 ## Chạy
 

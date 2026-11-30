@@ -2,10 +2,6 @@ package com.petcare.domain.purchase;
 
 import com.petcare.domain.*;
 
-/**
- * Adapter thú cưng: xác nhận đánh dấu SOLD ngay; hủy đơn đã xác nhận trả AVAILABLE.
- * Đơn PENDING không giữ chỗ; trạng thái được kiểm tra lại dưới khóa tại confirm.
- */
 public final class PetPurchasePolicy extends TypedPurchasePolicy<Pet> {
     public PetPurchasePolicy() { super(Pet.class); }
     @Override protected void validateQuantity(Pet pet, int quantity) {

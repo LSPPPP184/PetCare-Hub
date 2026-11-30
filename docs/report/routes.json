@@ -1,0 +1,586 @@
+[
+  {
+    "method": "GET",
+    "path": "/appointments/services",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Chọn dịch vụ",
+    "source": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "handler": "services"
+  },
+  {
+    "method": "GET",
+    "path": "/appointments/slots",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Xem khung giờ",
+    "source": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "handler": "slots"
+  },
+  {
+    "method": "GET",
+    "path": "/appointments/confirm",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Form xác nhận và dự tính quyền lợi",
+    "source": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "handler": "confirm"
+  },
+  {
+    "method": "POST",
+    "path": "/appointments",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Đặt lịch",
+    "source": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "handler": "book"
+  },
+  {
+    "method": "GET",
+    "path": "/appointments",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Lịch hẹn của tôi",
+    "source": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "handler": "mine"
+  },
+  {
+    "method": "GET",
+    "path": "/appointments/{id}",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Chi tiết lịch",
+    "source": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "POST",
+    "path": "/appointments/{id}/cancel",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Hủy lịch theo mốc 2 giờ",
+    "source": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "handler": "cancel"
+  },
+  {
+    "method": "GET",
+    "path": "/login",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Đăng nhập",
+    "source": "src/main/java/com/petcare/controller/AuthController.java",
+    "handler": "login"
+  },
+  {
+    "method": "GET",
+    "path": "/register",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Đăng ký",
+    "source": "src/main/java/com/petcare/controller/AuthController.java",
+    "handler": "register"
+  },
+  {
+    "method": "POST",
+    "path": "/register",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Đăng ký",
+    "source": "src/main/java/com/petcare/controller/AuthController.java",
+    "handler": "register"
+  },
+  {
+    "method": "GET",
+    "path": "/cart",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Xem giỏ",
+    "source": "src/main/java/com/petcare/controller/CartController.java",
+    "handler": "cart"
+  },
+  {
+    "method": "POST",
+    "path": "/cart/items",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Thêm sản phẩm",
+    "source": "src/main/java/com/petcare/controller/CartController.java",
+    "handler": "add"
+  },
+  {
+    "method": "POST",
+    "path": "/cart/items/{id}/quantity",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Đổi số lượng theo ID sản phẩm",
+    "source": "src/main/java/com/petcare/controller/CartController.java",
+    "handler": "quantity"
+  },
+  {
+    "method": "POST",
+    "path": "/cart/items/{id}/remove",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Xóa sản phẩm khỏi giỏ",
+    "source": "src/main/java/com/petcare/controller/CartController.java",
+    "handler": "remove"
+  },
+  {
+    "method": "GET",
+    "path": "/checkout",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Form đặt hàng",
+    "source": "src/main/java/com/petcare/controller/CartController.java",
+    "handler": "checkout"
+  },
+  {
+    "method": "POST",
+    "path": "/checkout",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Chốt đơn từ giỏ",
+    "source": "src/main/java/com/petcare/controller/CartController.java",
+    "handler": "place"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/demo/health",
+    "role": "ADMIN",
+    "purpose": "Trang giả lập ngày sức khỏe; chỉ profile demo",
+    "source": "src/main/java/com/petcare/controller/DemoDateController.java",
+    "handler": "page"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/demo/health",
+    "role": "ADMIN",
+    "purpose": "Tiến ngày sức khỏe; chỉ profile demo",
+    "source": "src/main/java/com/petcare/controller/DemoDateController.java",
+    "handler": "simulate"
+  },
+  {
+    "method": "GET",
+    "path": "/membership",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Thẻ thành viên riêng",
+    "source": "src/main/java/com/petcare/controller/LoyaltyController.java",
+    "handler": "mine"
+  },
+  {
+    "method": "POST",
+    "path": "/membership/redeem",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Đổi 100 điểm",
+    "source": "src/main/java/com/petcare/controller/LoyaltyController.java",
+    "handler": "redeem"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/members",
+    "role": "ADMIN",
+    "purpose": "Danh sách/lọc hạng",
+    "source": "src/main/java/com/petcare/controller/LoyaltyController.java",
+    "handler": "members"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/members/{id}",
+    "role": "ADMIN",
+    "purpose": "Thẻ của khách chọn",
+    "source": "src/main/java/com/petcare/controller/LoyaltyController.java",
+    "handler": "member"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/members/{id}/adjust",
+    "role": "ADMIN",
+    "purpose": "Điều chỉnh điểm có lý do",
+    "source": "src/main/java/com/petcare/controller/LoyaltyController.java",
+    "handler": "adjust"
+  },
+  {
+    "method": "GET",
+    "path": "/quiz",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Form quiz",
+    "source": "src/main/java/com/petcare/controller/MatchingController.java",
+    "handler": "form"
+  },
+  {
+    "method": "POST",
+    "path": "/quiz",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Chấm điểm quiz",
+    "source": "src/main/java/com/petcare/controller/MatchingController.java",
+    "handler": "submit"
+  },
+  {
+    "method": "GET",
+    "path": "/quiz/results",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Kết quả gần nhất trong phiên",
+    "source": "src/main/java/com/petcare/controller/MatchingController.java",
+    "handler": "results"
+  },
+  {
+    "method": "GET",
+    "path": "/quiz/history",
+    "role": "CUSTOMER, STAFF, ADMIN; lịch sử riêng",
+    "purpose": "Lịch sử quiz riêng",
+    "source": "src/main/java/com/petcare/controller/MatchingController.java",
+    "handler": "history"
+  },
+  {
+    "method": "GET",
+    "path": "/quiz/history/{id}",
+    "role": "CUSTOMER, STAFF, ADMIN; lịch sử riêng",
+    "purpose": "Bản chụp kết quả riêng",
+    "source": "src/main/java/com/petcare/controller/MatchingController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "GET",
+    "path": "/orders",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Lịch sử đơn riêng",
+    "source": "src/main/java/com/petcare/controller/OrderController.java",
+    "handler": "history"
+  },
+  {
+    "method": "GET",
+    "path": "/orders/{id}",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Chi tiết đơn riêng",
+    "source": "src/main/java/com/petcare/controller/OrderController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "POST",
+    "path": "/orders/{id}/cancel",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Hủy đơn riêng theo State",
+    "source": "src/main/java/com/petcare/controller/OrderController.java",
+    "handler": "cancel"
+  },
+  {
+    "method": "GET",
+    "path": "/my-pets",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Thú cưng sở hữu",
+    "source": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "handler": "list"
+  },
+  {
+    "method": "GET",
+    "path": "/my-pets/new",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Form thêm thú",
+    "source": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "handler": "create"
+  },
+  {
+    "method": "POST",
+    "path": "/my-pets",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Lưu thú và sinh lịch tiêm",
+    "source": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "handler": "save"
+  },
+  {
+    "method": "GET",
+    "path": "/my-pets/{id}",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Hồ sơ sức khỏe riêng",
+    "source": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "GET",
+    "path": "/my-pets/{id}/edit",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Form sửa mô tả",
+    "source": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "handler": "edit"
+  },
+  {
+    "method": "POST",
+    "path": "/my-pets/{id}/edit",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Lưu mô tả có version",
+    "source": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "handler": "update"
+  },
+  {
+    "method": "POST",
+    "path": "/my-pets/vaccinations/{id}/reschedule",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Dời lịch tiêm riêng",
+    "source": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "handler": "reschedule"
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Trang chủ",
+    "source": "src/main/java/com/petcare/controller/PageController.java",
+    "handler": "home"
+  },
+  {
+    "method": "GET",
+    "path": "/admin",
+    "role": "ADMIN",
+    "purpose": "Dashboard quản trị",
+    "source": "src/main/java/com/petcare/controller/PageController.java",
+    "handler": "admin"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/dashboard",
+    "role": "ADMIN",
+    "purpose": "Chuyển hướng /admin",
+    "source": "src/main/java/com/petcare/controller/PageController.java",
+    "handler": "oldAdmin"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/dashboard",
+    "role": "STAFF, ADMIN",
+    "purpose": "Chuyển hướng /staff",
+    "source": "src/main/java/com/petcare/controller/PageController.java",
+    "handler": "oldStaff"
+  },
+  {
+    "method": "GET",
+    "path": "/staff",
+    "role": "STAFF, ADMIN",
+    "purpose": "Bàn làm việc nhân viên",
+    "source": "src/main/java/com/petcare/controller/PageController.java",
+    "handler": "staff"
+  },
+  {
+    "method": "GET",
+    "path": "/403",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Phản hồi HTTP 403",
+    "source": "src/main/java/com/petcare/controller/PageController.java",
+    "handler": "forbidden"
+  },
+  {
+    "method": "GET",
+    "path": "/products",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Danh mục công khai",
+    "source": "src/main/java/com/petcare/controller/ProductController.java",
+    "handler": "catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/products/{id}",
+    "role": "Khách, CUSTOMER, STAFF, ADMIN",
+    "purpose": "Chi tiết sản phẩm đang hiển thị",
+    "source": "src/main/java/com/petcare/controller/ProductController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/products",
+    "role": "STAFF, ADMIN",
+    "purpose": "Danh mục quản lý",
+    "source": "src/main/java/com/petcare/controller/ProductController.java",
+    "handler": "manage"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/products/new",
+    "role": "STAFF, ADMIN",
+    "purpose": "Form tạo theo ProductType",
+    "source": "src/main/java/com/petcare/controller/ProductController.java",
+    "handler": "create"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/products/{id}/edit",
+    "role": "STAFF, ADMIN",
+    "purpose": "Form sửa kèm version",
+    "source": "src/main/java/com/petcare/controller/ProductController.java",
+    "handler": "edit"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/products/save",
+    "role": "STAFF, ADMIN",
+    "purpose": "Tạo/sửa sản phẩm",
+    "source": "src/main/java/com/petcare/controller/ProductController.java",
+    "handler": "save"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/products/{id}/hide",
+    "role": "STAFF, ADMIN",
+    "purpose": "Ẩn sản phẩm",
+    "source": "src/main/java/com/petcare/controller/ProductController.java",
+    "handler": "hide"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/appointments",
+    "role": "STAFF, ADMIN",
+    "purpose": "Lịch làm việc theo ngày",
+    "source": "src/main/java/com/petcare/controller/StaffAppointmentController.java",
+    "handler": "schedule"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/appointments/{id}",
+    "role": "STAFF, ADMIN",
+    "purpose": "Chi tiết lịch được quản lý",
+    "source": "src/main/java/com/petcare/controller/StaffAppointmentController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/appointments/{id}/start",
+    "role": "STAFF, ADMIN",
+    "purpose": "Bắt đầu lịch",
+    "source": "src/main/java/com/petcare/controller/StaffAppointmentController.java",
+    "handler": "start"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/appointments/{id}/finish",
+    "role": "STAFF, ADMIN",
+    "purpose": "Hoàn tất lịch",
+    "source": "src/main/java/com/petcare/controller/StaffAppointmentController.java",
+    "handler": "finish"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/appointments/{id}/cancel",
+    "role": "STAFF, ADMIN",
+    "purpose": "Hủy lịch BOOKED",
+    "source": "src/main/java/com/petcare/controller/StaffAppointmentController.java",
+    "handler": "cancel"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/orders",
+    "role": "STAFF, ADMIN",
+    "purpose": "Lọc đơn theo trạng thái",
+    "source": "src/main/java/com/petcare/controller/StaffOrderController.java",
+    "handler": "list"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/orders/{id}",
+    "role": "STAFF, ADMIN",
+    "purpose": "Chi tiết đơn quản lý",
+    "source": "src/main/java/com/petcare/controller/StaffOrderController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{id}/confirm",
+    "role": "STAFF, ADMIN",
+    "purpose": "Xác nhận và trừ kho",
+    "source": "src/main/java/com/petcare/controller/StaffOrderController.java",
+    "handler": "confirm"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{id}/ship",
+    "role": "STAFF, ADMIN",
+    "purpose": "Chuyển đang giao",
+    "source": "src/main/java/com/petcare/controller/StaffOrderController.java",
+    "handler": "ship"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{id}/complete",
+    "role": "STAFF, ADMIN",
+    "purpose": "Hoàn tất, phát event",
+    "source": "src/main/java/com/petcare/controller/StaffOrderController.java",
+    "handler": "complete"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{id}/cancel",
+    "role": "STAFF, ADMIN",
+    "purpose": "Hủy và hoàn kho nếu đã xác nhận",
+    "source": "src/main/java/com/petcare/controller/StaffOrderController.java",
+    "handler": "cancel"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/health",
+    "role": "STAFF, ADMIN",
+    "purpose": "Cảnh báo lịch tiêm",
+    "source": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "handler": "alerts"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/health/pets",
+    "role": "STAFF, ADMIN",
+    "purpose": "Danh sách hồ sơ thú",
+    "source": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "handler": "pets"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/health/pets/{id}",
+    "role": "STAFF, ADMIN",
+    "purpose": "Hồ sơ sức khỏe",
+    "source": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "handler": "detail"
+  },
+  {
+    "method": "GET",
+    "path": "/staff/health/pets/{id}/records/new",
+    "role": "STAFF, ADMIN",
+    "purpose": "Form thêm bản ghi sức khỏe",
+    "source": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "handler": "form"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/health/pets/{id}/records",
+    "role": "STAFF, ADMIN",
+    "purpose": "Thêm bản ghi sức khỏe",
+    "source": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "handler": "add"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/health/vaccinations/{id}/complete",
+    "role": "STAFF, ADMIN",
+    "purpose": "Xác nhận đã tiêm",
+    "source": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "handler": "complete"
+  },
+  {
+    "method": "POST",
+    "path": "/staff/health/vaccinations/{id}/reschedule",
+    "role": "STAFF, ADMIN",
+    "purpose": "Dời lịch tiêm",
+    "source": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "handler": "reschedule"
+  },
+  {
+    "method": "GET",
+    "path": "/subscriptions",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Gói của tôi",
+    "source": "src/main/java/com/petcare/controller/SubscriptionController.java",
+    "handler": "mine"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/subscriptions",
+    "role": "ADMIN",
+    "purpose": "Gói đang hoạt động",
+    "source": "src/main/java/com/petcare/controller/SubscriptionController.java",
+    "handler": "active"
+  },
+  {
+    "method": "POST",
+    "path": "/subscriptions/{id}/cancel",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Hủy gói riêng",
+    "source": "src/main/java/com/petcare/controller/SubscriptionController.java",
+    "handler": "cancel"
+  },
+  {
+    "method": "POST",
+    "path": "/subscriptions/{id}/renew",
+    "role": "CUSTOMER; dữ liệu riêng",
+    "purpose": "Tạo đơn gia hạn",
+    "source": "src/main/java/com/petcare/controller/SubscriptionController.java",
+    "handler": "renew"
+  }
+]

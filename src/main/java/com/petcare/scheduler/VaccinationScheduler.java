@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.LocalDate;
 
-/** Kiểm tra hằng ngày bằng Clock inject; State tự quyết định chuyển tiếp, tác vụ chỉ điều phối lưu. */
 @Component
 @ConditionalOnProperty(prefix = "petcare.vaccinations.scheduler", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class VaccinationScheduler {

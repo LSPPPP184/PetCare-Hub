@@ -4,7 +4,6 @@ import com.petcare.domain.Subscription;
 import com.petcare.domain.order.InvalidStateTransitionException;
 import java.time.LocalDate;
 
-/** Mặc định từ chối; mỗi State chỉ mở các thao tác được phép. */
 public abstract class AbstractSubscriptionState implements SubscriptionState {
     protected InvalidStateTransitionException invalid() {
         return new InvalidStateTransitionException("Thao tác không hợp lệ với trạng thái hoặc thời hạn của gói.");

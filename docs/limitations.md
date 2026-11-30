@@ -19,7 +19,7 @@
 | Giao diện hướng A đã tích hợp, nhưng Bootstrap tải CDN và hình sản phẩm có thể là URL ngoài; trải nghiệm ngoại tuyến phụ thuộc tài nguyên. Bản preview docs/ui không chứng minh mọi trạng thái trang thật. | templates/fragments/layout.html, ProductView, static/css/petcare.css, docs/ui | Kiểm thử responsive/keyboard/độ tương phản toàn bộ trang thật; chiến lược tài nguyên tĩnh theo quy định dự án. |
 | Spring Boot cố định 3.5.16 là bản OSS cuối của dòng 3.5.x; không còn các bản vá OSS tiếp theo trong dòng này. Hỗ trợ thương mại là phạm vi riêng, không thể kết luận mọi hình thức hỗ trợ đều chấm dứt. | pom.xml và thông báo chính thức của Spring dưới đây | Giữ phiên bản theo yêu cầu môn học; trước dùng thực tế, đánh giá phương án hỗ trợ/nâng cấp được người phụ trách chấp thuận. Không tự nâng lên 4.x. |
 
-Thông tin vòng đời phụ thuộc được kiểm tra ngoài repo: [Spring Boot 3.5.16 available now — End of OSS Support, 25/06/2026](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/). Source repo chỉ chứng minh phiên bản đang dùng, không tự chứng minh thời hạn hỗ trợ hay sự tồn tại của lỗ hổng. Không khẳng định dự án có CVE cụ thể nếu chưa quét/đối chiếu dependency thực tế.
+Thông tin vòng đời phụ thuộc được kiểm tra ngoài repo: [Spring Boot 3.5.16 available now - End of OSS Support, 25/06/2026](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/). Source repo chỉ chứng minh phiên bản đang dùng, không tự chứng minh thời hạn hỗ trợ hay sự tồn tại của lỗ hổng. Không khẳng định dự án có CVE cụ thể nếu chưa quét/đối chiếu dependency thực tế.
 
 ## Những điểm cần người dùng kiểm tra
 

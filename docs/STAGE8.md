@@ -1,4 +1,4 @@
-# Giai đoạn 8 — Gói chăm sóc theo tháng
+# Giai đoạn 8 - Gói chăm sóc theo tháng
 
 ## Quy tắc và phạm vi
 

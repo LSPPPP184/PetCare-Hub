@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.LocalDate;
 
-/** Lưu thú cưng mới và lịch mẫu trong cùng giao dịch, dùng Clock của phạm vi sức khỏe. */
 @Service
 public class OwnedPetService {
     private final OwnedPetRepository pets;

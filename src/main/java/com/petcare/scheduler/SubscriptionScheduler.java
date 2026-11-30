@@ -7,7 +7,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import java.time.*;
 
-/** Chạy hằng ngày theo giờ Việt Nam; Clock inject giúp kiểm chứng đúng ngày và sau ngày hết hạn. */
 @Component @RequiredArgsConstructor
 @ConditionalOnProperty(name = "petcare.subscriptions.scheduler.enabled", havingValue = "true", matchIfMissing = true)
 public class SubscriptionScheduler {

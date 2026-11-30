@@ -2,7 +2,6 @@ package com.petcare.domain.purchase;
 
 import com.petcare.domain.*;
 
-/** Adapter tồn kho phụ kiện; dùng API cập nhật có sẵn và bảo toàn các trường khác. */
 public final class AccessoryPurchasePolicy extends TypedPurchasePolicy<Accessory> {
     public AccessoryPurchasePolicy() { super(Accessory.class); }
     @Override protected void validateQuantity(Accessory product, int quantity) {

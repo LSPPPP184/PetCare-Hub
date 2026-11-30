@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
-/** Seed GĐ6 theo khóa cố định; chỉ bổ sung hồ sơ thiếu, không ghi đè dữ liệu đã chỉnh hoặc trạng thái bán. */
 @Component @Profile("demo") @RequiredArgsConstructor
 public class MatchingDemoSeeder {
     private final MatchingPetRepository pets;

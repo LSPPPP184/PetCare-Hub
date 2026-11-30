@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import java.util.stream.Collectors;
 
-/** Bản chụp kết quả giữ nguyên giải thích khi hồ sơ hoặc trọng số thay đổi. */
 @Embeddable @Getter @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class QuizMatchSnapshot {
     private Long petId;

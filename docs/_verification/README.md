@@ -28,7 +28,7 @@ ERD tổng thể lớn vì chứa toàn bộ thuộc tính; nên mở SVG để 
 
 ## Kiểm tra hồi quy Java
 
-**BUILD SUCCESS** — 509 ca test, 0 thất bại, 0 lỗi, 0 bỏ qua; 43 báo cáo lớp test. Chạy Java 21, Maven offline, hoàn tất lúc 20:52:27 ngày 22/11/2026 (Asia/Saigon), thời gian Maven 2 phút 50 giây.
+**BUILD SUCCESS** - 509 ca test, 0 thất bại, 0 lỗi, 0 bỏ qua; 43 báo cáo lớp test. Chạy Java 21, Maven offline, hoàn tất lúc 20:52:27 ngày 22/11/2026 (Asia/Saigon), thời gian Maven 2 phút 50 giây.
 
 Để tuân thủ chỉ ghi trong docs, `prepare_test_build.py` đọc pom gốc, tạo pom kiểm chứng với nguyên dependency/plugin, chỉ định source/resource của repo và chuyển build output vào `docs/_verification/build`. Không sửa pom gốc hoặc dùng báo cáo target cũ làm kết quả mới.
 

@@ -14,11 +14,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.*;
 import java.util.*;
 
-/**
- * Điều phối đặt lịch và State. Khóa nhân viên bằng CommerceLocks rồi kiểm tra trùng
- * trong cùng transaction; hai khách chọn cùng khung giờ chỉ một người đặt thành công.
- * STAFF quản lý lịch được giao, ADMIN quản lý tất cả; mọi STAFF được nhận cả hai loại dịch vụ.
- */
 @Service @Transactional(readOnly = true) @RequiredArgsConstructor
 public class AppointmentService {
     private final AppointmentRepository appointments;

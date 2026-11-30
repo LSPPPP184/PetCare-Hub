@@ -3,7 +3,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import java.math.BigDecimal;
 import com.petcare.dto.ProductForm;
-/** Giá niêm yết; riêng chăm sóc ngoại hình cộng phụ phí kích thước đã nhập. Không cộng phụ phí thú cưng ở GĐ2. */
+
 @Entity @Table(name="pet_products") @Getter public class Pet extends Product  {
     @OneToOne(mappedBy = "pet", cascade = CascadeType.ALL, orphanRemoval = true)
     private PetProfile profile;
@@ -43,7 +43,6 @@ import com.petcare.dto.ProductForm;
         updateCatalog(f);
         status=f.getStatus();
     }
-    /** Sửa thông tin thú cưng, giữ nguyên trạng thái do đơn hàng quản lý. */
     @Override public void updateCatalog(ProductForm f) {
         super.update(f);
         species=f.getSpecies();

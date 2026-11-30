@@ -9,7 +9,6 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/** Một lần ghi nhận sức khỏe; cân nặng tính theo kg và có thể chưa được đo. */
 @Entity
 @Table(name = "health_records", indexes = @Index(name = "idx_health_pet_date", columnList = "owned_pet_id,record_date"))
 @Getter

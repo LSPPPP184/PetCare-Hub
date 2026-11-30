@@ -5,7 +5,7 @@ import com.petcare.domain.*;
 import com.petcare.dto.*;
 import java.util.*;
 
-/** Phần chung của hai Strategy: lọc cứng, chuẩn hóa, giải thích và xếp hạng ổn định. */
+
 public abstract class AbstractScoreStrategy implements MatchingStrategy {
     protected final MatchingProperties properties;
     protected AbstractScoreStrategy(MatchingProperties properties) { this.properties = properties; }

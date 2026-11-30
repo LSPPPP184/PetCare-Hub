@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 
-/** Tạo lịch mẫu theo yêu cầu của DemoDataRunner; bảng đã có lịch được giữ nguyên. */
+
 @Component @Profile("demo") @RequiredArgsConstructor
 public class AppointmentDemoSeeder {
     private final UserRepository users;

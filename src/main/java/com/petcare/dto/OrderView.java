@@ -6,7 +6,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** Dữ liệu hiển thị được chụp trong transaction, không đưa entity hay mật khẩu ra view. */
 public record OrderView(Long id, String customerName, String customerEmail, String shippingAddress,
                         LocalDateTime createdAt, BigDecimal totalAmount, BigDecimal discountAmount,
                         BigDecimal finalAmount, OrderStatusView status, List<OrderAction> actions, List<Line> items) {

@@ -16,7 +16,6 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
 
-/** Tổng hợp tại repository; bổ sung tháng/hạng chưa có dữ liệu để bảng luôn đầy đủ. */
 @Service
 @Transactional(readOnly = true)
 public class DashboardService {

@@ -7,7 +7,6 @@ import lombok.*;
 import java.time.LocalDate;
 import java.util.*;
 
-/** Quyền lợi lấy từ bản chụp dòng hàng; sửa danh mục không thay đổi quyền lợi đã chốt. */
 @Entity @Table(name = "subscriptions", uniqueConstraints = @UniqueConstraint(name = "uk_subscription_source", columnNames = "source_key"))
 @org.hibernate.annotations.Check(constraints = "remaining_uses >= 0 and remaining_uses <= total_uses")
 @Getter @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -61,23 +60,16 @@ public class Subscription {
         if (renewalPending) throw new com.petcare.domain.order.InvalidStateTransitionException("Gói đang chờ xử lý đơn gia hạn.");
         stateName = getState().cancel(this);
     }
-    /** Chốt điều kiện tại lúc khách đặt đơn; hoàn lượt sau đó không làm kẹt đơn gia hạn đã được nhận. */
     public void requestRenewal(LocalDate today) {
         if (renewalPending || !canRenew(today))
             throw new com.petcare.domain.order.InvalidStateTransitionException("Gói chưa đến hạn gia hạn hoặc đã có đơn gia hạn đang chờ.");
         renewalPending = true;
     }
     public void releaseRenewal() { renewalPending = false; }
-    /** Gia hạn nối tiếp nếu còn hạn, cộng lượt; hết hạn theo ngày thì bắt đầu chu kỳ mới và bỏ lượt cũ. */
     public void renew(LocalDate today, int quantity) {
         renew(today, quantity, SubscriptionBenefits.capture(carePackage));
     }
-    /**
-     * Luồng đơn hàng truyền quyền lợi đã chốt, không đọc lại số lượt/tháng/dịch vụ từ danh mục.
-     * Giả định mỗi lần gia hạn thay toàn bộ dịch vụ bằng bản chụp mới, áp dụng cả cho lượt còn lại.
-     * Nếu còn hạn thì cộng lượt và nối thời hạn; quá ngày hết hạn thì bỏ lượt cũ, bắt đầu chu kỳ mới.
-     * Không gộp dịch vụ của các chu kỳ trước.
-     */
+
     public void renew(LocalDate today, int quantity, SubscriptionBenefits benefits) {
         var next = getState().renew(this, today);
         if (quantity <= 0 || benefits == null || !Objects.equals(carePackage.getId(), benefits.carePackage().getId()))
@@ -91,7 +83,7 @@ public class Subscription {
         coveredServices.clear();
         coveredServices.addAll(benefits.coveredServices()); stateName = next; renewalPending = false;
     }
-    /** Chỉ service hoàn lịch được gọi: gói hủy/quá ngày không được hồi sinh. */
+
     public void restoreUse(LocalDate today) {
         if (remainingUses >= totalUses) throw new PurchaseException("Không thể hoàn vượt số lượt của gói.");
         remainingUses++;

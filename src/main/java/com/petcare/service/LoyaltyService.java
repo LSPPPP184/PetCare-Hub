@@ -31,7 +31,6 @@ public class LoyaltyService {
     private final CommerceAccess access;
     private final Clock clock;
 
-    /** Khóa tài khoản trước kiểm tra nguồn và ghi điểm; sourceKey UNIQUE là lớp bảo vệ thứ hai. */
     @Transactional(propagation = Propagation.MANDATORY)
     public void earnOrder(Long id) {
         var order = orders.findById(id).orElseThrow();
@@ -62,11 +61,7 @@ public class LoyaltyService {
     private void admin() {
         if (access.currentStaff().getRole() != Role.ADMIN) throw new AccessDeniedException("Chỉ quản trị viên được quản lý điểm.");
     }
-    /**
-     * Danh sách chỉ đọc thẻ đã mở, không tạo hàng loạt hay đồng bộ cột hạng bằng ghi DB.
-     * Lọc theo khoảng totalPoints của cấu hình hiện hành, nên hạng mới có hiệu lực ngay,
-     * kể cả khi cột tier còn là giá trị của giao dịch trước. Mỗi trang tối đa 20 khách.
-     */
+
     @Transactional(readOnly = true)
     public Page<LoyaltyView> members(MembershipTier tier, int page) {
         admin();

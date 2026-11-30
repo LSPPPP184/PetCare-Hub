@@ -1,4 +1,4 @@
-# Giai đoạn 4 — Đặt lịch dịch vụ
+# Giai đoạn 4 - Đặt lịch dịch vụ
 
 ## Phạm vi và quy ước
 

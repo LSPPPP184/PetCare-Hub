@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import java.time.*;
 
-/** Quy tắc thời gian dùng Clock inject; các khoảng lịch là [start, end), cho phép nối tiếp. */
 @Component @RequiredArgsConstructor
 public class AppointmentPolicy {
     private final Clock clock;

@@ -6,7 +6,7 @@
     <div th:replace="~{fragments/layout :: flash}"></div>
     <a class="pc-back-link" th:href="@{/appointments/services}">Chọn dịch vụ khác</a>
     <p class="pc-eyebrow">Dành một khoảng thời gian cho yêu thương</p><h1 th:text="${availability.serviceName}"></h1>
-    <p class="pc-price" th:text="${availability.durationMinutes + ' phút — ' + availability.price + ' VNĐ'}"></p>
+    <p class="pc-price" th:text="${availability.durationMinutes + ' phút - ' + availability.price + ' VNĐ'}"></p>
     <p>Giờ Việt Nam (Asia/Ho_Chi_Minh). Khung giờ được kiểm tra lại khi xác nhận đặt lịch.</p>
     <ol class="pc-steps" aria-label="Các bước đặt lịch"><li><span aria-hidden="true">1</span>Chọn dịch vụ</li><li aria-current="step"><span aria-hidden="true">2</span>Chọn ngày và giờ</li><li><span aria-hidden="true">3</span>Xác nhận lịch hẹn</li></ol><form method="get" th:action="@{/appointments/slots}" class="d-flex gap-2 align-items-end mb-3 pc-panel pc-toolbar">
         <input type="hidden" name="serviceId" th:value="${availability.serviceId}">

@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
 
-/** Khóa nguồn không null tránh khác biệt xử lý UNIQUE/NULL giữa SQL Server và H2. */
 @Entity @Table(name = "point_transactions") @Getter @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PointTransaction {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;

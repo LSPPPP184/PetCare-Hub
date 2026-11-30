@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import jakarta.validation.constraints.*;
 import lombok.*;
 @Getter @Setter public class ProductForm  {
-    // Form cũ không gửi hồ sơ: giữ nguyên hồ sơ hiện có, không ghi đè bằng giá trị mặc định.
     @jakarta.validation.Valid private PetProfileForm profile;
     private Long version;
     private java.util.List<@NotNull(message="Dịch vụ áp dụng không hợp lệ.") @Positive(message="Dịch vụ áp dụng không hợp lệ.") Long> coveredServiceIds;

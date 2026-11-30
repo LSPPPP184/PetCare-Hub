@@ -1,0 +1,23 @@
+flowchart LR
+    C["CUSTOMER"]
+    S["STAFF"]
+    A["ADMIN"]
+    subgraph SYS["PetCare Hub - Thành viên và gói chăm sóc"]
+        Card(["TT-01–02: Xem thẻ, đổi điểm riêng"])
+        Points(["TT-03: Quản lý thành viên, điều chỉnh điểm"])
+        Config(["TT-04: Cấu hình gói"])
+        Package(["TT-05: Mua, xem, hủy, yêu cầu gia hạn gói riêng"])
+        Use(["TT-06: Dùng gói khi đặt lịch"])
+        Refund(["TT-06: Hoàn lượt qua hủy lịch hợp lệ"])
+        Active(["TT-07: Xem gói đang hoạt động"])
+    end
+    C --- Card
+    C --- Package
+    C --- Use
+    C --- Refund
+    S --- Config
+    S --- Refund
+    A --- Points
+    A --- Config
+    A --- Refund
+    A --- Active

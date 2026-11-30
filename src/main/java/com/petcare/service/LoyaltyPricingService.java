@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.*;
 import java.math.BigDecimal;
 
-/** Chốt quyền lợi một lần lúc tạo; voucher chỉ dành cho đơn hàng kế tiếp, không dành cho lịch hẹn. */
 @Service @RequiredArgsConstructor @Transactional(readOnly = true)
 public class LoyaltyPricingService {
     private final LoyaltyAccounts accounts;

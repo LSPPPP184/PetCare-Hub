@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Check;
 
-/** Số dư chỉ thay đổi qua hành vi nghiệp vụ, không cung cấp setter cho form. */
 @Entity @Table(name = "loyalty_accounts") @Getter @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Check(constraints = "current_points >= 0 and total_points >= 0")
 public class LoyaltyAccount {
@@ -33,12 +32,7 @@ public class LoyaltyAccount {
         } catch (ArithmeticException ex) { throw new LoyaltyException("Số điểm vượt giới hạn lưu trữ."); }
         synchronizeTier(properties);
     }
-    /**
-     * Ngưỡng hiện hành áp dụng ngay cho mọi tài khoản vì hạng chỉ phụ thuộc tổng điểm tích lũy.
-     * Luồng đọc tính hạng tại chỗ, không cập nhật entity để tránh khóa ghi khi xem danh sách.
-     * Đổi ngưỡng có thể đổi hạng; tiêu điểm không đổi totalPoints nên không làm giảm hạng.
-     * Giá đơn/lịch đã chốt không được tính lại theo hạng này.
-     */
+
     public MembershipTier currentTier(LoyaltyProperties properties) { return properties.tierFor(totalPoints); }
     /** Đồng bộ cột hạng trong giao dịch đã khóa đúng tài khoản cần cập nhật. */
     public void synchronizeTier(LoyaltyProperties properties) { tier = currentTier(properties); }

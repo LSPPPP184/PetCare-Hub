@@ -58,7 +58,6 @@ public class Order {
             throw new PurchaseException("Đơn gia hạn không hợp lệ.");
         renewalSubscription = subscription;
     }
-    /** Chỉ chốt giảm giá khi tạo mới, hạng thay đổi không cập nhật lại đơn đã lưu. */
     public void snapshotDiscount(BigDecimal discount) {
         if (id != null || discount == null || discount.signum() < 0 || discount.compareTo(totalAmount) > 0)
             throw new PurchaseException("Khoản giảm giá không hợp lệ hoặc đơn đã được lưu.");

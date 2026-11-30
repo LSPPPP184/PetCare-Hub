@@ -10,7 +10,6 @@ import java.time.ZoneId;
 public class AppointmentClockConfig {
     @Bean public Clock appointmentClock() { return Clock.system(ZoneId.of("Asia/Ho_Chi_Minh")); }
 
-    // Clock sức khỏe chỉ được inject khi có qualifier, không chiếm Clock của module khác.
     @Bean(name = "healthClock", defaultCandidate = false) @Profile("!demo")
     public Clock healthClock(Clock realClock) { return realClock; }
 

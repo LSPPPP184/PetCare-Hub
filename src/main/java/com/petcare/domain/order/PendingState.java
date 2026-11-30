@@ -2,7 +2,6 @@ package com.petcare.domain.order;
 
 import com.petcare.domain.Order;
 
-/** State chờ xác nhận: chỉ chấp nhận các bước được ghi trong bảng OrderState. */
 public final class PendingState extends AbstractOrderState {
     @Override public java.util.Set<OrderAction> getAllowedActions() {
         return java.util.Set.of(OrderAction.CONFIRM, OrderAction.CANCEL);

@@ -43,12 +43,7 @@ public class OrderItem {
         });
     }
     public Set<ServiceItem> getSnapshotServices() { return Collections.unmodifiableSet(snapshotServices); }
-    /**
-     * Đơn mua và gia hạn mới chụp quyền lợi cùng giá trong constructor. snapshotPackage là dấu có
-     * bản chụp; bản chụp cũ có dịch vụ rỗng bị từ chối cấp, không tự lấy danh sách mới thay thế.
-     * Dòng cũ có các cột snapshot NULL dùng cấu hình gói
-     * hiện hành lúc hoàn tất vì không thể khôi phục cấu hình lịch sử; không sửa/xóa dữ liệu cũ.
-     */
+
     public Optional<SubscriptionBenefits> subscriptionBenefits() {
         if (snapshotPackage != null)
             return Optional.of(new SubscriptionBenefits(snapshotPackage, snapshotIncludedUses,

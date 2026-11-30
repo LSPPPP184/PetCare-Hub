@@ -4,7 +4,6 @@ import java.time.*;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** Clock sức khỏe demo; các múi giờ chia sẻ thời điểm đã xác nhận và lần giả lập đang chạy. */
 public final class MutableClock extends Clock {
     private final ZoneId zone;
     private final State state;

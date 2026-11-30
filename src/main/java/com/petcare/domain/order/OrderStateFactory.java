@@ -3,7 +3,6 @@ package com.petcare.domain.order;
 import java.util.Map;
 import java.util.Objects;
 
-/** Factory dựng State từ enum lưu trong DB; các State bất biến có thể dùng chung. */
 public final class OrderStateFactory {
     private OrderStateFactory() {}
     private static final Map<OrderStatus, OrderState> STATES = Map.of(

@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.*;
 import java.util.List;
 
-/** Điều phối hồ sơ sức khỏe; xác thực chủ tại service và chỉ đưa snapshot ra giao diện. */
 @Service @Transactional(readOnly = true)
 public class PetHealthService {
     private final OwnedPetRepository pets;

@@ -1,4 +1,4 @@
-# Giai đoạn 5A — Sức khỏe và lịch tiêm phòng
+# Giai đoạn 5A - Sức khỏe và lịch tiêm phòng
 
 ## Phạm vi
 

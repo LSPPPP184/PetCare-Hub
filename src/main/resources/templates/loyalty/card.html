@@ -4,7 +4,7 @@
     <div th:replace="~{fragments/layout :: flash}"></div>
     <a th:if="${admin}" th:href="@{/admin/members}">Danh sách thành viên</a>
     <p class="pc-eyebrow">Mỗi ngày gắn bó, thêm nhiều quyền lợi</p><h1>Thẻ thành viên</h1>
-    <p th:text="${member.customerName + ' — ' + member.email}"></p>
+    <p th:text="${member.customerName + ' - ' + member.email}"></p>
     <div class="card card-body mb-4 pc-membership-card"><div class="pc-member-face"><p class="pc-member-brand">PetCare Hub · Thành viên thân thiết</p>
         <h2 th:text="${'Hạng ' + member.tierName}"></h2>
         <p class="pc-member-points"><strong th:text="${member.currentPoints}"></strong> điểm hiện có · <span th:text="${member.totalPoints}"></span> điểm tích lũy</p>

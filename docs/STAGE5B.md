@@ -1,4 +1,4 @@
-# GĐ5B — Giao diện sức khỏe và demo ngày giả
+# GĐ5B - Giao diện sức khỏe và demo ngày giả
 
 ## Phạm vi
 
@@ -81,7 +81,7 @@ FROM health_records ORDER BY owned_pet_id, record_date;
 
 ## Kiểm thử tự động
 
-Kết quả sau sửa bốn mục review ngày 13/11/2026 trên Java 21: `mvn -B -ntp test` **BUILD SUCCESS — 306 test, 0 failure, 0 error, 0 skipped** (thêm 7 ca so với 299 test trước sửa). Windows sandbox chặn truy cập Java/Mockito nên lượt xác nhận chạy ngoài sandbox; không bỏ qua test hoặc thay cấu hình build. Log tại `target/demo-review-full-test.log`.
+Kết quả sau sửa bốn mục review ngày 13/11/2026 trên Java 21: `mvn -B -ntp test` **BUILD SUCCESS - 306 test, 0 failure, 0 error, 0 skipped** (thêm 7 ca so với 299 test trước sửa). Windows sandbox chặn truy cập Java/Mockito nên lượt xác nhận chạy ngoài sandbox; không bỏ qua test hoặc thay cấu hình build. Log tại `target/demo-review-full-test.log`.
 
 ```powershell
 mvn test

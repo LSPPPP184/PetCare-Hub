@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 import java.time.Clock;
 import java.time.LocalDateTime;
 
-/** Giữ hành vi tự ghi thời gian của đơn cũ, nhưng dùng Clock được inject để kiểm thử xác định. */
 @Component @RequiredArgsConstructor
 public class OrderTimestampListener {
     private final Clock clock;

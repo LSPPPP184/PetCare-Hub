@@ -3,7 +3,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import java.math.BigDecimal;
 import com.petcare.dto.ProductForm;
-/** Giá niêm yết; riêng chăm sóc ngoại hình cộng phụ phí kích thước đã nhập. Không cộng phụ phí thú cưng ở GĐ2. */
+
 @Entity @Table(name="accessory_products") @Getter public class Accessory extends Product  {
     private String brand;
     private Integer stockQuantity;
@@ -28,7 +28,7 @@ import com.petcare.dto.ProductForm;
         updateCatalog(f);
         stockQuantity=f.getStockQuantity();
     }
-    /** Sửa thông tin phụ kiện, giữ nguyên tồn kho do đơn hàng quản lý. */
+
     @Override public void updateCatalog(ProductForm f) {
         super.update(f);
         brand=f.getBrand();

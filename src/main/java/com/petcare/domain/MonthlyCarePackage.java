@@ -3,7 +3,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import java.math.BigDecimal;
 import com.petcare.dto.ProductForm;
-/** Giá niêm yết; riêng chăm sóc ngoại hình cộng phụ phí kích thước đã nhập. Không cộng phụ phí thú cưng ở GĐ2. */
+
 @Entity @Table(name="monthlycarepackage_products") @Getter public class MonthlyCarePackage extends ServiceItem  {
     private Integer durationMonths;
     private Integer includedUses;

@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
-/** Biên giao diện: xác định khách từ phiên đăng nhập và dựng DTO trước khi đóng transaction. */
 @Service @RequiredArgsConstructor @Transactional(readOnly = true)
 public class CommerceService {
     private final CommerceAccess access;

@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Hồ sơ ghép đôi thuộc riêng một thú cưng; phiên bản bảo vệ form sửa đồng thời. */
 @Entity @Table(name = "pet_profiles") @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PetProfile {

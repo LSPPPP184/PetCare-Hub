@@ -1,4 +1,4 @@
-# GĐ6 — Quiz ghép đôi thú cưng (Strategy)
+# GĐ6 - Quiz ghép đôi thú cưng (Strategy)
 
 ## Thiết kế và giả định
 
@@ -113,6 +113,6 @@ mvn test
 
 Bao gồm test bộ lọc/biên, điểm và thứ tự, hai strategy đảo thứ hạng, cấu hình, Clock cố định, seed lặp và Unicode, lịch sử riêng, CSRF, form hồ sơ/phiên bản, luồng MockMvc đầu-cuối và link menu/trang chủ của cả bốn vai trò. Các test hồi quy GĐ1–GĐ5 được giữ lại; số lượng seed mong đợi ở `ProductDemoTest` được cập nhật để tính thêm 8 Pet GĐ6.
 
-Kết quả kiểm chứng ngày 15/11/2026: `mvn -B -ntp test` trên Java 21 — **333 test, 0 lỗi, 0 thất bại, 0 bỏ qua**, gồm 25 ca GĐ6. SQL Server thật cần kiểm tra thủ công theo bước 7 vì phiên triển khai không có thông tin đăng nhập database.
+Kết quả kiểm chứng ngày 15/11/2026: `mvn -B -ntp test` trên Java 21 - **333 test, 0 lỗi, 0 thất bại, 0 bỏ qua**, gồm 25 ca GĐ6. SQL Server thật cần kiểm tra thủ công theo bước 7 vì phiên triển khai không có thông tin đăng nhập database.
 
-Sau sửa hai mục review ngày 17/11/2026: `mvn -B -ntp test` — **356 test, 0 lỗi, 0 thất bại, 0 bỏ qua**. Bổ sung 23 ca kiểm tra tỷ lệ trọng số (hệ số `1e-320`, `1e-300`, `1e-5`, `1`, `1000`, `1e300`, `1e305`) cho cả hai strategy, tổng không hợp lệ, miền điểm, công thức với trọng số nhỏ và phép cộng các điểm đã hiển thị. Thẻ kết quả và công thức cùng làm tròn `HALF_UP`; ca MockMvc `2.675% → 2.68%` kiểm chứng sự nhất quán này.
+Sau sửa hai mục review ngày 17/11/2026: `mvn -B -ntp test` - **356 test, 0 lỗi, 0 thất bại, 0 bỏ qua**. Bổ sung 23 ca kiểm tra tỷ lệ trọng số (hệ số `1e-320`, `1e-300`, `1e-5`, `1`, `1000`, `1e300`, `1e305`) cho cả hai strategy, tổng không hợp lệ, miền điểm, công thức với trọng số nhỏ và phép cộng các điểm đã hiển thị. Thẻ kết quả và công thức cùng làm tròn `HALF_UP`; ca MockMvc `2.675% → 2.68%` kiểm chứng sự nhất quán này.

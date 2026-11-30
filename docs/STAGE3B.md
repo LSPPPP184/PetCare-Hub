@@ -1,4 +1,4 @@
-# Giai đoạn 3B — Giao diện giỏ hàng và đơn hàng
+# Giai đoạn 3B - Giao diện giỏ hàng và đơn hàng
 
 ## Phạm vi và giả định
 

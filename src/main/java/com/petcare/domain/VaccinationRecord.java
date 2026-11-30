@@ -11,7 +11,6 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Hồ sơ tiêm giữ dữ liệu và ủy quyền quyết định cho State; không cung cấp setter bỏ qua quy tắc. */
 @Entity
 @Table(name = "vaccination_records", indexes = {
     @Index(name = "idx_vaccination_state", columnList = "state_name"),
@@ -26,7 +25,6 @@ public class VaccinationRecord extends AbstractAggregateRoot<VaccinationRecord> 
     @Column(nullable = false, length = 100) private String vaccineName;
     @Column(nullable = false) private LocalDate scheduledDate;
     private LocalDate administeredDate;
-    /** Năm thứ mấy kể từ mốc 12 tuần; null là mũi cơ bản hoặc lịch nhập riêng. */
     @Column(updatable = false) private Integer annualDoseYear;
     @Column(length = 2000) private String note;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20)
@@ -44,7 +42,6 @@ public class VaccinationRecord extends AbstractAggregateRoot<VaccinationRecord> 
         return record;
     }
 
-    /** Mũi nhắc giữ số năm trong chu kỳ, không nhận diện bằng cách phân tích tên vaccine. */
     public static VaccinationRecord annualBooster(OwnedPet pet, String vaccineName, int year,
                                                   String note, LocalDate today, int dueSoonDays) {
         if (year < 1) throw new IllegalArgumentException("Năm nhắc lại phải lớn hơn 0.");
@@ -55,10 +52,6 @@ public class VaccinationRecord extends AbstractAggregateRoot<VaccinationRecord> 
         return record;
     }
 
-    /**
-     * Giữ chu kỳ gốc khi tiêm trễ/đổi lịch, kể cả năm nhuận; mũi mới là hồ sơ độc lập.
-     * Service kiểm tra tồn tại và lưu trong cùng giao dịch hoàn tất.
-     */
     public Optional<VaccinationRecord> nextAnnualBooster(LocalDate today, int dueSoonDays) {
         if (stateName != VaccinationStatus.COMPLETED)
             throw new IllegalStateException("Chỉ sinh mũi kế tiếp sau khi hoàn tất lịch tiêm.");

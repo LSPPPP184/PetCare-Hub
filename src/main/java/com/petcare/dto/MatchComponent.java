@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 
-/** Trọng số lưu dưới dạng tỷ lệ 0–1, hiển thị theo phần trăm; điểm thô không bị làm tròn. */
 public record MatchComponent(String criterion, double fit, double normalizedWeight, double points) {
     public BigDecimal displayedPoints() {
         var value = BigDecimal.valueOf(points);

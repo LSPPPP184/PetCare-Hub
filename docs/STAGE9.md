@@ -1,4 +1,4 @@
-# GĐ9 — Dashboard, hoàn thiện và kiểm thử
+# GĐ9 - Dashboard, hoàn thiện và kiểm thử
 
 Ngày kiểm chứng: 18/11/2026. Java 21.0.12.1, Spring Boot 3.5.16, Maven 3.9.16.
 
@@ -36,24 +36,24 @@ Bảng dưới tính tổng số covered/missed của tất cả class trong pac
 
 | Phạm vi | Dòng (covered/tổng) | Nhánh (covered/tổng) |
 | --- | --- | --- |
-| `com.petcare.service` riêng | 565/572 — **98.78%** | 220/266 — **82.71%** |
-| `com.petcare.service` và package con | 616/623 — **98.88%** | 247/296 — **83.45%** |
-| `com.petcare.domain` riêng | 506/525 — **96.38%** | 207/310 — **66.77%** |
-| `com.petcare.domain` và package con | 783/807 — **97.03%** | 291/410 — **70.98%** |
+| `com.petcare.service` riêng | 565/572 - **98.78%** | 220/266 - **82.71%** |
+| `com.petcare.service` và package con | 616/623 - **98.88%** | 247/296 - **83.45%** |
+| `com.petcare.domain` riêng | 506/525 - **96.38%** | 207/310 - **66.77%** |
+| `com.petcare.domain` và package con | 783/807 - **97.03%** | 291/410 - **70.98%** |
 
 Chi tiết các package con:
 
 | Package | Dòng | Nhánh |
 | --- | --- | --- |
-| `com.petcare.domain.appointment` | 40/40 — **100.00%** | 10/10 — **100.00%** |
-| `com.petcare.domain.discount` | 14/14 — **100.00%** | 3/4 — **75.00%** |
-| `com.petcare.domain.factory` | 18/18 — **100.00%** | Không có nhánh |
-| `com.petcare.domain.loyalty` | 6/6 — **100.00%** | Không có nhánh |
-| `com.petcare.domain.order` | 39/39 — **100.00%** | Không có nhánh |
-| `com.petcare.domain.purchase` | 54/57 — **94.74%** | 20/26 — **76.92%** |
-| `com.petcare.domain.subscription` | 35/37 — **94.59%** | 21/30 — **70.00%** |
-| `com.petcare.domain.vaccination` | 71/71 — **100.00%** | 30/30 — **100.00%** |
-| `com.petcare.service.matching` | 51/51 — **100.00%** | 27/30 — **90.00%** |
+| `com.petcare.domain.appointment` | 40/40 - **100.00%** | 10/10 - **100.00%** |
+| `com.petcare.domain.discount` | 14/14 - **100.00%** | 3/4 - **75.00%** |
+| `com.petcare.domain.factory` | 18/18 - **100.00%** | Không có nhánh |
+| `com.petcare.domain.loyalty` | 6/6 - **100.00%** | Không có nhánh |
+| `com.petcare.domain.order` | 39/39 - **100.00%** | Không có nhánh |
+| `com.petcare.domain.purchase` | 54/57 - **94.74%** | 20/26 - **76.92%** |
+| `com.petcare.domain.subscription` | 35/37 - **94.59%** | 21/30 - **70.00%** |
+| `com.petcare.domain.vaccination` | 71/71 - **100.00%** | 30/30 - **100.00%** |
+| `com.petcare.service.matching` | 51/51 - **100.00%** | 27/30 - **90.00%** |
 
 Các kiểm thử bổ sung:
 
