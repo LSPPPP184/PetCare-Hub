@@ -5,7 +5,6 @@ import com.petcare.domain.subscription.SubscriptionStatus;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Dữ liệu view được chụp trong giao dịch, không tải lười ở Thymeleaf. */
 public record SubscriptionView(Long id, String customerName, String packageName, Long packageId,
         LocalDate startDate, LocalDate endDate, int remainingUses, String stateLabel,
         boolean renewable, boolean cancellable, List<String> services) {

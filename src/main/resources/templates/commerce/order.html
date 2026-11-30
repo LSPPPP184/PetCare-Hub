@@ -9,7 +9,7 @@
     <p class="pc-eyebrow">Thông tin đơn hàng</p><h1 th:text="${'Đơn hàng #' + order.id}"></h1>
     <p><span th:replace="~{commerce/order-fragments :: badge(${order})}"></span></p>
     <section class="pc-panel pc-section-compact"><h2>Thông tin nhận hàng</h2><dl class="row pc-facts">
-        <dt class="col-sm-3">Khách hàng</dt><dd class="col-sm-9" th:text="${order.customerName + ' — ' + order.customerEmail}"></dd>
+        <dt class="col-sm-3">Khách hàng</dt><dd class="col-sm-9" th:text="${order.customerName + ' - ' + order.customerEmail}"></dd>
         <dt class="col-sm-3">Ngày đặt</dt><dd class="col-sm-9" th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></dd>
         <dt class="col-sm-3">Địa chỉ giao hàng</dt><dd class="col-sm-9" th:text="${order.shippingAddress}"></dd>
     </dl></section><div class="pc-two-column pc-order-content">

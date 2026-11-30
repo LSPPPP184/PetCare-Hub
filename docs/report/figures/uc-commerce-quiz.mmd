@@ -1,0 +1,29 @@
+flowchart LR
+    V["Khách chưa đăng nhập"]
+    C["CUSTOMER"]
+    S["STAFF"]
+    A["ADMIN"]
+    subgraph SYS["PetCare Hub - Bán hàng và quiz"]
+        Browse(["BH-01: Tra cứu sản phẩm"])
+        Buy(["BH-02–04: Giỏ, đặt và xem/hủy đơn riêng"])
+        Catalog(["BH-05: Quản lý sản phẩm"])
+        Orders(["BH-06: Xử lý đơn theo trạng thái"])
+        Quiz(["QZ-01–03: Làm quiz, xem gợi ý"])
+        History(["QZ-04: Lịch sử quiz chính chủ"])
+    end
+    V --- Browse
+    V --- Quiz
+    C --- Browse
+    C --- Buy
+    C --- Quiz
+    C --- History
+    S --- Browse
+    S --- Catalog
+    S --- Orders
+    S --- Quiz
+    S --- History
+    A --- Browse
+    A --- Catalog
+    A --- Orders
+    A --- Quiz
+    A --- History

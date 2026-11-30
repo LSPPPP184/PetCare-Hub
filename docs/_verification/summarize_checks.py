@@ -25,7 +25,7 @@ for r in mermaid['results']:
     lines.append(f'| {r["file"]} | {r["block"]} | Parse và render đạt | [Mở SVG]({r["svg"]}) |')
 lines += ['\nERD tổng thể lớn vì chứa toàn bộ thuộc tính; nên mở SVG để phóng to. Chưa khẳng định mọi trình xem Markdown dùng phiên bản Mermaid khác sẽ trình bày giống hệt. Kết quả máy đọc: [mermaid-results.json](mermaid-results.json).',
           '## Kiểm tra hồi quy Java',
-          f'**BUILD SUCCESS** — {totals["tests"]} ca test, {totals["failures"]} thất bại, {totals["errors"]} lỗi, {totals["skipped"]} bỏ qua; {len(reports)} báo cáo lớp test. Chạy Java 21, Maven offline, hoàn tất lúc 20:52:27 ngày 22/11/2026 (Asia/Saigon), thời gian Maven 2 phút 50 giây.',
+          f'**BUILD SUCCESS** - {totals["tests"]} ca test, {totals["failures"]} thất bại, {totals["errors"]} lỗi, {totals["skipped"]} bỏ qua; {len(reports)} báo cáo lớp test. Chạy Java 21, Maven offline, hoàn tất lúc 20:52:27 ngày 22/11/2026 (Asia/Saigon), thời gian Maven 2 phút 50 giây.',
           'Để tuân thủ chỉ ghi trong docs, `prepare_test_build.py` đọc pom gốc, tạo pom kiểm chứng với nguyên dependency/plugin, chỉ định source/resource của repo và chuyển build output vào `docs/_verification/build`. Không sửa pom gốc hoặc dùng báo cáo target cũ làm kết quả mới.',
           '```powershell\npython docs/_verification/prepare_test_build.py\nmvn -o -B -ntp -f docs/_verification/pom.xml test\n```',
           'Báo cáo cục bộ: `build/surefire-reports/`, `build/site/jacoco/`; log: `maven-test.log`. Thư mục build và log được bỏ qua bởi `.gitignore` ngay trong thư mục kiểm chứng để không đưa output biên dịch vào tài liệu được quản lý phiên bản.',

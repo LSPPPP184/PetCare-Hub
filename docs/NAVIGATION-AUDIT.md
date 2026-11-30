@@ -1,4 +1,4 @@
-# Rà soát điều hướng GĐ9 — 18/11/2026
+# Rà soát điều hướng GĐ9 - 18/11/2026
 
 Đã đối chiếu toàn bộ mapping trong các controller với menu, liên kết và form Thymeleaf. Kiểm thử `StageNineDemoTest.allFeatureGetRoutesAreReachableByFollowingLinksForTheirRoles` xuất phát từ `/`, duyệt các `href` nội bộ bằng MockMvc cho khách/CUSTOMER/STAFF/ADMIN và yêu cầu HTTP 200. Mỗi mẫu trang lấy một ID và một bộ query làm đại diện; kiểm thử module riêng kiểm tra những trạng thái khác. Chi tiết lịch sử quiz cần gửi quiz trước, được kiểm chứng trong `MatchingWebTest`.
 

@@ -2,7 +2,6 @@ package com.petcare.domain.purchase;
 
 import com.petcare.domain.*;
 
-/** Gói tháng không có tồn kho vật lý; chặn số lượt cộng dồn vượt giới hạn trước khi tạo đơn. */
 public final class PackagePurchasePolicy extends TypedPurchasePolicy<MonthlyCarePackage> {
     public PackagePurchasePolicy() { super(MonthlyCarePackage.class); }
     @Override protected void validateQuantity(MonthlyCarePackage product, int quantity) {

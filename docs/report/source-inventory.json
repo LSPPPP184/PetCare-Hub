@@ -1,0 +1,3266 @@
+[
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/AppointmentClockConfig.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentClockConfig"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/AppointmentDemoSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentDemoSeeder"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/AppointmentHours.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentHours"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/DataSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DataSeeder"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/DemoDataRunner.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DemoDataRunner"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/LoyaltyDemoSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyDemoSeeder"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/LoyaltyProperties.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyProperties"
+      },
+      {
+        "kind": "class",
+        "name": "Tier"
+      },
+      {
+        "kind": "record",
+        "name": "PointsRange"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/MatchingDemoSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingDemoSeeder"
+      },
+      {
+        "kind": "record",
+        "name": "Sample"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/MatchingProperties.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingProperties"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/MutableClock.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MutableClock"
+      },
+      {
+        "kind": "class",
+        "name": "State"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/OrderDemoSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderDemoSeeder"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/package-info.java",
+    "package": "com.petcare.config",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/PetHealthDemoSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthDemoSeeder"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/ProductDemoSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductDemoSeeder"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/ProductSecurityConfig.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductSecurityConfig"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/SecurityConfig.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SecurityConfig"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/SubscriptionDemoSeeder.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionDemoSeeder"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/SubscriptionSchedulingConfig.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionSchedulingConfig"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/VaccinationProperties.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationProperties"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/config/VaccinationSchedulingConfig.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationSchedulingConfig"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/AppointmentController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/AppointmentExceptionHandler.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentExceptionHandler"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/AuthController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AuthController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/CartController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CartController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/CommerceExceptionHandler.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CommerceExceptionHandler"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/DemoDateController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DemoDateController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/GlobalExceptionHandler.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "GlobalExceptionHandler"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/HealthNavigationAdvice.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "HealthNavigationAdvice"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/LoyaltyController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/MatchingController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/OrderController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/OwnedPetController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OwnedPetController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/package-info.java",
+    "package": "com.petcare.controller",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/PageController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PageController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/PetHealthExceptionHandler.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthExceptionHandler"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/ProductController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/StaffAppointmentController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "StaffAppointmentController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/StaffOrderController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "StaffOrderController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/StaffPetHealthController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "StaffPetHealthController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/controller/SubscriptionController.java",
+    "package": "com.petcare.controller",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionController"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Accessory.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "Accessory"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/AbstractAppointmentState.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AbstractAppointmentState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/AppointmentAction.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "AppointmentAction"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/AppointmentException.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentException"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/AppointmentServices.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentServices"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/AppointmentState.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "AppointmentState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/AppointmentStateFactory.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentStateFactory"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/AppointmentStatus.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "AppointmentStatus"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/BookedState.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "BookedState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/CancelledState.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CancelledState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/DoneState.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DoneState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/appointment/InProgressState.java",
+    "package": "com.petcare.domain.appointment",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "InProgressState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Appointment.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "Appointment"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Cart.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "Cart"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/CartItem.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CartItem"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/discount/AbstractTierDiscount.java",
+    "package": "com.petcare.domain.discount",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AbstractTierDiscount"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/discount/BronzeDiscount.java",
+    "package": "com.petcare.domain.discount",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "BronzeDiscount"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/discount/DiscountStrategy.java",
+    "package": "com.petcare.domain.discount",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "DiscountStrategy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/discount/DiscountStrategyFactory.java",
+    "package": "com.petcare.domain.discount",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DiscountStrategyFactory"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/discount/GoldDiscount.java",
+    "package": "com.petcare.domain.discount",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "GoldDiscount"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/discount/PlatinumDiscount.java",
+    "package": "com.petcare.domain.discount",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PlatinumDiscount"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/discount/SilverDiscount.java",
+    "package": "com.petcare.domain.discount",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SilverDiscount"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/factory/ProductFactory.java",
+    "package": "com.petcare.domain.factory",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductFactory"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/GroomingService.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "GroomingService"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/HealthRecord.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "HealthRecord"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/loyalty/LoyaltyException.java",
+    "package": "com.petcare.domain.loyalty",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyException"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/loyalty/MembershipTier.java",
+    "package": "com.petcare.domain.loyalty",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "MembershipTier"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/loyalty/PointTransactionType.java",
+    "package": "com.petcare.domain.loyalty",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "PointTransactionType"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/LoyaltyAccount.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyAccount"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/MonthlyCarePackage.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MonthlyCarePackage"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/AbstractOrderState.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AbstractOrderState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/CancelledState.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CancelledState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/CompletedState.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CompletedState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/ConfirmedState.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ConfirmedState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/InvalidStateTransitionException.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "InvalidStateTransitionException"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/OrderAction.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "OrderAction"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/OrderState.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "OrderState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/OrderStateFactory.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderStateFactory"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/OrderStatus.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "OrderStatus"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/PendingState.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PendingState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/order/ShippingState.java",
+    "package": "com.petcare.domain.order",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ShippingState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Order.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "Order"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/OrderItem.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderItem"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/OwnedPet.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OwnedPet"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/package-info.java",
+    "package": "com.petcare.domain",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Pet.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "Pet"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/PetHealthValidation.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthValidation"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/PetProfile.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetProfile"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/PetStatus.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "PetStatus"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/PointTransaction.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PointTransaction"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Product.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "Product"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/ProductType.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "ProductType"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/ProductVersionConflictException.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductVersionConflictException"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/AccessoryPurchasePolicy.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AccessoryPurchasePolicy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/AppointmentPurchasePolicy.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentPurchasePolicy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/PackagePurchasePolicy.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PackagePurchasePolicy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/PetPurchasePolicy.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetPurchasePolicy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/ProductPurchasePolicy.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "ProductPurchasePolicy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/PurchaseException.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PurchaseException"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/PurchasePolicies.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PurchasePolicies"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/purchase/TypedPurchasePolicy.java",
+    "package": "com.petcare.domain.purchase",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "TypedPurchasePolicy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/QuizMatchSnapshot.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "QuizMatchSnapshot"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/QuizResult.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "QuizResult"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Role.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "Role"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/ServiceItem.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ServiceItem"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Species.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "Species"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/AbstractSubscriptionState.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AbstractSubscriptionState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/ActiveState.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ActiveState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/CancelledState.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CancelledState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/ExpiredState.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ExpiredState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/PackageCoverage.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PackageCoverage"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/SubscriptionBenefits.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "SubscriptionBenefits"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/SubscriptionState.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "SubscriptionState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/SubscriptionStates.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionStates"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/subscription/SubscriptionStatus.java",
+    "package": "com.petcare.domain.subscription",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "SubscriptionStatus"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/Subscription.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "Subscription"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/SubscriptionGrant.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionGrant"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/User.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "User"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/AbstractVaccinationState.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AbstractVaccinationState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/ActiveVaccinationState.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ActiveVaccinationState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/CompletedState.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CompletedState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/DueSoonState.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DueSoonState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/OverdueState.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OverdueState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/ScheduledState.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ScheduledState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/VaccinationScheduleTemplate.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationScheduleTemplate"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/VaccinationState.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "VaccinationState"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/VaccinationStateFactory.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationStateFactory"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/vaccination/VaccinationStatus.java",
+    "package": "com.petcare.domain.vaccination",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "VaccinationStatus"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/VaccinationRecord.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationRecord"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/domain/VetService.java",
+    "package": "com.petcare.domain",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VetService"
+      }
+    ],
+    "entity": true
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/AppointmentConfirmation.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "AppointmentConfirmation"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/AppointmentForm.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentForm"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/AppointmentSelection.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "AppointmentSelection"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/AppointmentServiceView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "AppointmentServiceView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/AppointmentSlots.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "AppointmentSlots"
+      },
+      {
+        "kind": "record",
+        "name": "Slot"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/AppointmentView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "AppointmentView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/CartView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "CartView"
+      },
+      {
+        "kind": "record",
+        "name": "Line"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/CheckoutForm.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CheckoutForm"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/DashboardView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "DashboardView"
+      },
+      {
+        "kind": "record",
+        "name": "Revenue"
+      },
+      {
+        "kind": "record",
+        "name": "BestSeller"
+      },
+      {
+        "kind": "record",
+        "name": "Members"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/HealthRecordForm.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "HealthRecordForm"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/HealthRecordView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "HealthRecordView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/HomeSize.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "HomeSize"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/LoyaltyQuote.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "LoyaltyQuote"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/LoyaltyView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "LoyaltyView"
+      },
+      {
+        "kind": "record",
+        "name": "Benefit"
+      },
+      {
+        "kind": "record",
+        "name": "Transaction"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/MatchComponent.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "MatchComponent"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/MatchResult.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "MatchResult"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/OrderStatusView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "OrderStatusView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/OrderSummaryView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "OrderSummaryView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/OrderView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "OrderView"
+      },
+      {
+        "kind": "record",
+        "name": "Line"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/OwnedPetForm.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OwnedPetForm"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/OwnedPetView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "OwnedPetView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/package-info.java",
+    "package": "com.petcare.dto",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/PetHealthView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "PetHealthView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/PetProfileForm.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetProfileForm"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/ProductForm.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductForm"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/ProductView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "ProductView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/PurchaseAvailability.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PurchaseAvailability"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/QuantityForm.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "QuantityForm"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/QuizAnswers.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "QuizAnswers"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/QuizReport.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "QuizReport"
+      },
+      {
+        "kind": "record",
+        "name": "Entry"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/QuizSummary.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "QuizSummary"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/RegistrationRequest.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "RegistrationRequest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/SubscriptionPreview.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "SubscriptionPreview"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/SubscriptionView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "SubscriptionView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/dto/VaccinationView.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "VaccinationView"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/AppointmentCompletedEvent.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "AppointmentCompletedEvent"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/LoyaltyEventListener.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyEventListener"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/OrderCompletedEvent.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "record",
+        "name": "OrderCompletedEvent"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/OrderTimestampListener.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderTimestampListener"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/package-info.java",
+    "package": "com.petcare.event",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/ProductTimestampListener.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductTimestampListener"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/SubscriptionEventListener.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionEventListener"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/UserTimestampListener.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "UserTimestampListener"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/VaccinationStatusChangedEvent.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationStatusChangedEvent"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/event/VaccinationStatusChangedListener.java",
+    "package": "com.petcare.event",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationStatusChangedListener"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/PetcareHubApplication.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetcareHubApplication"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/AppointmentRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "AppointmentRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/AppointmentServiceRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "AppointmentServiceRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/CartRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "CartRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/HealthRecordRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "HealthRecordRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/LoyaltyAccountRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "LoyaltyAccountRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/MatchingPetRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "MatchingPetRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/OrderRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "OrderRepository"
+      },
+      {
+        "kind": "interface",
+        "name": "MonthlyRevenue"
+      },
+      {
+        "kind": "interface",
+        "name": "BestSeller"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/OwnedPetRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "OwnedPetRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/package-info.java",
+    "package": "com.petcare.repository",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/PointTransactionRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "PointTransactionRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/ProductRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "ProductRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/QuizResultRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "QuizResultRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/SubscriptionGrantRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "SubscriptionGrantRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/SubscriptionRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "SubscriptionRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/UserRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "UserRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/repository/VaccinationRecordRepository.java",
+    "package": "com.petcare.repository",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "VaccinationRecordRepository"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/scheduler/package-info.java",
+    "package": "com.petcare.scheduler",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/scheduler/SubscriptionScheduler.java",
+    "package": "com.petcare.scheduler",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionScheduler"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/scheduler/VaccinationScheduler.java",
+    "package": "com.petcare.scheduler",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationScheduler"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/AppointmentPolicy.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentPolicy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/AppointmentService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/CartService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CartService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/CommerceAccess.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CommerceAccess"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/CommerceLocks.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CommerceLocks"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/CommerceService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CommerceService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/DashboardService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DashboardService"
+      },
+      {
+        "kind": "record",
+        "name": "WorkOverview"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/DatabaseUserDetailsService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DatabaseUserDetailsService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/DemoDateService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DemoDateService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/LoyaltyAccounts.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyAccounts"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/LoyaltyPricingService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyPricingService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/LoyaltyService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/matching/AbstractScoreStrategy.java",
+    "package": "com.petcare.service.matching",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AbstractScoreStrategy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/matching/BudgetFirstStrategy.java",
+    "package": "com.petcare.service.matching",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "BudgetFirstStrategy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/matching/MatchCriterion.java",
+    "package": "com.petcare.service.matching",
+    "declarations": [
+      {
+        "kind": "enum",
+        "name": "MatchCriterion"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/matching/MatchingStrategy.java",
+    "package": "com.petcare.service.matching",
+    "declarations": [
+      {
+        "kind": "interface",
+        "name": "MatchingStrategy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/matching/WeightedScoreStrategy.java",
+    "package": "com.petcare.service.matching",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "WeightedScoreStrategy"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/MatchingService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/OrderService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/OwnedPetService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OwnedPetService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/package-info.java",
+    "package": "com.petcare.service",
+    "declarations": [],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/PetHealthService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/ProductService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/RegistrationService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "RegistrationService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/SubscriptionService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "main",
+    "path": "src/main/java/com/petcare/service/VaccinationService.java",
+    "package": "com.petcare.service",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationService"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/AppointmentDemoTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentDemoTest"
+      },
+      {
+        "kind": "class",
+        "name": "FixedTime"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/AppointmentPolicyTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentPolicyTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/AppointmentStateTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentStateTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/AppointmentWebTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "AppointmentWebTest"
+      },
+      {
+        "kind": "class",
+        "name": "FixedTime"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/CartPurchaseTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CartPurchaseTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/CommerceWebTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "CommerceWebTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/config/DataSeederTest.java",
+    "package": "com.petcare.config",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DataSeederTest"
+      },
+      {
+        "kind": "class",
+        "name": "EncoderConfig"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/DashboardIntegrationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "DashboardIntegrationTest"
+      },
+      {
+        "kind": "class",
+        "name": "Time"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/dto/RegistrationRequestTest.java",
+    "package": "com.petcare.dto",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "RegistrationRequestTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/LoyaltyDomainTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyDomainTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/LoyaltyIntegrationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyIntegrationTest"
+      },
+      {
+        "kind": "class",
+        "name": "FixedTime"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/LoyaltyReviewIntegrationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "LoyaltyReviewIntegrationTest"
+      },
+      {
+        "kind": "class",
+        "name": "TestConfig"
+      },
+      {
+        "kind": "class",
+        "name": "SqlCapture"
+      },
+      {
+        "kind": "record",
+        "name": "Booking"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/MatchingDemoTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingDemoTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/MatchingServiceTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingServiceTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/MatchingStrategyTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingStrategyTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/MatchingWebTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MatchingWebTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/MenuNavigationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MenuNavigationTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/MutableClockTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "MutableClockTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/OrderServiceIntegrationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderServiceIntegrationTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/OrderStateTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderStateTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/OrderSummaryRepositoryTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "OrderSummaryRepositoryTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/PackageCoverageValidationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PackageCoverageValidationTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/PetHealthDemoTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthDemoTest"
+      },
+      {
+        "kind": "class",
+        "name": "FixedTime"
+      },
+      {
+        "kind": "record",
+        "name": "VaccinationSnapshot"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/PetHealthDomainTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthDomainTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/PetHealthPersistenceTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthPersistenceTest"
+      },
+      {
+        "kind": "class",
+        "name": "TimeConfig"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/PetHealthWebTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "PetHealthWebTest"
+      },
+      {
+        "kind": "class",
+        "name": "FixedTime"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/ProductDemoTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductDemoTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/ProductFactoryTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductFactoryTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/ProductFlowTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductFlowTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/ProductImageTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductImageTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/ProductNavigationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductNavigationTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/ProductServiceTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "ProductServiceTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/StageNineDemoTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "StageNineDemoTest"
+      },
+      {
+        "kind": "class",
+        "name": "Time"
+      },
+      {
+        "kind": "class",
+        "name": "ErrorProbe"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/StageOneTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "StageOneTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/SubscriptionDemoTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionDemoTest"
+      },
+      {
+        "kind": "class",
+        "name": "FixedTime"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/SubscriptionIntegrationTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionIntegrationTest"
+      },
+      {
+        "kind": "class",
+        "name": "FixedTime"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/SubscriptionSchedulingConfigTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionSchedulingConfigTest"
+      },
+      {
+        "kind": "class",
+        "name": "Config"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/SubscriptionStateTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "SubscriptionStateTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/UnicodePersistenceTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "UnicodePersistenceTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/VaccinationSchedulerTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationSchedulerTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/VaccinationScheduleTemplateTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationScheduleTemplateTest"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/VaccinationSchedulingConfigTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationSchedulingConfigTest"
+      },
+      {
+        "kind": "class",
+        "name": "Config"
+      }
+    ],
+    "entity": false
+  },
+  {
+    "scope": "test",
+    "path": "src/test/java/com/petcare/VaccinationStateTest.java",
+    "package": "com.petcare",
+    "declarations": [
+      {
+        "kind": "class",
+        "name": "VaccinationStateTest"
+      }
+    ],
+    "entity": false
+  }
+]

@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 import java.time.Clock;
 import java.time.LocalDateTime;
 
-/** Ghi ngày tạo sản phẩm bằng Clock chung, không đọc trực tiếp đồng hồ hệ thống trong entity. */
 @Component @RequiredArgsConstructor
 public class ProductTimestampListener {
     private final Clock clock;

@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 import org.springframework.stereotype.Component;
 import java.util.*;
 
-/** Khóa DB theo ID tăng dần; refresh tránh đọc tồn kho cũ từ persistence context. */
 @Component
 public class CommerceLocks {
     @PersistenceContext private EntityManager entityManager;

@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 import java.time.Clock;
 import java.time.LocalDateTime;
 
-/** Ghi ngày tạo tài khoản bằng Clock chung, giúp kiểm chứng mốc ngày một cách xác định. */
 @Component @RequiredArgsConstructor
 public class UserTimestampListener {
     private final Clock clock;

@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 
-/** Đổi Clock demo rồi gọi scheduler qua proxy để trạng thái được lưu trong giao dịch. */
 @Service @Profile("demo")
 public class DemoDateService {
     private final MutableClock clock;

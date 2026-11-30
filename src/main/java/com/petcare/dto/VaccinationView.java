@@ -15,7 +15,6 @@ public record VaccinationView(Long id, long version, Long petId, String petName,
     public static VaccinationView from(VaccinationRecord record) {
         return from(record, record.getStateName());
     }
-    /** Trạng thái hiển thị tính theo ngày, không sửa State lưu trữ khi đọc. */
     public static VaccinationView from(VaccinationRecord record, LocalDate today, int dueSoonDays) {
         var status = record.getStateName() == VaccinationStatus.COMPLETED ? VaccinationStatus.COMPLETED
             : record.getScheduledDate().isBefore(today) ? VaccinationStatus.OVERDUE

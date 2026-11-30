@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.LocalDate;
 
-/** Hoàn tất và bổ sung mũi nhắc trong cùng giao dịch; khóa thú cưng trước hồ sơ để tránh tạo trùng. */
+
 @Service
 public class VaccinationService {
     private final VaccinationRecordRepository records;
@@ -59,10 +59,6 @@ public class VaccinationService {
         return record.getOwnedPet().getId();
     }
 
-    /**
-     * STAFF/ADMIN xác nhận đã tiêm. Gọi lại vẫn bị CompletedState từ chối, không sinh thêm mũi.
-     * Mũi năm sau đã có (kể cả đã đổi ngày hoặc hoàn tất) thì giữ nguyên.
-     */
     @Transactional
     public VaccinationRecord complete(Long recordId, LocalDate date) {
         access.staff();

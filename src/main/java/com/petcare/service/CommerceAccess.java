@@ -8,7 +8,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import java.util.Locale;
 
-/** Kiểm tra người dùng tại biên service, không tin customerId do bên gọi truyền vào. */
 @Component
 @RequiredArgsConstructor
 public class CommerceAccess {

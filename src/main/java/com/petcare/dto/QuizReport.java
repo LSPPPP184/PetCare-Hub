@@ -4,7 +4,6 @@ import com.petcare.domain.QuizResult;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** DTO độc lập persistence context, dùng được khi open-in-view bị tắt và lưu phiên khách. */
 public record QuizReport(Long id, String strategyLabel, LocalDateTime createdAt, QuizAnswers answers, List<Entry> matches) {
     public record Entry(Long petId, String petName, double scorePercent, List<String> reasons, String explanation) {}
     public static QuizReport from(QuizResult result) {

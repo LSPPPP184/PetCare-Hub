@@ -66,7 +66,6 @@ Bộ demo tạo 9 tài khoản, 27 sản phẩm, 10 đơn đủ 5 trạng thái 
 
 Dashboard có bảng HTML doanh thu 12 tháng gần nhất, lịch hẹn hôm nay (trừ lịch hủy), số thú sắp đến hạn/quá hạn tiêm, top 5 sản phẩm và số thẻ theo hạng. Quy ước: doanh thu là `finalAmount` sau giảm giá của **đơn đã hoàn tất**, nhóm theo **tháng tạo đơn**, chưa tính thu từ lịch hẹn. Top 5 theo số lượng trong đơn hoàn tất toàn thời gian; khi bằng nhau xếp theo ID sản phẩm. Mỗi nhóm cảnh báo đếm thú riêng biệt; một thú có thể có cả mũi sắp đến hạn và quá hạn. Số thẻ theo ngưỡng tổng điểm hiện hành, không tính khách chưa mở thẻ.
 
-Menu và liên kết trong trang hiển thị theo vai trò. [Bảng kiểm toàn bộ route và đường dẫn vào](docs/NAVIGATION-AUDIT.md) ghi rõ các GET, POST và trang lỗi.
 
 ## Kiểm thử và độ phủ
 
@@ -79,9 +78,9 @@ JUnit 5/Mockito và các kiểm thử tích hợp tự bật profile `test`, dù
 - `target/site/jacoco/index.html`: báo cáo HTML theo package/class/dòng.
 - `target/site/jacoco/jacoco.csv` và `jacoco.xml`: dữ liệu máy đọc.
 - `target/surefire-reports/`: kết quả JUnit.
-- [Báo cáo GĐ9, độ phủ service/domain và giới hạn kiểm chứng](docs/STAGE9.md).
 
-Kiểm thử gồm State/Strategy/Factory, giao dịch và tranh chấp dữ liệu, Clock giả ở các mốc thời gian, phân quyền/CSRF/IDOR, Unicode, demo lặp lại, truy vấn dashboard và duyệt liên kết HTML từ trang chủ theo từng vai trò. H2 không thay thế kiểm chứng SQL Server thật; các bước thủ công nằm trong báo cáo GĐ9.
+
+Kiểm thử gồm State/Strategy/Factory, giao dịch và tranh chấp dữ liệu, Clock giả ở các mốc thời gian, phân quyền/CSRF/IDOR, Unicode, demo lặp lại, truy vấn dashboard và duyệt liên kết HTML từ trang chủ theo từng vai trò. H2 không thay thế kiểm chứng SQL Server thật; các bước thủ công nằm trong báo cáo.
 
 ## Pattern → file → lý do dùng
 
@@ -89,28 +88,15 @@ Kiểm thử gồm State/Strategy/Factory, giao dịch và tranh chấp dữ li�
 
 | Pattern | File / package chính | Lý do dùng | Kiểm thử |
 | --- | --- | --- | --- |
-| State — Order | `domain/order/OrderState.java`, `PendingState.java`, `ConfirmedState.java`, `ShippingState.java`, `CompletedState.java`, `CancelledState.java` | Mỗi trạng thái quyết định hành động được phép và hoàn kho khi hủy | `OrderStateTest`, `OrderServiceIntegrationTest` |
-| State — Appointment | `domain/appointment/AppointmentState.java`, `BookedState.java`, `InProgressState.java`, `DoneState.java`, `CancelledState.java` | Ngăn chuyển bước lịch hẹn trái phép | `AppointmentStateTest`, `AppointmentWebTest` |
-| State — VaccinationRecord | `domain/vaccination/VaccinationState.java`, `ScheduledState.java`, `DueSoonState.java`, `OverdueState.java`, `CompletedState.java` | Tách quy tắc thời gian, đổi lịch và hoàn tất mũi tiêm | `VaccinationStateTest`, `VaccinationSchedulerTest` |
-| State — Subscription | `domain/subscription/SubscriptionState.java`, `ActiveState.java`, `ExpiredState.java`, `CancelledState.java` | Kiểm soát dùng lượt, hết hạn, hủy và gia hạn | `SubscriptionStateTest`, `SubscriptionIntegrationTest` |
-| Strategy — Matching | `service/matching/MatchingStrategy.java`, `WeightedScoreStrategy.java`, `BudgetFirstStrategy.java` | Hoán đổi thuật toán ghép đôi mà không phân nhánh theo loại | `MatchingStrategyTest`, `MatchingServiceTest` |
-| Strategy — Discount | `domain/discount/DiscountStrategy.java`, `BronzeDiscount.java`, `SilverDiscount.java`, `GoldDiscount.java`, `PlatinumDiscount.java` | Mỗi hạng cung cấp một chính sách giảm giá | `LoyaltyDomainTest`, `LoyaltyIntegrationTest` |
-| Factory — Product | `domain/factory/ProductFactory.java` | Bảng hàm tạo đúng lớp sản phẩm, tránh switch theo loại | `ProductFactoryTest` |
+| State - Order | `domain/order/OrderState.java`, `PendingState.java`, `ConfirmedState.java`, `ShippingState.java`, `CompletedState.java`, `CancelledState.java` | Mỗi trạng thái quyết định hành động được phép và hoàn kho khi hủy | `OrderStateTest`, `OrderServiceIntegrationTest` |
+| State - Appointment | `domain/appointment/AppointmentState.java`, `BookedState.java`, `InProgressState.java`, `DoneState.java`, `CancelledState.java` | Ngăn chuyển bước lịch hẹn trái phép | `AppointmentStateTest`, `AppointmentWebTest` |
+| State - VaccinationRecord | `domain/vaccination/VaccinationState.java`, `ScheduledState.java`, `DueSoonState.java`, `OverdueState.java`, `CompletedState.java` | Tách quy tắc thời gian, đổi lịch và hoàn tất mũi tiêm | `VaccinationStateTest`, `VaccinationSchedulerTest` |
+| State - Subscription | `domain/subscription/SubscriptionState.java`, `ActiveState.java`, `ExpiredState.java`, `CancelledState.java` | Kiểm soát dùng lượt, hết hạn, hủy và gia hạn | `SubscriptionStateTest`, `SubscriptionIntegrationTest` |
+| Strategy - Matching | `service/matching/MatchingStrategy.java`, `WeightedScoreStrategy.java`, `BudgetFirstStrategy.java` | Hoán đổi thuật toán ghép đôi mà không phân nhánh theo loại | `MatchingStrategyTest`, `MatchingServiceTest` |
+| Strategy - Discount | `domain/discount/DiscountStrategy.java`, `BronzeDiscount.java`, `SilverDiscount.java`, `GoldDiscount.java`, `PlatinumDiscount.java` | Mỗi hạng cung cấp một chính sách giảm giá | `LoyaltyDomainTest`, `LoyaltyIntegrationTest` |
+| Factory - Product | `domain/factory/ProductFactory.java` | Bảng hàm tạo đúng lớp sản phẩm, tránh switch theo loại | `ProductFactoryTest` |
 | Policy / Adapter mua hàng | `domain/purchase/ProductPurchasePolicy.java`, `PurchasePolicies.java` | Tách quy tắc mua/trừ/hoàn tồn của từng sản phẩm | `CartPurchaseTest` |
-| Observer — sự kiện Spring | `event/LoyaltyEventListener.java`, `SubscriptionEventListener.java`, `VaccinationStatusChangedListener.java` | Tích điểm/cấp gói/thông báo sau hành vi nghiệp vụ, giữ các module tách biệt | `LoyaltyIntegrationTest`, `SubscriptionIntegrationTest`, `VaccinationSchedulerTest` |
+| Observer - sự kiện Spring | `event/LoyaltyEventListener.java`, `SubscriptionEventListener.java`, `VaccinationStatusChangedListener.java` | Tích điểm/cấp gói/thông báo sau hành vi nghiệp vụ, giữ các module tách biệt | `LoyaltyIntegrationTest`, `SubscriptionIntegrationTest`, `VaccinationSchedulerTest` |
 
 Bốn tính chất OOP: entity đóng gói trạng thái và không mở setter nghiệp vụ; `Product`/`ServiceItem` thể hiện kế thừa và trừu tượng; cách tính giá, policy, State và Strategy thể hiện đa hình. Các class pattern có Javadoc tiếng Việt.
 
-## Unicode và nâng cấp database cũ
-
-Hibernate bật `hibernate.use_nationalized_character_data=true` để tạo cột chuỗi bằng `nvarchar` trên SQL Server. `ddl-auto=update` **không bảo đảm** chuyển các cột `varchar` đã tồn tại. Sao lưu trước khi chuyển kiểu cột thủ công, giữ độ dài, NULL/NOT NULL và xử lý index/constraint phụ thuộc. Ví dụ:
-
-```sql
-ALTER TABLE dbo.users ALTER COLUMN full_name nvarchar(100) NOT NULL;
-```
-
-Đây không phải migration đầy đủ. Dữ liệu đã thành `?` không tự phục hồi khi đổi kiểu; cần bản sao lưu đúng hoặc nhập lại. Literal SQL tiếng Việt dùng tiền tố `N`, ví dụ `N'Nguyễn An'`; ứng dụng dùng bind tham số. Kiểm tra thông tin cột và lưu/tải lại tên có dấu theo [UNICODE-AUDIT.md](docs/UNICODE-AUDIT.md).
-
-## Tài liệu các giai đoạn
-
-[Kế hoạch](docs/PLAN.md) · [Mua hàng](docs/STAGE3B.md) · [Lịch hẹn](docs/STAGE4.md) · [Sức khỏe](docs/STAGE5B.md) · [Ghép đôi](docs/matching-algorithm.md) · [Thành viên](docs/GD7-MANUAL.md) · [Gói tháng](docs/STAGE8.md) · [GĐ9](docs/STAGE9.md).

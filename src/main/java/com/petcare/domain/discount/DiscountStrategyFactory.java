@@ -5,7 +5,6 @@ import com.petcare.domain.loyalty.MembershipTier;
 import org.springframework.stereotype.Component;
 import java.util.Map;
 
-/** Factory tra cứu Strategy qua bảng đăng ký, không rẽ nhánh theo loại hạng. */
 @Component
 public class DiscountStrategyFactory {
     private final Map<MembershipTier, DiscountStrategy> strategies;

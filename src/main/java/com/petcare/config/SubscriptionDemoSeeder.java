@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.*;
 import java.util.Comparator;
 
-/** Khóa khách và sourceKey cố định; chạy lại không nhân bản hoặc đặt lại lượt đã sử dụng. */
 @Component @Profile("demo") @RequiredArgsConstructor
 public class SubscriptionDemoSeeder {
     private final UserRepository users;

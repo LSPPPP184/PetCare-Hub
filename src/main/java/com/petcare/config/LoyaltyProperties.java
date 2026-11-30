@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.util.*;
 
-/** Cấu hình tên tiếng Việt, ngưỡng và quyền lợi; thứ tự hạng luôn tăng dần. */
+
 @Component @ConfigurationProperties(prefix = "petcare.loyalty") @Getter
 public class LoyaltyProperties {
     private final Map<MembershipTier, Tier> tiers = new EnumMap<>(MembershipTier.class);
@@ -46,7 +46,7 @@ public class LoyaltyProperties {
         return Arrays.stream(MembershipTier.values()).filter(t -> total >= tier(t).threshold)
             .reduce((a, b) -> b).orElse(MembershipTier.BRONZE);
     }
-    /** Khoảng nửa mở dùng cùng ngưỡng với tierFor để lọc và phân trang ngay tại DB. */
+
     public PointsRange rangeFor(MembershipTier tier) {
         if (tier == null) return new PointsRange(0, null);
         Long upper = Arrays.stream(MembershipTier.values()).filter(t -> t.ordinal() > tier.ordinal()).findFirst()

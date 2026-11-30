@@ -7,14 +7,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.*;
 
-/** Khóa hàng User tồn tại cả trước khi mở thẻ, bảo vệ tạo thẻ, số dư và kiểm tra nguồn sự kiện. */
 @Component @RequiredArgsConstructor
 public class LoyaltyAccounts {
     private final CommerceLocks locks;
     private final LoyaltyAccountRepository accounts;
     private final LoyaltyProperties properties;
 
-    /** Mở thẻ ở lần đầu cần dùng; thẻ đã tồn tại chỉ cần đọc, không lấy khóa ghi. */
     @Transactional(propagation = Propagation.MANDATORY)
     public LoyaltyAccount open(Long customerId) {
         return accounts.findByCustomerId(customerId).orElseGet(() -> locked(customerId));

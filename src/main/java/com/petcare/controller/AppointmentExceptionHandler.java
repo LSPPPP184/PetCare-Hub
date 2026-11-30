@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-/** Chuyển lỗi lịch hẹn thành thông báo tiếng Việt, không điều hướng theo URL do khách truyền. */
 @org.springframework.core.annotation.Order(0)
 @ControllerAdvice(assignableTypes = {AppointmentController.class, StaffAppointmentController.class})
 public class AppointmentExceptionHandler {

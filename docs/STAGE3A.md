@@ -1,4 +1,4 @@
-# Giai đoạn 3A — Backend giỏ hàng và đơn hàng
+# Giai đoạn 3A - Backend giỏ hàng và đơn hàng
 
 ## Phạm vi và quy tắc
 

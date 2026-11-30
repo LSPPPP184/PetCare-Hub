@@ -3,9 +3,9 @@
 Mở trực tiếp **`D:\petcare-hub\docs\ui\preview\index.html`** bằng Chrome, Edge hoặc Firefox. Không cần chạy Spring Boot, SQL Server, Maven hay cài thư viện. Có thể mở bằng File Explorer, nhấp đúp file `index.html`, hoặc kéo file vào trình duyệt.
 
 - [Trang chọn ba hướng](preview/index.html)
-- [A — Nhà của những người bạn](preview/option-a/index.html) — khuyên chọn
-- [B — Chăm sóc tinh gọn](preview/option-b/index.html)
-- [C — Hội bạn bốn chân](preview/option-c/index.html)
+- [A - Nhà của những người bạn](preview/option-a/index.html) - khuyên chọn
+- [B - Chăm sóc tinh gọn](preview/option-b/index.html)
+- [C - Hội bạn bốn chân](preview/option-c/index.html)
 - [Kiểm kê giao diện hiện có](INVENTORY.md)
 - [Đề xuất thiết kế và màu trạng thái](DESIGN_PROPOSAL.md)
 - [Kết quả kiểm chứng và giới hạn](VERIFICATION.md)

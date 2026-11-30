@@ -49,11 +49,11 @@ public final class VaccinationScheduleTemplate {
         int latestDueYear = Math.max(0, today.getYear() - lastInitialDose.getYear());
         if (latestDueYear > 0 && lastInitialDose.plusYears(latestDueYear).isAfter(today)) latestDueYear--;
         if (latestDueYear > 0) {
-            records.add(VaccinationRecord.annualBooster(pet, vaccine + " — nhắc lại", latestDueYear,
+            records.add(VaccinationRecord.annualBooster(pet, vaccine + " - nhắc lại", latestDueYear,
                 NOTE, today, dueSoonDays));
         }
         for (int year = latestDueYear + 1; year <= latestDueYear + annualBoosterYears; year++) {
-            records.add(VaccinationRecord.annualBooster(pet, vaccine + " — nhắc lại", year,
+            records.add(VaccinationRecord.annualBooster(pet, vaccine + " - nhắc lại", year,
                 NOTE, today, dueSoonDays));
         }
         return List.copyOf(records);

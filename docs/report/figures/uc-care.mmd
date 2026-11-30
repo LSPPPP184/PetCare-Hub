@@ -1,0 +1,25 @@
+flowchart LR
+    V["Khách chưa đăng nhập"]
+    C["CUSTOMER"]
+    S["STAFF"]
+    A["ADMIN"]
+    subgraph SYS["PetCare Hub - Dịch vụ và sức khỏe"]
+        Services(["DV-01: Xem dịch vụ"])
+        Book(["DV-02–03: Đặt, xem, hủy lịch riêng"])
+        Assigned(["DV-04: Xử lý lịch được giao"])
+        All(["DV-05: Xử lý mọi lịch"])
+        Pet(["SK-01–02: Hồ sơ riêng và dời lịch tiêm"])
+        Health(["SK-03–04: Bản ghi sức khỏe, cảnh báo và xử lý tiêm"])
+        Demo(["SK-05: Tiến ngày sức khỏe trong demo"])
+    end
+    V --- Services
+    C --- Services
+    C --- Book
+    C --- Pet
+    S --- Services
+    S --- Assigned
+    S --- Health
+    A --- Services
+    A --- All
+    A --- Health
+    A --- Demo

@@ -23,16 +23,7 @@ public class SubscriptionService {
     private final LoyaltyPricingService pricing;
     private final Clock clock;
 
-    /**
-     * Khóa đơn trước kiểm tra/cấp gói, sourceKey UNIQUE theo dòng và đơn vị bảo vệ phát lại đồng thời.
-     * Đơn cũ có nhiều loại gói vẫn cấp đủ từng đơn vị; giới hạn một loại chỉ áp dụng lúc tạo đơn mới.
-     * Khóa ORDER:id:ITEM:itemId (thêm :UNIT:n khi quantity > 1) nhận diện quyền lợi mua mới.
-     * Biên nhận chỉ ghi một lần sau cả lô, cùng giao dịch hoàn tất đơn và cộng điểm.
-     * Giả định dữ liệu phiên bản trước được ghi nguyên tử: biên nhận cũ hoặc sourceKey ORDER:id
-     * nghĩa là toàn bộ quyền lợi của đơn đã cấp (có thể gộp nhiều suất). Giữ nguyên và không cấp lại,
-     * không xóa/chia lại Subscription cũ đang được lịch hẹn tham chiếu. Không hỗ trợ dữ liệu cũ bị sửa tay dở dang.
-     * Dòng chưa có snapshot dùng cấu hình hiện hành; gia hạn cập nhật gói đích từ snapshot của dòng gia hạn.
-     */
+
     @Transactional(propagation = Propagation.MANDATORY)
     public void grantOrder(Long orderId) {
         var order = locks.lock(Order.class, orderId);
@@ -60,11 +51,7 @@ public class SubscriptionService {
         }
         if (firstGranted != null) grants.saveAndFlush(new SubscriptionGrant(order, firstGranted));
     }
-    /**
-     * Chọn gói chung (ownedPet trống), còn hạn hôm nay và ngày hẹn, chứa đúng ID dịch vụ;
-     * ưu tiên endDate sớm nhất rồi ID nhỏ nhất. Lịch cũ chỉ có tên thú nên không dùng gói gắn riêng hồ sơ.
-     * Khóa khách trước mọi thao tác; khóa từng gói và đọc lại trước trừ, trong giao dịch tạo lịch.
-     */
+
     @Transactional(propagation = Propagation.MANDATORY)
     public Optional<Subscription> useOnce(User customer, ServiceItem service, LocalDate appointmentDate) {
         locks.lock(User.class, customer.getId());
@@ -123,7 +110,7 @@ public class SubscriptionService {
         s.requestRenewal(LocalDate.now(clock));
         var pack = locks.lock(Product.class, s.getCarePackage().getId());
         var cart = new Cart(s.getCustomer()); cart.add(pack, 1);
-        var order = Order.fromCart(cart, "Gia hạn gói chăm sóc — thanh toán mô phỏng");
+        var order = Order.fromCart(cart, "Gia hạn gói chăm sóc - thanh toán mô phỏng");
         order.renewSubscription(s);
         order.snapshotDiscount(pricing.snapshot(s.getCustomer().getId(), order.getTotalAmount(), true).discountAmount());
         return orders.save(order).getId();

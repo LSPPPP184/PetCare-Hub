@@ -4,7 +4,6 @@ import com.petcare.config.LoyaltyProperties;
 import com.petcare.domain.loyalty.MembershipTier;
 import java.math.*;
 
-/** Trừu tượng hóa cách làm tròn; các Strategy cụ thể chọn cấu hình quyền lợi của hạng. */
 public abstract class AbstractTierDiscount implements DiscountStrategy {
     private final LoyaltyProperties properties;
     private final MembershipTier tier;

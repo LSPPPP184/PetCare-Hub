@@ -6,21 +6,21 @@ Các test dưới đây là bằng chứng trong source test; kết quả thực
 
 | Pattern | File/class cụ thể | Vấn đề giải quyết | Vì sao chọn | Nếu không dùng |
 | --- | --- | --- | --- | --- |
-| State — Order | [Order:70](../src/main/java/com/petcare/domain/Order.java#L70); [OrderState:1](../src/main/java/com/petcare/domain/order/OrderState.java#L1) | Ràng buộc vòng đời đơn và hoàn kho khi hủy | Mỗi State mở đúng hành động; enum lưu chữ, hành vi đa hình | Chuỗi if/switch lặp ở controller/service dễ cho phép ship hoặc hoàn kho sai |
-| State — Appointment | [Appointment:86](../src/main/java/com/petcare/domain/Appointment.java#L86); [AppointmentState:1](../src/main/java/com/petcare/domain/appointment/AppointmentState.java#L1) | Không hoàn tất lịch khi chưa bắt đầu | State tách vòng đời khỏi chính sách giờ và quyền truy cập | Các cờ booked/done độc lập dễ tạo trạng thái mâu thuẫn |
-| State — VaccinationRecord | [ScheduledState:14](../src/main/java/com/petcare/domain/vaccination/ScheduledState.java#L14); [VaccinationRecord:1](../src/main/java/com/petcare/domain/VaccinationRecord.java#L1) | Phân loại theo ngày và ngăn sửa mũi đã tiêm | Tách State đang hoạt động và kết thúc; kiểm thử ca biên riêng | So sánh ngày rải rác dễ coi đúng ngày hẹn là quá hạn |
-| State — Subscription | [ActiveState:8](../src/main/java/com/petcare/domain/subscription/ActiveState.java#L8); [Subscription:1](../src/main/java/com/petcare/domain/Subscription.java#L1) | Số lượt, hết hạn, gia hạn và hủy | Quy tắc theo State kết hợp thời hạn rõ ràng | Setter trạng thái/lượt dễ làm gói hủy hồi sinh hoặc lượt âm |
-| Strategy — Matching | [MatchingService:44](../src/main/java/com/petcare/service/MatchingService.java#L44); [MatchingStrategy:1](../src/main/java/com/petcare/service/matching/MatchingStrategy.java#L1) | Hoán đổi thuật toán cho cùng câu trả lời | Registry nhận bean Strategy, service không biết cách tính điểm | if theo chế độ trong controller làm trộn lọc và tính điểm |
-| Strategy — Discount | [LoyaltyPricingService:23](../src/main/java/com/petcare/service/LoyaltyPricingService.java#L23); [DiscountStrategy:1](../src/main/java/com/petcare/domain/discount/DiscountStrategy.java#L1) | Giảm giá theo hạng và cấu hình | Bốn lớp BronzeDiscount/SilverDiscount/GoldDiscount/PlatinumDiscount dùng chung làm tròn | if theo hạng ở nhiều luồng dễ lệch giá đơn và lịch |
-| Simple Factory — Product | [ProductFactory:35](../src/main/java/com/petcare/domain/factory/ProductFactory.java#L35); [ProductService:1](../src/main/java/com/petcare/service/ProductService.java#L1) | Tạo đúng loại từ ProductForm | Registry creator tập trung năm loại sản phẩm | new từng loại trong controller làm phụ thuộc lớp cụ thể và lặp khởi tạo |
-| Observer — điểm và gói | [LoyaltyEventListener:15](../src/main/java/com/petcare/event/LoyaltyEventListener.java#L15); [SubscriptionEventListener:1](../src/main/java/com/petcare/event/SubscriptionEventListener.java#L1) | Hoàn tất đơn/lịch kích hoạt điểm; đơn cấp quyền lợi | Listener đồng bộ MANDATORY giữ tính nguyên tử; sourceKey chống phát lại | Service đơn gọi trực tiếp mọi module làm tăng liên kết; tách sau commit có thể mất đồng bộ |
-| Observer — tiêm phòng | [VaccinationStatusChangedListener:12](../src/main/java/com/petcare/event/VaccinationStatusChangedListener.java#L12); [VaccinationRecord:1](../src/main/java/com/petcare/domain/VaccinationRecord.java#L1) | Thông báo chuyển sắp đến hạn/quá hạn sau commit | AbstractAggregateRoot đăng ký sự kiện; listener ghi log sau giao dịch | Ghi log trước commit có thể báo thay đổi đã rollback |
-| Template Method — quy tắc mua | [TypedPurchasePolicy:11](../src/main/java/com/petcare/domain/purchase/TypedPurchasePolicy.java#L11); [AccessoryPurchasePolicy:1](../src/main/java/com/petcare/domain/purchase/AccessoryPurchasePolicy.java#L1) | Kiểm tra chung trước kiểm tra số lượng từng loại | validate() final gọi hook validateQuantity(); trình tự không bị lớp con bỏ qua | Lặp validate cho từng loại dễ quên kiểm tra active/số lượng dương |
-| Template Method — chấm điểm | [AbstractScoreStrategy:14](../src/main/java/com/petcare/service/matching/AbstractScoreStrategy.java#L14); [BudgetFirstStrategy:1](../src/main/java/com/petcare/service/matching/BudgetFirstStrategy.java#L1) | Giữ quy trình lọc/chấm/xếp hạng, thay trọng số | match()/score() gọi weight(); match không final nên khung chưa bị khóa bằng ngôn ngữ | Nhân bản hai thuật toán dễ lệch lọc cứng và thứ tự hòa điểm |
-| Adapter — quy tắc mua có kiểu | [AccessoryPurchasePolicy:12](../src/main/java/com/petcare/domain/purchase/AccessoryPurchasePolicy.java#L12); [TypedPurchasePolicy:1](../src/main/java/com/petcare/domain/purchase/TypedPurchasePolicy.java#L1) | Chuẩn hóa API mua/hoàn cho loại Product và proxy Hibernate | ProductPurchasePolicy bọc thao tác toForm/update, entity() unproxy và cast có kiểu | Service phải cast và cập nhật riêng từng loại ở nhiều nơi |
-| Repository — Spring Data JPA | [OrderRepository:11](../src/main/java/com/petcare/repository/OrderRepository.java#L11); [ProductRepository:1](../src/main/java/com/petcare/repository/ProductRepository.java#L1) | Tách truy vấn/persistence khỏi nghiệp vụ | Interface JpaRepository và JPQL/projection tái dùng, mock được | SQL/EntityManager rải trong controller làm khó kiểm thử và sửa truy vấn |
+| State - Order | [Order:70](../src/main/java/com/petcare/domain/Order.java#L70); [OrderState:1](../src/main/java/com/petcare/domain/order/OrderState.java#L1) | Ràng buộc vòng đời đơn và hoàn kho khi hủy | Mỗi State mở đúng hành động; enum lưu chữ, hành vi đa hình | Chuỗi if/switch lặp ở controller/service dễ cho phép ship hoặc hoàn kho sai |
+| State - Appointment | [Appointment:86](../src/main/java/com/petcare/domain/Appointment.java#L86); [AppointmentState:1](../src/main/java/com/petcare/domain/appointment/AppointmentState.java#L1) | Không hoàn tất lịch khi chưa bắt đầu | State tách vòng đời khỏi chính sách giờ và quyền truy cập | Các cờ booked/done độc lập dễ tạo trạng thái mâu thuẫn |
+| State - VaccinationRecord | [ScheduledState:14](../src/main/java/com/petcare/domain/vaccination/ScheduledState.java#L14); [VaccinationRecord:1](../src/main/java/com/petcare/domain/VaccinationRecord.java#L1) | Phân loại theo ngày và ngăn sửa mũi đã tiêm | Tách State đang hoạt động và kết thúc; kiểm thử ca biên riêng | So sánh ngày rải rác dễ coi đúng ngày hẹn là quá hạn |
+| State - Subscription | [ActiveState:8](../src/main/java/com/petcare/domain/subscription/ActiveState.java#L8); [Subscription:1](../src/main/java/com/petcare/domain/Subscription.java#L1) | Số lượt, hết hạn, gia hạn và hủy | Quy tắc theo State kết hợp thời hạn rõ ràng | Setter trạng thái/lượt dễ làm gói hủy hồi sinh hoặc lượt âm |
+| Strategy - Matching | [MatchingService:44](../src/main/java/com/petcare/service/MatchingService.java#L44); [MatchingStrategy:1](../src/main/java/com/petcare/service/matching/MatchingStrategy.java#L1) | Hoán đổi thuật toán cho cùng câu trả lời | Registry nhận bean Strategy, service không biết cách tính điểm | if theo chế độ trong controller làm trộn lọc và tính điểm |
+| Strategy - Discount | [LoyaltyPricingService:23](../src/main/java/com/petcare/service/LoyaltyPricingService.java#L23); [DiscountStrategy:1](../src/main/java/com/petcare/domain/discount/DiscountStrategy.java#L1) | Giảm giá theo hạng và cấu hình | Bốn lớp BronzeDiscount/SilverDiscount/GoldDiscount/PlatinumDiscount dùng chung làm tròn | if theo hạng ở nhiều luồng dễ lệch giá đơn và lịch |
+| Simple Factory - Product | [ProductFactory:35](../src/main/java/com/petcare/domain/factory/ProductFactory.java#L35); [ProductService:1](../src/main/java/com/petcare/service/ProductService.java#L1) | Tạo đúng loại từ ProductForm | Registry creator tập trung năm loại sản phẩm | new từng loại trong controller làm phụ thuộc lớp cụ thể và lặp khởi tạo |
+| Observer - điểm và gói | [LoyaltyEventListener:15](../src/main/java/com/petcare/event/LoyaltyEventListener.java#L15); [SubscriptionEventListener:1](../src/main/java/com/petcare/event/SubscriptionEventListener.java#L1) | Hoàn tất đơn/lịch kích hoạt điểm; đơn cấp quyền lợi | Listener đồng bộ MANDATORY giữ tính nguyên tử; sourceKey chống phát lại | Service đơn gọi trực tiếp mọi module làm tăng liên kết; tách sau commit có thể mất đồng bộ |
+| Observer - tiêm phòng | [VaccinationStatusChangedListener:12](../src/main/java/com/petcare/event/VaccinationStatusChangedListener.java#L12); [VaccinationRecord:1](../src/main/java/com/petcare/domain/VaccinationRecord.java#L1) | Thông báo chuyển sắp đến hạn/quá hạn sau commit | AbstractAggregateRoot đăng ký sự kiện; listener ghi log sau giao dịch | Ghi log trước commit có thể báo thay đổi đã rollback |
+| Template Method - quy tắc mua | [TypedPurchasePolicy:11](../src/main/java/com/petcare/domain/purchase/TypedPurchasePolicy.java#L11); [AccessoryPurchasePolicy:1](../src/main/java/com/petcare/domain/purchase/AccessoryPurchasePolicy.java#L1) | Kiểm tra chung trước kiểm tra số lượng từng loại | validate() final gọi hook validateQuantity(); trình tự không bị lớp con bỏ qua | Lặp validate cho từng loại dễ quên kiểm tra active/số lượng dương |
+| Template Method - chấm điểm | [AbstractScoreStrategy:14](../src/main/java/com/petcare/service/matching/AbstractScoreStrategy.java#L14); [BudgetFirstStrategy:1](../src/main/java/com/petcare/service/matching/BudgetFirstStrategy.java#L1) | Giữ quy trình lọc/chấm/xếp hạng, thay trọng số | match()/score() gọi weight(); match không final nên khung chưa bị khóa bằng ngôn ngữ | Nhân bản hai thuật toán dễ lệch lọc cứng và thứ tự hòa điểm |
+| Adapter - quy tắc mua có kiểu | [AccessoryPurchasePolicy:12](../src/main/java/com/petcare/domain/purchase/AccessoryPurchasePolicy.java#L12); [TypedPurchasePolicy:1](../src/main/java/com/petcare/domain/purchase/TypedPurchasePolicy.java#L1) | Chuẩn hóa API mua/hoàn cho loại Product và proxy Hibernate | ProductPurchasePolicy bọc thao tác toForm/update, entity() unproxy và cast có kiểu | Service phải cast và cập nhật riêng từng loại ở nhiều nơi |
+| Repository - Spring Data JPA | [OrderRepository:11](../src/main/java/com/petcare/repository/OrderRepository.java#L11); [ProductRepository:1](../src/main/java/com/petcare/repository/ProductRepository.java#L1) | Tách truy vấn/persistence khỏi nghiệp vụ | Interface JpaRepository và JPQL/projection tái dùng, mock được | SQL/EntityManager rải trong controller làm khó kiểm thử và sửa truy vấn |
 
-## State — Order
+## State - Order
 
 Minh họa trích từ [Order:70](../src/main/java/com/petcare/domain/Order.java#L70):
 
@@ -32,7 +32,7 @@ Minh họa trích từ [Order:70](../src/main/java/com/petcare/domain/Order.java
 
 Test chứng minh: [OrderStateTest#verifiesEveryTransitionAndRejectsInvalidActions](../src/test/java/com/petcare/OrderStateTest.java).
 
-## State — Appointment
+## State - Appointment
 
 Minh họa trích từ [Appointment:86](../src/main/java/com/petcare/domain/Appointment.java#L86):
 
@@ -44,7 +44,7 @@ Minh họa trích từ [Appointment:86](../src/main/java/com/petcare/domain/Appo
 
 Test chứng minh: [AppointmentStateTest#testsWholeTransitionTable](../src/test/java/com/petcare/AppointmentStateTest.java).
 
-## State — VaccinationRecord
+## State - VaccinationRecord
 
 Minh họa trích từ [ScheduledState:14](../src/main/java/com/petcare/domain/vaccination/ScheduledState.java#L14):
 
@@ -59,7 +59,7 @@ Minh họa trích từ [ScheduledState:14](../src/main/java/com/petcare/domain/v
 
 Test chứng minh: [VaccinationStateTest#scheduledChecksExactDateBoundaries](../src/test/java/com/petcare/VaccinationStateTest.java).
 
-## State — Subscription
+## State - Subscription
 
 Minh họa trích từ [ActiveState:8](../src/main/java/com/petcare/domain/subscription/ActiveState.java#L8):
 
@@ -72,7 +72,7 @@ Minh họa trích từ [ActiveState:8](../src/main/java/com/petcare/domain/subsc
 
 Test chứng minh: [SubscriptionStateTest#inclusiveExpiryAndLastUseAndRefund](../src/test/java/com/petcare/SubscriptionStateTest.java).
 
-## Strategy — Matching
+## Strategy - Matching
 
 Minh họa trích từ [MatchingService:44](../src/main/java/com/petcare/service/MatchingService.java#L44):
 
@@ -89,7 +89,7 @@ Minh họa trích từ [MatchingService:44](../src/main/java/com/petcare/service
 
 Test chứng minh: [MatchingStrategyTest#strategiesReverseRankingForSameAnswers](../src/test/java/com/petcare/MatchingStrategyTest.java).
 
-## Strategy — Discount
+## Strategy - Discount
 
 Minh họa trích từ [LoyaltyPricingService:23](../src/main/java/com/petcare/service/LoyaltyPricingService.java#L23):
 
@@ -103,7 +103,7 @@ Minh họa trích từ [LoyaltyPricingService:23](../src/main/java/com/petcare/s
 
 Test chứng minh: [LoyaltyDomainTest#strategyUsesTierRate](../src/test/java/com/petcare/LoyaltyDomainTest.java).
 
-## Simple Factory — Product
+## Simple Factory - Product
 
 Minh họa trích từ [ProductFactory:35](../src/main/java/com/petcare/domain/factory/ProductFactory.java#L35):
 
@@ -115,7 +115,7 @@ Minh họa trích từ [ProductFactory:35](../src/main/java/com/petcare/domain/f
 
 Test chứng minh: [ProductFactoryTest#createsCorrectSubtype](../src/test/java/com/petcare/ProductFactoryTest.java).
 
-## Observer — điểm và gói
+## Observer - điểm và gói
 
 Minh họa trích từ [LoyaltyEventListener:15](../src/main/java/com/petcare/event/LoyaltyEventListener.java#L15):
 
@@ -128,7 +128,7 @@ Minh họa trích từ [LoyaltyEventListener:15](../src/main/java/com/petcare/ev
 
 Test chứng minh: [LoyaltyIntegrationTest#rollbackCompletionAlsoRollsBackPointsAndLedger](../src/test/java/com/petcare/LoyaltyIntegrationTest.java).
 
-## Observer — tiêm phòng
+## Observer - tiêm phòng
 
 Minh họa trích từ [VaccinationStatusChangedListener:12](../src/main/java/com/petcare/event/VaccinationStatusChangedListener.java#L12):
 
@@ -137,14 +137,14 @@ Minh họa trích từ [VaccinationStatusChangedListener:12](../src/main/java/co
     public void onStatusChanged(VaccinationStatusChangedEvent event) {
         String label = new VaccinationStateFactory(VaccinationStateFactory.DEFAULT_DUE_SOON_DAYS)
             .from(event.getCurrentState()).getLabel();
-        log.info("Lịch tiêm #{}: {} — {}, ngày hẹn {}, ngày kiểm tra {}.", event.getRecordId(),
+        log.info("Lịch tiêm #{}: {} - {}, ngày hẹn {}, ngày kiểm tra {}.", event.getRecordId(),
             event.getVaccineName(), label, event.getScheduledDate(), event.getObservedOn());
     }
 ```
 
 Test chứng minh: [PetHealthPersistenceTest#rollbackDoesNotLogUncommittedStatus](../src/test/java/com/petcare/PetHealthPersistenceTest.java).
 
-## Template Method — quy tắc mua
+## Template Method - quy tắc mua
 
 Minh họa trích từ [TypedPurchasePolicy:11](../src/main/java/com/petcare/domain/purchase/TypedPurchasePolicy.java#L11):
 
@@ -159,7 +159,7 @@ Minh họa trích từ [TypedPurchasePolicy:11](../src/main/java/com/petcare/dom
 
 Test chứng minh: [CartPurchaseTest#hiddenProductAndNonPositiveQuantityAreRejected](../src/test/java/com/petcare/CartPurchaseTest.java).
 
-## Template Method — chấm điểm
+## Template Method - chấm điểm
 
 Minh họa trích từ [AbstractScoreStrategy:14](../src/main/java/com/petcare/service/matching/AbstractScoreStrategy.java#L14):
 
@@ -177,7 +177,7 @@ Minh họa trích từ [AbstractScoreStrategy:14](../src/main/java/com/petcare/s
 
 Test chứng minh: [MatchingStrategyTest#scoreBreakdownAddsUpAndTiesUseId](../src/test/java/com/petcare/MatchingStrategyTest.java).
 
-## Adapter — quy tắc mua có kiểu
+## Adapter - quy tắc mua có kiểu
 
 Minh họa trích từ [AccessoryPurchasePolicy:12](../src/main/java/com/petcare/domain/purchase/AccessoryPurchasePolicy.java#L12):
 
@@ -193,7 +193,7 @@ Minh họa trích từ [AccessoryPurchasePolicy:12](../src/main/java/com/petcare
 
 Test chứng minh: [CartPurchaseTest#accessoryAggregatesQuantityAndRestoresStock](../src/test/java/com/petcare/CartPurchaseTest.java).
 
-## Repository — Spring Data JPA
+## Repository - Spring Data JPA
 
 Minh họa trích từ [OrderRepository:11](../src/main/java/com/petcare/repository/OrderRepository.java#L11):
 

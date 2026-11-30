@@ -5,7 +5,6 @@ import org.hibernate.Hibernate;
 import java.util.Map;
 import java.util.function.Function;
 
-/** Registry dịch vụ đặt lịch, không phân nhánh theo lớp sản phẩm ở service/controller. */
 public final class AppointmentServices {
     private AppointmentServices() {}
     private static final Map<ProductType, Function<Product, ServiceItem>> TYPES = Map.of(

@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.*;
 import java.math.BigDecimal;
 
-/** Hai hồ sơ minh họa theo ngày chạy; seed lại không nhân đôi hoặc ghi đè thao tác demo. */
 @Component @Profile("demo")
 public class PetHealthDemoSeeder {
     private static final String COMPLETED_MARKER = "Mũi đã tiêm (demo)";

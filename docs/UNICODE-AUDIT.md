@@ -1,4 +1,4 @@
-# Rà soát Unicode — 14/11/2026
+# Rà soát Unicode - 14/11/2026
 
 Phạm vi: mã nguồn, test, cấu hình và tài liệu trong repository; loại trừ `.git` và đầu ra build `target`. Không sửa database đang chạy.
 

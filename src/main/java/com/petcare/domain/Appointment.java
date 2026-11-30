@@ -38,7 +38,6 @@ public class Appointment {
     @Column(precision = 19, scale = 2) private BigDecimal finalAmount;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20) private AppointmentStatus stateName;
 
-    /** Chụp giá và thời lượng lúc đặt; thời điểm truyền vào là giờ Việt Nam. */
     public static Appointment create(User customer, String petName, Species species, ServiceItem service,
                                      User staff, LocalDateTime start, String note) {
         if (customer == null || customer.getRole() != Role.CUSTOMER || staff == null || staff.getRole() != Role.STAFF)
@@ -62,7 +61,7 @@ public class Appointment {
     @Transient public AppointmentState getState() { return AppointmentStateFactory.from(stateName); }
     public BigDecimal getDiscountAmount() { return discountAmount == null ? BigDecimal.ZERO : discountAmount; }
     public BigDecimal getFinalAmount() { return finalAmount == null ? price : finalAmount; }
-    /** Chụp giảm giá lúc tạo, không cho thay đổi sau khi lịch hẹn đã lưu. */
+
     public void snapshotDiscount(BigDecimal discount) {
         if (id != null || discount == null || discount.signum() < 0 || discount.compareTo(price) > 0)
             throw new AppointmentException("Khoản giảm giá không hợp lệ hoặc lịch hẹn đã được lưu.");
@@ -70,7 +69,6 @@ public class Appointment {
         finalAmount = price.subtract(discountAmount);
     }
     public void book() { stateName = getState().book(this); }
-    /** Ghi dấu lượt đã dùng để hoàn đúng gói; lịch miễn phí không tiếp tục giảm giá theo hạng. */
     public void applySubscription(Subscription subscription) {
         if (id != null || this.subscription != null || subscription == null
                 || !java.util.Objects.equals(customer.getId(), subscription.getCustomer().getId()))

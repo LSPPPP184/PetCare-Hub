@@ -1,4 +1,4 @@
-# GĐ7 — Thẻ thành viên
+# GĐ7 - Thẻ thành viên
 
 ## Thiết kế và quy ước
 
@@ -101,4 +101,4 @@ mvn test
 
 Bao gồm Strategy/rate/ngưỡng đúng biên, Clock cố định, Observer cho cả đơn/lịch, replay đồng thời, rollback hoàn tất và voucher, không âm, hạng không giảm khi đổi điểm, snapshot giá, preview giỏ/đặt lịch, quyền truy cập/CSRF, điều hướng menu/trang chủ bốn vai trò, và seed chạy lại không trùng. Kết quả SQL Server thật cần người vận hành kiểm tra bằng các bước trên; test tự động dùng H2 ở profile `test`.
 
-Kết quả ngày 17/11/2026: **387 test, 0 thất bại, 0 lỗi, 0 bỏ qua — BUILD SUCCESS**, Java 21, Spring Boot 3.5.16. Chưa kiểm chứng trên SQL Server thật do chưa có thông tin đăng nhập.
+Kết quả ngày 17/11/2026: **387 test, 0 thất bại, 0 lỗi, 0 bỏ qua - BUILD SUCCESS**, Java 21, Spring Boot 3.5.16. Chưa kiểm chứng trên SQL Server thật do chưa có thông tin đăng nhập.

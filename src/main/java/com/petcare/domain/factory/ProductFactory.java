@@ -4,7 +4,6 @@ import com.petcare.dto.ProductForm;
 import java.util.*;
 import java.util.function.Function;
 import org.springframework.stereotype.Component;
-/** Factory tập trung khởi tạo từng lớp sản phẩm bằng bảng creator, tránh phân nhánh theo loại. */
 @Component public class ProductFactory  {
     private final Map<ProductType,Function<ProductForm,Product>> creators=Map.of( ProductType.PET,f-> {
         var p=new Pet();

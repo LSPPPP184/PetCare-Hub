@@ -26,14 +26,12 @@ public class CartController {
         cartModel(model);
         return "commerce/cart";
     }
-    @PostMapping("/cart/items") String add(@RequestParam Long productId, @Valid @ModelAttribute QuantityForm form,
-                                         RedirectAttributes flash) {
+    @PostMapping("/cart/items") String add(@RequestParam Long productId, @Valid @ModelAttribute QuantityForm form, RedirectAttributes flash) {
         service.addItem(productId, form.getQuantity());
         flash.addFlashAttribute("success", "Đã thêm sản phẩm vào giỏ hàng.");
         return "redirect:/cart";
     }
-    @PostMapping("/cart/items/{id}/quantity") String quantity(@PathVariable Long id,
-            @Valid @ModelAttribute QuantityForm form, RedirectAttributes flash) {
+    @PostMapping("/cart/items/{id}/quantity") String quantity(@PathVariable Long id, @Valid @ModelAttribute QuantityForm form, RedirectAttributes flash) {
         service.setQuantity(id, form.getQuantity());
         flash.addFlashAttribute("success", "Đã cập nhật số lượng.");
         return "redirect:/cart";

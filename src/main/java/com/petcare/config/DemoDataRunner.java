@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Khởi tạo demo theo thứ tự trong một giao dịch; database có dữ liệu được giữ nguyên hoàn toàn. */
+
 @Component @Profile("demo") @RequiredArgsConstructor
 public class DemoDataRunner implements CommandLineRunner {
     private final UserRepository users;

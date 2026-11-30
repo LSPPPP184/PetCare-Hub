@@ -12,7 +12,6 @@ import java.time.*;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Đơn demo qua API State và policy tồn kho; chỉ tạo một lần khi bảng đơn còn trống. */
 @Component @Profile("demo") @RequiredArgsConstructor
 public class OrderDemoSeeder {
     private final OrderRepository orders;
@@ -29,7 +28,7 @@ public class OrderDemoSeeder {
         for (int month = 0; month < 6; month++) {
             var cart = new Cart(customer);
             for (int i = 0; i < 6; i++) cart.add(accessories.get(i), 1 + month % 2);
-            var order = Order.fromCart(cart, "12 Nguyễn Trãi, Thành phố Hồ Chí Minh — đơn minh họa");
+            var order = Order.fromCart(cart, "12 Nguyễn Trãi, Thành phố Hồ Chí Minh - đơn minh họa");
             order.assignSeedKey("DEMO:ORDER:MONTH:" + month);
             order.recordCreatedAt(current.minusMonths(month).atDay(1).atStartOfDay());
             confirm(order); order.ship(); order.complete(); orders.save(order);
@@ -38,7 +37,7 @@ public class OrderDemoSeeder {
             o -> { confirm(o); o.ship(); }, Order::cancel);
         for (int i = 0; i < transitions.size(); i++) {
             var cart = new Cart(customer); cart.add(accessories.get(6), 1);
-            var order = Order.fromCart(cart, "24 Lê Lợi, Thành phố Hồ Chí Minh — đơn minh họa");
+            var order = Order.fromCart(cart, "24 Lê Lợi, Thành phố Hồ Chí Minh - đơn minh họa");
             order.assignSeedKey("DEMO:ORDER:STATE:" + i);
             transitions.get(i).accept(order); orders.save(order);
         }

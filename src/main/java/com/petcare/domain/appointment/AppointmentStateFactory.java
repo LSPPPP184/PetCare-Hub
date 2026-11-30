@@ -3,7 +3,6 @@ package com.petcare.domain.appointment;
 import java.util.Map;
 import java.util.Objects;
 
-/** Factory dựng State bất biến từ enum đã lưu, cùng cách làm của Order. */
 public final class AppointmentStateFactory {
     private AppointmentStateFactory() {}
     private static final Map<AppointmentStatus, AppointmentState> STATES = Map.of(

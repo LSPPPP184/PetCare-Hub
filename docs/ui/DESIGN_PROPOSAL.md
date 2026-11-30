@@ -6,7 +6,7 @@ Giữ nguyên luồng Thymeleaf, quyền truy cập và State hiện tại. Ưu 
 
 Các bản mẫu chạy ngoại tuyến, không tải Bootstrap, Google Fonts, Bootstrap Icons hay thư viện mới. Minh họa SVG tự dựng nằm trong preview. JavaScript thuần chỉ dùng cho tìm/lọc/sắp sản phẩm, cập nhật chi tiết theo sản phẩm đã chọn và phản hồi nút mô phỏng. Biểu đồ hoàn toàn bằng HTML/CSS.
 
-## A — Nhà của những người bạn (ấm áp, thân thiện)
+## A - Nhà của những người bạn (ấm áp, thân thiện)
 
 Phong cách cửa hàng gần gũi: nền giấy kem, xanh lá trầm, đất nung; tiêu đề serif, khối hình vòm, minh họa thú cưng lớn. Trang chủ kể câu chuyện chăm sóc; danh mục có bộ lọc bên trái; hồ sơ giống sổ chăm sóc; dashboard nhẹ và thoáng.
 
@@ -29,7 +29,7 @@ Phong cách cửa hàng gần gũi: nền giấy kem, xanh lá trầm, đất nu
 - Ưu: dễ tạo cảm giác chăm sóc, hợp cả bán hàng lẫn hồ sơ sức khỏe, nhận diện riêng mà vẫn gần Bootstrap.
 - Nhược: tiêu đề serif và khoảng trắng chiếm diện tích; dashboard cần giữ body sans-serif và số căn thẳng để không chậm đọc.
 
-## B — Chăm sóc tinh gọn (hiện đại, tối giản)
+## B - Chăm sóc tinh gọn (hiện đại, tối giản)
 
 Phong cách cửa hàng chuyên nghiệp, thiên về dữ liệu: nền xám lạnh, mực đậm và teal. Tiêu đề sans-serif đậm, lưới chính xác, đường kẻ phân cấp; hero hai nửa cân bằng, dải thông tin gọn; bộ lọc danh mục nằm ngang; dashboard có thanh điều hướng dọc ở desktop.
 
@@ -52,7 +52,7 @@ Phong cách cửa hàng chuyên nghiệp, thiên về dữ liệu: nền xám l�
 - Ưu: dễ đọc số liệu, dễ triển khai bằng Thymeleaf/Bootstrap, phù hợp nhân viên dùng hằng ngày.
 - Nhược: ít cảm xúc hơn A; cần minh họa và nội dung tốt để cửa hàng không giống phần mềm quản trị thuần túy.
 
-## C — Hội bạn bốn chân (tươi sáng, năng động)
+## C - Hội bạn bốn chân (tươi sáng, năng động)
 
 Phong cách vui tươi với tím đậm, vàng nắng, viền mực và bóng cứng. Hero tiêu đề lớn, minh họa nghiêng nhẹ như nhãn dán; các ô khám phá có nền xen kẽ; bộ lọc ngang; dashboard số liệu thành ô màu nhưng bảng vẫn nền trắng.
 
@@ -108,6 +108,6 @@ Màu thương hiệu thay đổi, ý nghĩa trạng thái không thay đổi. Ba
 
 ## Đề xuất chọn A
 
-**Khuyên chọn A — Nhà của những người bạn.** Hướng này cân bằng giữa cửa hàng thân thiện và chăm sóc sức khỏe, giúp PetCare Hub có nhận diện riêng trong bài tập lớn mà vẫn dễ chuyển sang fragment Thymeleaf và Bootstrap. Giữ sans-serif ở form, bảng và dashboard để đọc dữ liệu rõ. B phù hợp hơn nếu ưu tiên tốc độ thao tác nội bộ; C phù hợp nếu muốn định vị vui nhộn và cá tính mạnh.
+**Khuyên chọn A - Nhà của những người bạn.** Hướng này cân bằng giữa cửa hàng thân thiện và chăm sóc sức khỏe, giúp PetCare Hub có nhận diện riêng trong bài tập lớn mà vẫn dễ chuyển sang fragment Thymeleaf và Bootstrap. Giữ sans-serif ở form, bảng và dashboard để đọc dữ liệu rõ. B phù hợp hơn nếu ưu tiên tốc độ thao tác nội bộ; C phù hợp nếu muốn định vị vui nhộn và cá tính mạnh.
 
 Không có đề nghị duyệt thư viện/phông ngoài trong vòng này. Sau khi chọn hướng mới lập kế hoạch tích hợp; vòng hiện tại không sửa menu, template, Java hay database của ứng dụng.

@@ -38,7 +38,7 @@ Pet "1" --> "0..1" PetProfile : profile
 
 Nguồn: [Product:1](../src/main/java/com/petcare/domain/Product.java#L1), [ServiceItem:1](../src/main/java/com/petcare/domain/ServiceItem.java#L1), [MonthlyCarePackage:1](../src/main/java/com/petcare/domain/MonthlyCarePackage.java#L1).
 
-## 2. State Order — domain.order
+## 2. State Order - domain.order
 
 Luồng chính PENDING → CONFIRMED → SHIPPING → COMPLETED; PENDING/CONFIRMED có thể hủy. Chỉ hủy từ CONFIRMED hoàn kho. State quyết định chuyển, OrderService xử lý kho và sự kiện trong giao dịch.
 
@@ -64,7 +64,7 @@ AbstractOrderState <|-- CancelledState
 
 Nguồn: [Order:1](../src/main/java/com/petcare/domain/Order.java#L1), [OrderState:1](../src/main/java/com/petcare/domain/order/OrderState.java#L1), [OrderStateFactory:1](../src/main/java/com/petcare/domain/order/OrderStateFactory.java#L1).
 
-## 3. State Appointment — domain.appointment
+## 3. State Appointment - domain.appointment
 
 BOOKED → IN_PROGRESS → DONE; chỉ BOOKED cho hủy. Quy tắc giờ làm việc, trùng lịch và khách hủy trước ít nhất hai giờ nằm ở AppointmentPolicy/AppointmentService, không nằm hết trong State.
 
@@ -89,7 +89,7 @@ AbstractAppointmentState <|-- CancelledState
 
 Nguồn: [Appointment:1](../src/main/java/com/petcare/domain/Appointment.java#L1), [AppointmentState:1](../src/main/java/com/petcare/domain/appointment/AppointmentState.java#L1), [AppointmentStateFactory:1](../src/main/java/com/petcare/domain/appointment/AppointmentStateFactory.java#L1).
 
-## 4. State VaccinationRecord — domain.vaccination
+## 4. State VaccinationRecord - domain.vaccination
 
 SCHEDULED → DUE_SOON → OVERDUE theo ngày; có thể đi thẳng từ SCHEDULED tới OVERDUE. Ba State còn hoạt động cho hoàn tất hoặc đổi lịch; COMPLETED là kết thúc. Đổi lịch phân loại lại ngay theo ngày mới. Ngưỡng mặc định bảy ngày, đúng ngày hẹn vẫn DUE_SOON.
 
@@ -116,7 +116,7 @@ ScheduledState : int dueSoonDays
 
 Nguồn: [VaccinationRecord:1](../src/main/java/com/petcare/domain/VaccinationRecord.java#L1), [VaccinationState:1](../src/main/java/com/petcare/domain/vaccination/VaccinationState.java#L1), [VaccinationStateFactory:1](../src/main/java/com/petcare/domain/vaccination/VaccinationStateFactory.java#L1).
 
-## 5. State Subscription — domain.subscription
+## 5. State Subscription - domain.subscription
 
 ACTIVE dùng lượt; lượt cuối hoặc quá endDate chuyển EXPIRED. ACTIVE gần hết hạn và EXPIRED có thể gia hạn qua đơn hàng; CANCELLED không hồi sinh. Subscription giữ số lượt/dịch vụ đã chốt. Hoàn lượt do hủy lịch là hành vi riêng restoreUse(), chỉ có thể hồi phục gói hết lượt nhưng chưa quá ngày.
 

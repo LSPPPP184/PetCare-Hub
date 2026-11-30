@@ -6,7 +6,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
 
-/** DTO tạo trong transaction, không để view truy cập entity hoặc thông tin đăng nhập. */
 public record AppointmentView(Long id, String customerName, String petName, String petSpecies, String serviceName,
                               String staffName, LocalDateTime startTime, LocalDateTime endTime, String note,
                               BigDecimal price, String label, String badgeClass, List<AppointmentAction> actions,

@@ -7,10 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Điều phối State và tồn kho trong một transaction. Confirm đánh dấu Pet SOLD;
- * cancel từ CONFIRMED hoàn kho, từ PENDING không hoàn. SHIPPING không được hủy.
- */
+
 @Service
 @Transactional
 @RequiredArgsConstructor

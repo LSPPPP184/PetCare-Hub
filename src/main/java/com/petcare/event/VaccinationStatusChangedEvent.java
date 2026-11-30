@@ -6,10 +6,6 @@ import lombok.Getter;
 import org.springframework.context.ApplicationEvent;
 import java.time.LocalDate;
 
-/**
- * Observer: domain đăng ký sự kiện, Spring Data phát khi save; listener không gắn vào State.
- * Chụp trạng thái/ngày/vaccine tại lúc chuyển để các thay đổi tiếp theo không sửa nội dung sự kiện.
- */
 @Getter
 public class VaccinationStatusChangedEvent extends ApplicationEvent {
     private final VaccinationStatus previousState;

@@ -1,0 +1,14 @@
+{
+  "local_links_checked": 379,
+  "controller_routes": 73,
+  "tests": {
+    "tests": 509,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_classes": 43,
+  "hashes_checked": 389,
+  "changed_source_files": [],
+  "errors": []
+}

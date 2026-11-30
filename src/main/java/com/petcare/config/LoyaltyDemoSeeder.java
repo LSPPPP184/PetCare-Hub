@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.*;
 import java.util.Locale;
 
-/** Seed nhận diện bằng email và sourceKey cố định; không đặt lại số dư khi khởi động lại. */
+
 @Component @Profile("demo") @RequiredArgsConstructor
 public class LoyaltyDemoSeeder {
     private final UserRepository users;
@@ -35,7 +35,7 @@ public class LoyaltyDemoSeeder {
                 : properties.tier(tier).getThreshold();
             account.credit(points, properties);
             transactions.save(new PointTransaction(account, PointTransactionType.ADJUST, points,
-                "Điểm khởi tạo thẻ thành viên " + properties.tier(tier).getName() + " — dữ liệu minh họa",
+                "Điểm khởi tạo thẻ thành viên " + properties.tier(tier).getName() + " - dữ liệu minh họa",
                 null, null, LocalDateTime.now(clock), key));
         }
     }

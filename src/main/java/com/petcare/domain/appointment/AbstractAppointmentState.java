@@ -3,7 +3,6 @@ package com.petcare.domain.appointment;
 import com.petcare.domain.Appointment;
 import com.petcare.domain.order.InvalidStateTransitionException;
 
-/** Mặc định từ chối; từng State chỉ mở đúng hành động hợp lệ. */
 public abstract class AbstractAppointmentState implements AppointmentState {
     protected InvalidStateTransitionException invalid(String action) {
         return new InvalidStateTransitionException("Không thể " + action + " lịch hẹn ở trạng thái " + getLabel() + ".");

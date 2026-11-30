@@ -1,6 +1,5 @@
 package com.petcare.domain;
 
-/** Ràng buộc dùng chung để hồ sơ sức khỏe không vượt giới hạn lưu trữ. */
 final class PetHealthValidation {
     private PetHealthValidation() {}
 

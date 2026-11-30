@@ -13,7 +13,6 @@ public interface LoyaltyAccountRepository extends JpaRepository<LoyaltyAccount, 
     long countMembers(long lower, Long upper);
     Optional<LoyaltyAccount> findByCustomerId(Long customerId);
 
-    /** Chỉ đọc các thẻ đã mở; fetch khách cùng trang để không phát sinh N+1 hoặc khóa ghi. */
     @Query(value = """
         select a from LoyaltyAccount a join fetch a.customer c
         where a.totalPoints >= :lower and (:upper is null or a.totalPoints < :upper)

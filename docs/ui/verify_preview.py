@@ -122,7 +122,7 @@ ids.filters.events.reset({preventDefault(){}}); assert.equal(cards.filter(c=>!c.
 const order=[]; ids['product-grid'].appendChild = card => order.push(+card.dataset.price);
 ids.sort.value='desc'; ids.filters.events.submit({preventDefault(){}});
 assert.deepEqual(order,[8500000,790000,245000,220000,185000,95000]);
-for (const [id,name,service] of [['bowl','Bát gốm Mây ấm',false],['grooming','Tắm và chăm sóc lông',true],['pet','Bông — Corgi thân thiện',false]]) {
+for (const [id,name,service] of [['bowl','Bát gốm Mây ấm',false],['grooming','Tắm và chăm sóc lông',true],['pet','Bông - Corgi thân thiện',false]]) {
   const fields=Object.fromEntries(['demo-purchase','detail-name','detail-category','detail-description','detail-spec','detail-price','detail-image','quantity-field','purchase-button','purchase-feedback','quantity'].map(id=>[id,element('2')]));
   const doc={getElementById:id=>fields[id]||null};
   vm.runInNewContext(source,{document:doc,location:{search:'?item='+id},URLSearchParams,Intl});

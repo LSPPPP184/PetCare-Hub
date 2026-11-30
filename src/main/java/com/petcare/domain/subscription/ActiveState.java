@@ -3,7 +3,6 @@ package com.petcare.domain.subscription;
 import com.petcare.domain.Subscription;
 import java.time.LocalDate;
 
-/** Gói có hiệu lực hết ngày endDate; lượt cuối chuyển hết hạn ngay. */
 public final class ActiveState extends AbstractSubscriptionState {
     public SubscriptionStatus useOnce(Subscription s, LocalDate today) {
         if (!s.isUsableOn(today)) throw invalid();

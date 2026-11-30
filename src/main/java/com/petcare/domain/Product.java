@@ -32,11 +32,7 @@ import com.petcare.dto.ProductForm;
         basePrice=f.getBasePrice();
         imageUrl=f.getImageUrl();
     }
-    /**
-     * Cập nhật thông tin từ trang quản lý. Sau khi tạo, tồn kho và trạng thái Pet
-     * chỉ đổi qua confirm/cancel dưới CommerceLocks; lớp con bảo vệ các trường đó.
-     * Không bổ sung thao tác điều chỉnh tồn kho riêng ở giai đoạn này.
-     */
+
     public void updateCatalog(ProductForm f) {
         update(f);
     }
@@ -56,7 +52,7 @@ import com.petcare.dto.ProductForm;
     }
     public abstract String getCategory();
     public abstract ProductType getType();
-    /** Mặc định sản phẩm không cấp gói; lớp gói tháng cung cấp quyền lợi bằng đa hình. */
+
     public java.util.Optional<MonthlyCarePackage> subscriptionPackage() { return java.util.Optional.empty(); }
     public void configureCoveredServices(java.util.Collection<ServiceItem> services) {}
 }

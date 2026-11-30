@@ -3,7 +3,6 @@ package com.petcare.domain.appointment;
 import com.petcare.domain.Appointment;
 import java.util.Set;
 
-/** State đã đặt: cho bắt đầu hoặc hủy, không cho đặt lại lịch cũ. */
 public final class BookedState extends AbstractAppointmentState {
     public AppointmentStatus book(Appointment a) {
         if (a.getStateName() != null) throw invalid("đặt lại");

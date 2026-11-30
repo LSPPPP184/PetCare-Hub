@@ -6,7 +6,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.*;
 
-/** Observer cấp gói trong giao dịch hoàn tất đơn; lỗi cấp gói rollback cả đơn và điểm. */
 @Component @RequiredArgsConstructor
 public class SubscriptionEventListener {
     private final SubscriptionService subscriptions;
