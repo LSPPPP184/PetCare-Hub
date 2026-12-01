@@ -1,5 +1,7 @@
 package com.petcare.dto;
 
+import com.petcare.domain.PhoneNumber;
+import com.petcare.dto.validation.ValidPhone;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,12 +23,10 @@ public class RegistrationRequest {
     @Pattern(regexp = "[\\x20-\\x7E]*", message = "Mật khẩu chỉ dùng ký tự ASCII có thể in.")
     private String password;
 
-    @Size(max = 20, message = "Số điện thoại tối đa 20 ký tự.")
-    @Pattern(regexp = "^$|(?=(?:[^0-9]*[0-9]){8,20}[^0-9]*$)\\+?[0-9 ()-]+",
-        message = "Số điện thoại không hợp lệ.")
+    @ValidPhone
     private String phone;
 
     public void setPhone(String phone) {
-        this.phone = phone == null ? null : phone.strip().replaceAll("\\s+", " ");
+        this.phone = PhoneNumber.normalize(phone);
     }
 }

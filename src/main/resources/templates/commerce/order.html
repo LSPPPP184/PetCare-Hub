@@ -11,6 +11,7 @@
     <section class="pc-panel pc-section-compact"><h2>Thông tin nhận hàng</h2><dl class="row pc-facts">
         <dt class="col-sm-3">Khách hàng</dt><dd class="col-sm-9" th:text="${order.customerName + ' - ' + order.customerEmail}"></dd>
         <dt class="col-sm-3">Ngày đặt</dt><dd class="col-sm-9" th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></dd>
+        <dt class="col-sm-3">Số điện thoại người nhận</dt><dd class="col-sm-9" th:text="${#strings.isEmpty(order.recipientPhone) ? 'Chưa có' : order.recipientPhone}"></dd>
         <dt class="col-sm-3">Địa chỉ giao hàng</dt><dd class="col-sm-9" th:text="${order.shippingAddress}"></dd>
     </dl></section><div class="pc-two-column pc-order-content">
     <div class="table-responsive pc-table-wrap" tabindex="0" aria-label="Sản phẩm đã đặt"><table class="table">

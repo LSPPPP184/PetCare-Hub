@@ -82,11 +82,11 @@ class CartPurchaseTest {
     }
     @Test void orderSnapshotsPriceAndRejectsEmptyCartOrAddress() {
         var cart = cart();
-        assertThatThrownBy(() -> Order.fromCart(cart, "Địa chỉ")).isInstanceOf(PurchaseException.class);
+        assertThatThrownBy(() -> Order.fromCart(cart, "Địa chỉ", "0901234567")).isInstanceOf(PurchaseException.class);
         var product = product(ProductType.ACCESSORY);
         cart.add(product, 2);
-        assertThatThrownBy(() -> Order.fromCart(cart, " ")).isInstanceOf(PurchaseException.class);
-        var order = Order.fromCart(cart, " Địa chỉ ");
+        assertThatThrownBy(() -> Order.fromCart(cart, " ", "0901234567")).isInstanceOf(PurchaseException.class);
+        var order = Order.fromCart(cart, " Địa chỉ ", "0901234567");
         var form = product.toForm();
         form.setBasePrice(new BigDecimal("999"));
         product.update(form);

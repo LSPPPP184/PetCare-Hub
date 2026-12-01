@@ -57,7 +57,7 @@ class PetHealthDomainTest {
         Pet product = (Pet) new ProductFactory().create(form);
         var cart = new Cart(pet(Species.DOG, TODAY).getOwner());
         cart.add(product, 1);
-        var order = Order.fromCart(cart, "Địa chỉ");
+        var order = Order.fromCart(cart, "Địa chỉ", "0901234567");
         assertThatThrownBy(() -> OwnedPet.fromCompletedOrder(order, product, TODAY, TODAY))
             .isInstanceOf(IllegalArgumentException.class);
         order.confirm(); order.ship();

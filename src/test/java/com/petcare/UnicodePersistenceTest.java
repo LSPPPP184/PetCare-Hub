@@ -59,6 +59,10 @@ class UnicodePersistenceTest {
             }
             assertThat(metadata.getEntityBinding(User.class.getName()).getProperty("fullName").getColumns().getFirst()
                 .getSqlType(metadata)).isEqualTo("nvarchar(100)");
+            var phone = metadata.getEntityBinding(Order.class.getName()).getProperty("recipientPhone");
+            assertThat(phone.getColumns().getFirst().getSqlType(metadata)).isEqualTo("nvarchar(20)");
+            assertThat(phone.getColumns().getFirst().isNullable()).isTrue();
+            assertThat(phone.isUpdateable()).isFalse();
         } finally { StandardServiceRegistryBuilder.destroy(registry); }
     }
 }

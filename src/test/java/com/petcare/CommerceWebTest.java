@@ -7,6 +7,8 @@ import com.petcare.repository.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -34,6 +36,7 @@ class CommerceWebTest {
     @Autowired UserRepository users;
     @Autowired PasswordEncoder encoder;
     @Autowired PlatformTransactionManager transactionManager;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
     private Long customerId;
 
     private <T> T db(Supplier<T> work) {
@@ -42,6 +45,7 @@ class CommerceWebTest {
     @BeforeEach void setup() {
         db(() -> { pointTransactions.deleteAll(); orders.deleteAll(); carts.deleteAll(); products.deleteAll(); return null; });
         customerId = users.findByEmail("customer@petcare.vn").orElseThrow().getId();
+        jdbc.update("update users set phone = ? where id = ?", "0901234567", customerId);
         if (users.findByEmail("other-web@petcare.vn").isEmpty()) {
             users.saveAndFlush(new User("Khách khác", "other-web@petcare.vn", encoder.encode("TestOnly@123"), "", Role.CUSTOMER));
         }
@@ -71,13 +75,122 @@ class CommerceWebTest {
     private Long checkout(Long productId, int quantity) throws Exception {
         customerPost("/cart/items", "productId", productId.toString(), "quantity", Integer.toString(quantity))
             .andExpect(redirectedUrl("/cart"));
-        var result = customerPost("/checkout", "shippingAddress", "123 Đường A")
+        var result = customerPost("/checkout", "shippingAddress", "123 Đường A", "recipientPhone", "0901234567")
             .andExpect(status().is3xxRedirection()).andExpect(flash().attributeExists("success")).andReturn();
         return Long.valueOf(result.getResponse().getRedirectedUrl().substring("/orders/".length()));
     }
     private OrderStatus state(Long id) { return orders.findById(id).orElseThrow().getStateName(); }
     private int stock(Long id) { return ((Accessory) products.findById(id).orElseThrow()).getStockQuantity(); }
     private PetStatus petStatus(Long id) { return ((Pet) products.findById(id).orElseThrow()).getStatus(); }
+
+    private String phoneInput(String html) {
+        var matcher = java.util.regex.Pattern.compile("<input\\b(?=[^>]*\\sid=\"recipientPhone\")[^>]*>").matcher(html);
+        assertThat(matcher.find()).as("Có ô số điện thoại người nhận").isTrue();
+        var input = matcher.group();
+        assertThat(matcher.find()).as("Chỉ có một ô số điện thoại người nhận").isFalse();
+        return input;
+    }
+
+    private void assertPhoneDetail(String html, String expected) {
+        assertThat(html).containsPattern("<dt[^>]*>Số điện thoại người nhận</dt>\\s*<dd[^>]*>"
+            + java.util.regex.Pattern.quote(expected) + "</dd>");
+    }
+
+    @ParameterizedTest @NullAndEmptySource @ValueSource(strings = {"0901234567", "+84 901 234 567"})
+    void checkoutHasAccessiblePhoneInputPrefilledOnlyFromProfile(String phone) throws Exception {
+        jdbc.update("update users set phone = ? where id = ?", phone, customerId);
+        customerPost("/cart/items", "productId", product(ProductType.ACCESSORY).toString(), "quantity", "1");
+        var html = customerGet("/checkout");
+        assertThat(html).containsPattern("<label[^>]*for=\"recipientPhone\"[^>]*>Số điện thoại người nhận</label>");
+        assertThat(phoneInput(html)).contains("name=\"recipientPhone\"", "type=\"tel\"", "autocomplete=\"tel\"", "required",
+            "value=\"" + (phone == null ? "" : phone) + "\"");
+        assertThat(html.indexOf("id=\"recipientPhone\"")).isLessThan(html.indexOf("id=\"shippingAddress\""));
+        assertThat(html.substring(html.indexOf("class=\"pc-panel pc-checkout-form\""))).contains("name=\"_csrf\"");
+    }
+
+    @ParameterizedTest @NullAndEmptySource
+    @ValueSource(strings = {"   ", "  12  345  ", "090abc4567", "090+1234567", "++84901234567",
+        "0901234567+", "123456789012345678901", "<b>0901234567</b>", "<script>alert(1)</script>", "\" onfocus=\"alert(1)"})
+    void invalidPhoneShowsVietnameseFieldErrorAndPreservesSubmittedData(String phone) throws Exception {
+        var productId = product(ProductType.ACCESSORY);
+        customerPost("/cart/items", "productId", productId.toString(), "quantity", "1");
+        var request = post("/checkout").with(user("customer@petcare.vn").roles("CUSTOMER")).with(csrf())
+            .param("shippingAddress", "  12 Nguyễn Trãi  ");
+        if (phone != null) request.param("recipientPhone", phone);
+        var html = mvc.perform(request).andExpect(status().isOk())
+            .andExpect(model().attributeHasFieldErrors("checkoutForm", "recipientPhone"))
+            .andReturn().getResponse().getContentAsString();
+        assertThat(phoneInput(html)).contains("aria-invalid=\"true\"", "aria-describedby=\"recipientPhoneError\"",
+            "value=\"" + org.springframework.web.util.HtmlUtils.htmlEscape(phone == null ? "" : phone) + "\"");
+        assertThat(html).containsPattern("<p[^>]*id=\"recipientPhoneError\"[^>]*>[^<]*điện thoại[^<]*</p>");
+        assertThat(org.springframework.web.util.HtmlUtils.htmlUnescape(html))
+            .containsPattern("<textarea[^>]*id=\"shippingAddress\"[^>]*>  12 Nguyễn Trãi  </textarea>");
+        if (phone == null || phone.isBlank()) assertThat(html).contains("Vui lòng nhập số điện thoại người nhận.");
+        assertThat(html).doesNotContain("<b>0901234567</b>", "<script>alert(1)</script>", " onfocus=\"alert(1)\"");
+        assertThat(orders.count()).isZero();
+        assertThat(stock(productId)).isEqualTo(10);
+        assertThat(db(() -> carts.findByCustomerId(customerId).orElseThrow().getItems().size())).isEqualTo(1);
+    }
+
+    @Test void validPhoneIsKeptVerbatimWhenShippingAddressHasAnError() throws Exception {
+        customerPost("/cart/items", "productId", product(ProductType.ACCESSORY).toString(), "quantity", "1");
+        var raw = "  +84  987 654 321  ";
+        var html = customerPost("/checkout", "shippingAddress", "   ", "recipientPhone", raw)
+            .andExpect(status().isOk()).andExpect(model().attributeHasFieldErrors("checkoutForm", "shippingAddress"))
+            .andReturn().getResponse().getContentAsString();
+        assertThat(phoneInput(html)).contains("value=\"" + raw + "\"");
+        assertThat(orders.count()).isZero();
+    }
+
+    @ParameterizedTest @CsvSource({"CUSTOMER, /orders", "STAFF, /staff/orders", "ADMIN, /staff/orders"})
+    void authorizedDetailsShowPhoneAndSummaryListKeepsOnlyLink(String role, String base) throws Exception {
+        customerPost("/cart/items", "productId", product(ProductType.ACCESSORY).toString(), "quantity", "1");
+        var otherId = users.findByEmail("other-web@petcare.vn").orElseThrow().getId();
+        var result = customerPost("/checkout", "shippingAddress", "12 Nguyễn Trãi", "recipientPhone", "  +84  987 654 321  ",
+            "customerId", otherId.toString()).andExpect(status().is3xxRedirection()).andReturn();
+        var id = Long.valueOf(result.getResponse().getRedirectedUrl().substring("/orders/".length()));
+        var viewer = user(role.toLowerCase() + "@petcare.vn").roles(role);
+        var detail = mvc.perform(get(base + "/" + id).with(viewer)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertPhoneDetail(detail, "+84 987 654 321");
+        var listing = mvc.perform(get(base).with(viewer)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(listing).contains("href=\"" + base + "/" + id + "\"").doesNotContain("+84 987 654 321");
+        assertThat(db(() -> orders.findById(id).orElseThrow().getCustomer().getId())).isEqualTo(customerId);
+        assertThat(users.findById(customerId).orElseThrow().getPhone()).isEqualTo("0901234567");
+        var forbidden = mvc.perform(get("/orders/" + id).with(user("other-web@petcare.vn").roles("CUSTOMER")))
+            .andExpect(status().isForbidden()).andReturn().getResponse().getContentAsString();
+        assertThat(forbidden).doesNotContain("+84 987 654 321");
+        mvc.perform(get("/orders/" + id)).andExpect(status().is3xxRedirection())
+            .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("+84 987 654 321"))));
+    }
+
+    @ParameterizedTest @CsvSource({"CUSTOMER, /orders", "STAFF, /staff/orders", "ADMIN, /staff/orders"})
+    void legacyOrderWithoutPhoneStillRendersAndCanBeProcessed(String role, String base) throws Exception {
+        var id = checkout(product(ProductType.ACCESSORY), 1);
+        jdbc.update("update orders set recipient_phone = null where id = ?", id);
+        staffPost(id, "confirm").andExpect(redirectedUrl("/staff/orders/" + id));
+        var detail = mvc.perform(get(base + "/" + id).with(user(role.toLowerCase() + "@petcare.vn").roles(role)))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertPhoneDetail(detail, "Chưa có");
+        assertThat(orders.findById(id).orElseThrow().getRecipientPhone()).isNull();
+    }
+
+    @ParameterizedTest @CsvSource({"CUSTOMER, /orders", "STAFF, /staff/orders", "ADMIN, /staff/orders"})
+    void phoneFromExistingDataIsEscapedInEveryAuthorizedDetail(String role, String base) throws Exception {
+        var id = checkout(product(ProductType.ACCESSORY), 1);
+        // Mô phỏng dữ liệu ngoài luồng tạo đơn hợp lệ để kiểm tra phòng vệ tại view.
+        jdbc.update("update orders set recipient_phone = ? where id = ?", "<b>0901234567</b>", id);
+        var html = mvc.perform(get(base + "/" + id).with(user(role.toLowerCase() + "@petcare.vn").roles(role)))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("&lt;b&gt;0901234567&lt;/b&gt;").doesNotContain("<b>0901234567</b>");
+    }
+
+    @Test void checkoutWithoutCsrfCannotCreateOrderEvenWithValidPhone() throws Exception {
+        customerPost("/cart/items", "productId", product(ProductType.ACCESSORY).toString(), "quantity", "1");
+        mvc.perform(post("/checkout").with(user("customer@petcare.vn").roles("CUSTOMER"))
+            .param("shippingAddress", "Địa chỉ").param("recipientPhone", "0901234567"))
+            .andExpect(status().isForbidden());
+        assertThat(orders.count()).isZero();
+    }
 
     @Test void customerBuysThenStaffConfirmsShipsAndCompletes() throws Exception {
         Long accessory = product(ProductType.ACCESSORY);
@@ -88,10 +201,10 @@ class CommerceWebTest {
         customerPost("/cart/items", "productId", pet.toString(), "quantity", "1").andExpect(redirectedUrl("/cart"));
         assertThat(customerGet("/cart")).contains("300 VNĐ", "href=\"/checkout\"", "/quantity", "/remove");
         assertThat(customerGet("/checkout")).contains("name=\"shippingAddress\"", "300 VNĐ");
-        customerPost("/checkout", "shippingAddress", " ").andExpect(status().isOk())
+        customerPost("/checkout", "shippingAddress", " ", "recipientPhone", "0901234567").andExpect(status().isOk())
             .andExpect(model().attributeHasFieldErrors("checkoutForm", "shippingAddress"));
         assertThat(orders.count()).isZero();
-        var result = customerPost("/checkout", "shippingAddress", " 123 Đường A ")
+        var result = customerPost("/checkout", "shippingAddress", " 123 Đường A ", "recipientPhone", "0901234567")
             .andExpect(status().is3xxRedirection()).andReturn();
         Long id = Long.valueOf(result.getResponse().getRedirectedUrl().substring("/orders/".length()));
         assertThat(customerGet("/cart")).contains("Giỏ hàng đang trống");
@@ -175,13 +288,13 @@ class CommerceWebTest {
         assertThat(state(id)).isEqualTo(OrderStatus.PENDING);
         customerPost("/cart/items", "productId", accessory.toString(), "quantity", "1");
         db(() -> { products.findById(accessory).orElseThrow().hide(); return null; });
-        customerPost("/checkout", "shippingAddress", "Địa chỉ hợp lệ")
+        customerPost("/checkout", "shippingAddress", "Địa chỉ hợp lệ", "recipientPhone", "0901234567")
             .andExpect(redirectedUrl("/cart")).andExpect(flash().attributeExists("error"));
         assertThat(orders.count()).isEqualTo(1);
         assertThat(customerGet("/cart")).contains("Sản phẩm đã ẩn");
         customerPost("/cart/items/" + accessory + "/remove").andExpect(redirectedUrl("/cart"));
         assertThat(customerGet("/cart")).contains("Giỏ hàng đang trống");
-        customerPost("/checkout", "shippingAddress", "Địa chỉ hợp lệ").andExpect(flash().attributeExists("error"));
+        customerPost("/checkout", "shippingAddress", "Địa chỉ hợp lệ", "recipientPhone", "0901234567").andExpect(flash().attributeExists("error"));
     }
 
     @ParameterizedTest @ValueSource(strings = {"0", "-1", "abc", "2147483648", ""})

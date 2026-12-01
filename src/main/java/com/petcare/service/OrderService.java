@@ -20,13 +20,13 @@ public class OrderService {
     private final SubscriptionService subscriptions;
     private final org.springframework.context.ApplicationEventPublisher events;
 
-    public Order placeOrderFromCart(Long customerId, String shippingAddress) {
+    public Order placeOrderFromCart(Long customerId, String shippingAddress, String recipientPhone) {
         access.customer(customerId);
         locks.lock(User.class, customerId);
         var cart = carts.findByCustomerId(customerId)
             .orElseThrow(() -> new PurchaseException("Giỏ hàng đang trống."));
         locks.products(cart.getItems().stream().map(i -> i.getProduct().getId()).toList());
-        var order = Order.fromCart(cart, shippingAddress);
+        var order = Order.fromCart(cart, shippingAddress, recipientPhone);
         order.snapshotDiscount(pricing.snapshot(customerId, order.getTotalAmount(), true).discountAmount());
         orders.save(order);
         cart.clear();

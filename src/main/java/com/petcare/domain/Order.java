@@ -32,10 +32,15 @@ public class Order {
     @Column(nullable = false, precision = 19, scale = 2) private BigDecimal finalAmount;
     @Column(nullable = false, updatable = false) private LocalDateTime createdAt;
     @Column(nullable = false, length = 1000) private String shippingAddress;
+    /** Bản sao khi đặt hàng, cho phép null để đọc được đơn cũ trước khi thêm trường. */
+    @org.hibernate.annotations.Nationalized
+    @Column(name = "recipient_phone", length = PhoneNumber.MAX_LENGTH, updatable = false)
+    private String recipientPhone;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20)
     private OrderStatus stateName = OrderStatus.PENDING;
 
-    public static Order fromCart(Cart cart, String shippingAddress) {
+    public static Order fromCart(Cart cart, String shippingAddress, String recipientPhone) {
+        var normalizedPhone = PhoneNumber.requireRecipient(recipientPhone);
         if (cart.getItems().isEmpty()) throw new PurchaseException("Giỏ hàng đang trống.");
         if (cart.getItems().stream().filter(i -> i.getProduct().subscriptionPackage().isPresent()).count() > 1)
             throw new PurchaseException("Mỗi đơn chỉ mua một loại gói tháng. Vui lòng tách các loại gói thành đơn riêng.");
@@ -44,6 +49,7 @@ public class Order {
         var order = new Order();
         order.customer = cart.getCustomer();
         order.shippingAddress = shippingAddress.strip();
+        order.recipientPhone = normalizedPhone;
         for (var item : cart.getItems()) order.items.add(new OrderItem(order, item.getProduct(), item.getQuantity()));
         order.totalAmount = OrderItem.money(order.items.stream().map(OrderItem::getLineTotal)
             .reduce(BigDecimal.ZERO, BigDecimal::add));

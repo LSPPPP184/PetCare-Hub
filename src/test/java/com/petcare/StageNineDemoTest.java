@@ -160,6 +160,11 @@ class StageNineDemoTest {
     @Test void emptyDatabaseDemoHasAllStatesAndRerunDoesNotChangeAnything() {
         assertThat(orders.findAll()).hasSize(10).extracting(Order::getStateName).contains(OrderStatus.values());
         assertThat(orders.findAll()).extracting(Order::getSeedKey).doesNotHaveDuplicates().doesNotContainNull();
+        assertThat(orders.findAll()).filteredOn(o -> o.getRecipientPhone() != null).hasSize(8)
+            .allSatisfy(o -> assertThat(PhoneNumber.validationError(o.getRecipientPhone(), true)).isNull());
+        assertThat(orders.findAll()).filteredOn(o -> o.getRecipientPhone() == null).extracting(Order::getSeedKey)
+            .containsExactlyInAnyOrder("DEMO:ORDER:MONTH:4", "DEMO:ORDER:MONTH:5");
+        var phoneSnapshot = orders.findAll().stream().map(o -> Arrays.asList(o.getSeedKey(), o.getRecipientPhone())).toList();
         assertThat(vaccinations.findAll()).extracting(VaccinationRecord::getStateName).contains(VaccinationStatus.values());
         assertThat(subscriptions.findAll()).filteredOn(s -> s.getStateName() == SubscriptionStatus.ACTIVE).hasSize(3);
         assertThat(dashboard.overview().members()).allSatisfy(m -> assertThat(m.count()).isEqualTo(1));
@@ -167,6 +172,8 @@ class StageNineDemoTest {
         assertThat(dashboard.overview().appointmentsToday()).isEqualTo(1);
         var snapshot = snapshot(); runner.run(); runner.run();
         assertThat(snapshot()).isEqualTo(snapshot);
+        assertThat(orders.findAll().stream().map(o -> Arrays.asList(o.getSeedKey(), o.getRecipientPhone())).toList())
+            .containsExactlyInAnyOrderElementsOf(phoneSnapshot);
         assertThat(users.findByEmail("admin@petcare.vn").orElseThrow().getFullName()).isEqualTo("Quản trị viên");
         assertThat(products.findAll()).anySatisfy(p -> assertThat(p.getName()).isEqualTo("Bông – chó Poodle"));
     }

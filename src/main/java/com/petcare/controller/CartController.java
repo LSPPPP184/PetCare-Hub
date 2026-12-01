@@ -42,7 +42,7 @@ public class CartController {
         return "redirect:/cart";
     }
     @GetMapping("/checkout") String checkout(Model model) {
-        model.addAttribute("checkoutForm", new CheckoutForm());
+        model.addAttribute("checkoutForm", service.checkoutForm());
         cartModel(model);
         return "commerce/checkout";
     }
@@ -52,7 +52,7 @@ public class CartController {
             cartModel(model);
             return "commerce/checkout";
         }
-        Long id = service.placeOrder(checkoutForm.getShippingAddress());
+        Long id = service.placeOrder(checkoutForm.getShippingAddress(), checkoutForm.getRecipientPhone());
         flash.addFlashAttribute("success", "Đặt hàng thành công. Đơn hàng đang chờ xác nhận.");
         return "redirect:/orders/" + id;
     }

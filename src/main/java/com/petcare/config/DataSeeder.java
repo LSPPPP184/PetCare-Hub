@@ -18,6 +18,6 @@ public class DataSeeder {
   if(users.count()!=0) return;
   users.save(new User("Quản trị viên","admin@petcare.vn",encoder.encode("Admin@123"),"",Role.ADMIN));
   users.save(new User("Nhân viên","staff@petcare.vn",encoder.encode("Staff@123"),"",Role.STAFF));
-  users.save(new User("Khách hàng","customer@petcare.vn",encoder.encode("Customer@123"),"",Role.CUSTOMER));
+  users.save(new User("Khách hàng","customer@petcare.vn",encoder.encode("Customer@123"),"0901234567",Role.CUSTOMER));
  }
 }

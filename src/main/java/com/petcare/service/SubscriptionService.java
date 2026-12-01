@@ -104,13 +104,15 @@ public class SubscriptionService {
         locks.lock(User.class, order.getCustomer().getId());
         locks.lock(Subscription.class, order.getRenewalSubscription().getId()).releaseRenewal();
     }
-    /** Gia hạn tạo đơn mô phỏng riêng, giữ nguyên giỏ; quyền lợi chỉ cộng khi nhân viên hoàn tất đơn. */
+    /** Gia hạn chốt số từ hồ sơ; quyền lợi chỉ cộng khi nhân viên hoàn tất đơn mô phỏng riêng. */
     public Long renew(Long id) {
         var s = ownedLocked(id);
+        if (PhoneNumber.validationError(s.getCustomer().getPhone(), true) != null)
+            throw new PurchaseException("Hồ sơ cần có số điện thoại hợp lệ để gia hạn gói chăm sóc.");
         s.requestRenewal(LocalDate.now(clock));
         var pack = locks.lock(Product.class, s.getCarePackage().getId());
         var cart = new Cart(s.getCustomer()); cart.add(pack, 1);
-        var order = Order.fromCart(cart, "Gia hạn gói chăm sóc - thanh toán mô phỏng");
+        var order = Order.fromCart(cart, "Gia hạn gói chăm sóc - thanh toán mô phỏng", s.getCustomer().getPhone());
         order.renewSubscription(s);
         order.snapshotDiscount(pricing.snapshot(s.getCustomer().getId(), order.getTotalAmount(), true).discountAmount());
         return orders.save(order).getId();

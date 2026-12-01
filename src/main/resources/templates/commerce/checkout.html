@@ -17,7 +17,12 @@
         <div th:replace="~{loyalty/fragments :: quote}"></div>
         <p class="text-muted">Giá được chốt khi đặt hàng. Tồn kho được kiểm tra lại khi cửa hàng xác nhận đơn.</p>
         </section><form class="pc-panel pc-checkout-form" th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
-            <h2>Gửi đến người bạn nhỏ</h2><p class="text-muted">Nhập đầy đủ địa chỉ và số điện thoại để cửa hàng giao đúng nơi.</p><label class="form-label" for="shippingAddress">Địa chỉ giao hàng</label>
+            <h2>Gửi đến người bạn nhỏ</h2><p class="text-muted">Nhập đầy đủ địa chỉ và số điện thoại để cửa hàng giao đúng nơi.</p>
+            <label class="form-label" for="recipientPhone">Số điện thoại người nhận</label>
+            <input class="form-control mb-2" id="recipientPhone" type="tel" autocomplete="tel" th:field="*{recipientPhone}" required
+                   th:attr="aria-invalid=${#fields.hasErrors('recipientPhone')},aria-describedby=${#fields.hasErrors('recipientPhone') ? 'recipientPhoneError' : null}">
+            <p class="text-danger" id="recipientPhoneError" th:if="${#fields.hasErrors('recipientPhone')}" th:errors="*{recipientPhone}"></p>
+            <label class="form-label" for="shippingAddress">Địa chỉ giao hàng</label>
             <textarea class="form-control mb-2" id="shippingAddress" th:field="*{shippingAddress}" required maxlength="1000" rows="3"></textarea>
             <p class="text-danger" th:if="${#fields.hasErrors('shippingAddress')}" th:errors="*{shippingAddress}"></p>
             <button class="btn btn-primary">Đặt hàng</button>

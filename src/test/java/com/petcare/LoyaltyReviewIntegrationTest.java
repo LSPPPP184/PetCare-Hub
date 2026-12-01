@@ -100,7 +100,7 @@ class LoyaltyReviewIntegrationTest {
     }
     Long place(String price) {
         Long product = product(ProductType.ACCESSORY, price);
-        return customer(() -> { carts.addItem(customerId, product, 1); return orderService.placeOrderFromCart(customerId, "Địa chỉ thử").getId(); });
+        return customer(() -> { carts.addItem(customerId, product, 1); return orderService.placeOrderFromCart(customerId, "Địa chỉ thử", "0901234567").getId(); });
     }
     void shipping(Long id) { staff(() -> { orderService.confirm(id); orderService.ship(id); return null; }); }
     record Booking(Long id, String employee) {}
@@ -221,7 +221,7 @@ class LoyaltyReviewIntegrationTest {
             try {
                 await(listed);
                 var writer = executor.submit(() -> {
-                    Long id = customer(() -> orderService.placeOrderFromCart(customerId, "Địa chỉ thử").getId());
+                    Long id = customer(() -> orderService.placeOrderFromCart(customerId, "Địa chỉ thử", "0901234567").getId());
                     shipping(id); staff(() -> orderService.complete(id));
                     customer(() -> { loyalty.redeem(); return null; });
                     return customer(loyalty::mine);

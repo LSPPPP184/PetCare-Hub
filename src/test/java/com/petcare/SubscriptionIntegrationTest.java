@@ -71,7 +71,7 @@ class SubscriptionIntegrationTest {
     }
     @BeforeEach void setup() {
         email = "sub-" + UUID.randomUUID() + "@test.vn"; staffEmail = "staff-" + UUID.randomUUID() + "@test.vn";
-        customerId = users.saveAndFlush(new User("Khách dùng gói", email, "hash", "", Role.CUSTOMER)).getId();
+        customerId = users.saveAndFlush(new User("Khách dùng gói", email, "hash", "0901234567", Role.CUSTOMER)).getId();
         staffId = users.saveAndFlush(new User("Nhân viên gói", staffEmail, "hash", "", Role.STAFF)).getId();
         var form = ProductFactoryTest.form(ProductType.GROOMING, "Tắm và chăm sóc có dấu", "100000"); form.setPetSizeSurcharge(BigDecimal.ZERO);
         serviceId = products.saveAndFlush(new ProductFactory().create(form)).getId();
@@ -80,7 +80,37 @@ class SubscriptionIntegrationTest {
         packId = products.saveAndFlush(pack).getId();
     }
     Long purchase() {
-        return as(email, () -> { carts.addItem(customerId, packId, 1); return orderService.placeOrderFromCart(customerId, "Địa chỉ mô phỏng").getId(); });
+        return as(email, () -> { carts.addItem(customerId, packId, 1); return orderService.placeOrderFromCart(customerId, "Địa chỉ mô phỏng", "0901234567").getId(); });
+    }
+
+    @ParameterizedTest @org.junit.jupiter.params.provider.NullAndEmptySource
+    @ValueSource(strings = {"   ", "1234567", "090abc4567", "090+1234567"})
+    void renewalRejectsInvalidProfilePhoneWithoutCreatingOrderOrMarkingPending(String phone) throws Exception {
+        var id = seed(TODAY.minusMonths(2), 4);
+        service.expireIfDue(id, TODAY);
+        db(() -> entityManager.createNativeQuery("update users set phone = :phone where id = :id")
+            .setParameter("phone", phone).setParameter("id", customerId).executeUpdate());
+        var before = orders.count();
+        assertThatThrownBy(() -> as(email, () -> service.renew(id)))
+            .isInstanceOf(com.petcare.domain.purchase.PurchaseException.class)
+            .hasMessage("Hồ sơ cần có số điện thoại hợp lệ để gia hạn gói chăm sóc.");
+        mvc.perform(post("/subscriptions/" + id + "/renew").with(user(email).roles("CUSTOMER")).with(csrf()))
+            .andExpect(redirectedUrl("/subscriptions"))
+            .andExpect(flash().attribute("error", "Hồ sơ cần có số điện thoại hợp lệ để gia hạn gói chăm sóc."));
+        assertThat(orders.count()).isEqualTo(before);
+        assertThat(read(id).isRenewalPending()).isFalse();
+    }
+
+    @Test void renewalStoresNormalizedProfileSnapshot() {
+        var id = seed(TODAY.minusMonths(2), 4);
+        service.expireIfDue(id, TODAY);
+        db(() -> entityManager.createNativeQuery("update users set phone = :phone where id = :id")
+            .setParameter("phone", " +84  901 234 567 ").setParameter("id", customerId).executeUpdate());
+        var orderId = as(email, () -> service.renew(id));
+        assertThat(orders.findById(orderId).orElseThrow().getRecipientPhone()).isEqualTo("+84 901 234 567");
+        db(() -> entityManager.createNativeQuery("update users set phone = :phone where id = :id")
+            .setParameter("phone", "0987654321").setParameter("id", customerId).executeUpdate());
+        assertThat(orders.findById(orderId).orElseThrow().getRecipientPhone()).isEqualTo("+84 901 234 567");
     }
     void complete(Long orderId) { as(staffEmail, () -> { orderService.confirm(orderId); orderService.ship(orderId); return orderService.complete(orderId); }); }
     Long seed(LocalDate start, int uses) {
@@ -234,7 +264,7 @@ class SubscriptionIntegrationTest {
             .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("coveredServiceIds")));
     }
     @Test void multipleUnitsReceiveSeparateSubscriptionsAndDistinctPackagesAreRejected() {
-        var id = as(email, () -> { carts.addItem(customerId, packId, 2); return orderService.placeOrderFromCart(customerId, "Địa chỉ").getId(); });
+        var id = as(email, () -> { carts.addItem(customerId, packId, 2); return orderService.placeOrderFromCart(customerId, "Địa chỉ", "0901234567").getId(); });
         complete(id);
         var granted = subscriptions.findByCustomerIdOrderByEndDateAscIdAsc(customerId);
         assertThat(granted).hasSize(2).allSatisfy(s -> assertThat(s.getRemainingUses()).isEqualTo(4));
@@ -245,7 +275,7 @@ class SubscriptionIntegrationTest {
         otherPack.configureCoveredServices(List.of((ServiceItem) products.findById(serviceId).orElseThrow()));
         var other = products.saveAndFlush(otherPack).getId();
         as(email, () -> { carts.addItem(customerId, packId, 1); carts.addItem(customerId, other, 1); return null; });
-        assertThatThrownBy(() -> as(email, () -> orderService.placeOrderFromCart(customerId, "Địa chỉ")))
+        assertThatThrownBy(() -> as(email, () -> orderService.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")))
             .isInstanceOf(com.petcare.domain.purchase.PurchaseException.class).hasMessageContaining("một loại");
     }
     /** Mô phỏng các hàng đã có trước GĐ8 bằng SQL: không đi vòng quy tắc của API tạo đơn mới. */
@@ -255,7 +285,7 @@ class SubscriptionIntegrationTest {
         var other = (MonthlyCarePackage) new ProductFactory().create(otherForm);
         other.configureCoveredServices(List.of((ServiceItem) products.findById(serviceId).orElseThrow()));
         var otherId = products.saveAndFlush(other).getId();
-        var id = as(email, () -> { carts.addItem(customerId, packId, firstQuantity); return orderService.placeOrderFromCart(customerId, "Đơn trước GĐ8").getId(); });
+        var id = as(email, () -> { carts.addItem(customerId, packId, firstQuantity); return orderService.placeOrderFromCart(customerId, "Đơn trước GĐ8", "0901234567").getId(); });
         db(() -> {
             entityManager.createNativeQuery("delete from order_item_snapshot_services where order_item_id in (select id from order_items where order_id = :id)")
                 .setParameter("id", id).executeUpdate();
@@ -318,7 +348,7 @@ class SubscriptionIntegrationTest {
     }
     @ParameterizedTest @ValueSource(booleans = {false, true})
     void legacyOrderLevelSourceKeysAndReceiptsRemainValid(boolean receiptExists) throws Exception {
-        var id = as(email, () -> { carts.addItem(customerId, packId, 2); return orderService.placeOrderFromCart(customerId, "Đơn đã cấp theo cách cũ").getId(); });
+        var id = as(email, () -> { carts.addItem(customerId, packId, 2); return orderService.placeOrderFromCart(customerId, "Đơn đã cấp theo cách cũ", "0901234567").getId(); });
         var originalId = db(() -> {
             var order = orders.findById(id).orElseThrow(); order.confirm(); order.ship(); order.complete();
             var sub = subscriptions.saveAndFlush(Subscription.create(order.getCustomer(), null,
@@ -466,7 +496,7 @@ class SubscriptionIntegrationTest {
         assertThat(orders.findById(id).orElseThrow().getFinalAmount()).isEqualByComparingTo("500000");
     }
     @Test void existingUnitKeyIsPreservedWithoutBatchReceipt() throws Exception {
-        var id = as(email, () -> { carts.addItem(customerId, packId, 2); return orderService.placeOrderFromCart(customerId, "Kiểm tra khóa đơn vị").getId(); });
+        var id = as(email, () -> { carts.addItem(customerId, packId, 2); return orderService.placeOrderFromCart(customerId, "Kiểm tra khóa đơn vị", "0901234567").getId(); });
         var firstId = db(() -> {
             var order = orders.findById(id).orElseThrow(); order.confirm(); order.ship(); order.complete();
             var item = order.getItems().getFirst();
@@ -522,11 +552,11 @@ class SubscriptionIntegrationTest {
     @Test void checkoutRechecksCoverageAndConfigurationRestoresPurchasing() {
         as(email, () -> { carts.addItem(customerId, packId, 1); return null; });
         removeLegacyCoverage(); var before = orders.count();
-        assertThatThrownBy(() -> as(email, () -> orderService.placeOrderFromCart(customerId, "Địa chỉ")))
+        assertThatThrownBy(() -> as(email, () -> orderService.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")))
             .isInstanceOf(com.petcare.domain.purchase.PurchaseException.class).hasMessageContaining("tạm ngừng bán");
         assertThat(orders.count()).isEqualTo(before);
         editPackage(4, 1, List.of(serviceId));
-        var id = as(email, () -> orderService.placeOrderFromCart(customerId, "Địa chỉ").getId());
+        var id = as(email, () -> orderService.placeOrderFromCart(customerId, "Địa chỉ", "0901234567").getId());
         complete(id);
         assertThat(subscriptions.findByCustomerIdOrderByEndDateAscIdAsc(customerId)).singleElement()
             .satisfies(s -> assertThat(s.getRemainingUses()).isEqualTo(4));
