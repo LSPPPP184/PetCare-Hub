@@ -42,7 +42,7 @@ class OrderStateTest {
         ReflectionTestUtils.setField(product, "id", 1L);
         var cart = new Cart(customer);
         cart.add(product, 2);
-        return Order.fromCart(cart, "123 Đường A");
+        return Order.fromCart(cart, "123 Đường A", "0901234567");
     }
 
     @ParameterizedTest @MethodSource("transitions")

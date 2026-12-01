@@ -69,6 +69,14 @@ Bộ demo tạo 9 tài khoản, 27 sản phẩm, 10 đơn đủ 5 trạng thái 
 Dashboard có bảng HTML doanh thu 12 tháng gần nhất, lịch hẹn hôm nay (trừ lịch hủy), số thú sắp đến hạn/quá hạn tiêm, top 5 sản phẩm và số thẻ theo hạng. Quy ước: doanh thu là `finalAmount` sau giảm giá của **đơn đã hoàn tất**, nhóm theo **tháng tạo đơn**, chưa tính thu từ lịch hẹn. Top 5 theo số lượng trong đơn hoàn tất toàn thời gian; khi bằng nhau xếp theo ID sản phẩm. Mỗi nhóm cảnh báo đếm thú riêng biệt; một thú có thể có cả mũi sắp đến hạn và quá hạn. Số thẻ theo ngưỡng tổng điểm hiện hành, không tính khách chưa mở thẻ.
 
 
+## Số điện thoại khi đặt hàng
+
+Checkout bắt buộc nhập **Số điện thoại người nhận**, điền sẵn từ hồ sơ nếu có và cho phép sửa riêng cho đơn. Quy tắc dùng chung với đăng ký: cắt khoảng trắng hai đầu, gộp khoảng trắng liên tiếp; 8–20 chữ số, dấu `+` chỉ ở đầu, cho phép khoảng trắng/ngoặc/gạch nối, tổng tối đa 20 ký tự sau chuẩn hóa. Đăng ký vẫn cho phép để trống.
+
+Đơn lưu bản sao chuẩn hóa tại `orders.recipient_phone` (`nvarchar(20)`, cho phép NULL, không cập nhật theo hồ sơ). Chủ đơn, STAFF và ADMIN xem số ở chi tiết đơn; danh sách vẫn dùng DTO tóm tắt. Đơn cũ hiển thị **Chưa có** và tiếp tục xử lý bình thường. Gia hạn gói lấy số từ hồ sơ; thiếu/sai thì báo lỗi tiếng Việt, không tạo đơn hoặc đánh dấu đang gia hạn. Hiện chưa có màn hình sửa số điện thoại hồ sơ; ô checkout không cập nhật hồ sơ.
+
+`ddl-auto=update` tự thêm cột vào DB đang dùng, **không cần tạo lại DB để nâng cấp**. Muốn xem seed mới (8 đơn có số, 2 đơn cũ không có số, tài khoản customer mẫu có số), tạo database demo riêng mới và đổi `DB_URL`; seed không bổ sung/reset DB đã có dữ liệu. Xem [kiểm thử, lý do sửa test và các bước thử tay](docs/CHECKOUT-PHONE.md).
+
 ## Kiểm thử và độ phủ
 
 ```powershell

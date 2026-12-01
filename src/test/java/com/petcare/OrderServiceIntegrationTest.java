@@ -85,11 +85,44 @@ class OrderServiceIntegrationTest {
     }
     private Long place(Long productId, int quantity) {
         customer(() -> carts.addItem(customerId, productId, quantity));
-        return customer(() -> orders.placeOrderFromCart(customerId, "123 Đường A")).getId();
+        return customer(() -> orders.placeOrderFromCart(customerId, "123 Đường A", "0901234567")).getId();
     }
     private OrderStatus state(Long id) { return db(() -> orderRepository.findById(id).orElseThrow().getStateName()); }
     private int stock(Long id) { return db(() -> ((Accessory) products.findById(id).orElseThrow()).getStockQuantity()); }
     private PetStatus petStatus(Long id) { return db(() -> ((Pet) products.findById(id).orElseThrow()).getStatus()); }
+
+    @ParameterizedTest @NullAndEmptySource
+    @ValueSource(strings = {"   ", "1234567", "090abc4567", "090+1234567", "++84901234567",
+        "0901234567+", "123456789012345678901", "<b>0901234567</b>"})
+    void directCheckoutRejectsInvalidPhoneWithoutChangingCartStockOrOrders(String phone) {
+        var productId = product(ProductType.ACCESSORY);
+        customer(() -> carts.addItem(customerId, productId, 2));
+        assertThatThrownBy(() -> customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ", phone)))
+            .isInstanceOf(PurchaseException.class).hasMessageContaining("điện thoại");
+        assertThat(orderRepository.count()).isZero();
+        assertThat(stock(productId)).isEqualTo(5);
+        assertThat(db(() -> cartRepository.findByCustomerId(customerId).orElseThrow().getItems().getFirst().getQuantity()))
+            .isEqualTo(2);
+    }
+
+    @Test void checkoutPersistsNormalizedPhoneWithoutUpdatingProfileAndKeepsSnapshotAfterProfileChange() {
+        var originalProfilePhone = users.findById(customerId).orElseThrow().getPhone();
+        var productId = product(ProductType.ACCESSORY);
+        customer(() -> carts.addItem(customerId, productId, 1));
+        var id = customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ", "  +84  901\t234 567  ")).getId();
+        assertThat(orderRepository.findById(id).orElseThrow().getRecipientPhone()).isEqualTo("+84 901 234 567");
+        assertThat(users.findById(customerId).orElseThrow().getPhone()).isEqualTo(originalProfilePhone);
+        try {
+            db(() -> entityManager.createNativeQuery("update users set phone = :phone where id = :id")
+                .setParameter("phone", "0987654321").setParameter("id", customerId).executeUpdate());
+            assertThat(users.findById(customerId).orElseThrow().getPhone()).isEqualTo("0987654321");
+            staff(() -> orders.confirm(id));
+            assertThat(orderRepository.findById(id).orElseThrow().getRecipientPhone()).isEqualTo("+84 901 234 567");
+        } finally {
+            db(() -> entityManager.createNativeQuery("update users set phone = :phone where id = :id")
+                .setParameter("phone", originalProfilePhone).setParameter("id", customerId).executeUpdate());
+        }
+    }
 
     @ParameterizedTest @EnumSource(value = ProductType.class, names = {"ACCESSORY", "PET"})
     void staleCatalogFormCannotOverwriteConfirmedInventory(ProductType type) throws Exception {
@@ -159,7 +192,7 @@ class OrderServiceIntegrationTest {
         Long pet = product(ProductType.PET);
         customer(() -> carts.addItem(customerId, accessory, 2));
         customer(() -> carts.addItem(customerId, pet, 1));
-        Long id = customer(() -> orders.placeOrderFromCart(customerId, " Địa chỉ ")).getId();
+        Long id = customer(() -> orders.placeOrderFromCart(customerId, " Địa chỉ ", "0901234567")).getId();
         assertThat(stock(accessory)).isEqualTo(5);
         assertThat(petStatus(pet)).isEqualTo(PetStatus.AVAILABLE);
         assertThat(db(() -> cartRepository.findByCustomerId(customerId).orElseThrow().getItems().size())).isZero();
@@ -243,7 +276,7 @@ class OrderServiceIntegrationTest {
             p.update(form);
             return null;
         });
-        assertThatThrownBy(() -> customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ")))
+        assertThatThrownBy(() -> customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")))
             .isInstanceOf(PurchaseException.class);
         assertThat(orderRepository.count()).isZero();
         assertThat(db(() -> cartRepository.findByCustomerId(customerId).orElseThrow().getItems().size())).isEqualTo(1);
@@ -319,7 +352,7 @@ class OrderServiceIntegrationTest {
         assertThatThrownBy(() -> customer(() -> carts.addItem(otherId, accessory, 1))).isInstanceOf(AccessDeniedException.class);
         assertThatThrownBy(() -> as("other@petcare.vn", () -> orders.cancel(id))).isInstanceOf(AccessDeniedException.class);
         assertThatThrownBy(() -> customer(() -> orders.confirm(id))).isInstanceOf(AccessDeniedException.class);
-        assertThatThrownBy(() -> orders.placeOrderFromCart(customerId, "Địa chỉ")).isInstanceOf(AccessDeniedException.class);
+        assertThatThrownBy(() -> orders.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")).isInstanceOf(AccessDeniedException.class);
         assertThat(state(id)).isEqualTo(OrderStatus.PENDING);
         staff(() -> orders.cancel(id));
         assertThat(stock(accessory)).isEqualTo(5);
@@ -365,7 +398,7 @@ class OrderServiceIntegrationTest {
         try (var executor = Executors.newFixedThreadPool(2)) {
             Callable<Boolean> checkout = () -> {
                 start.await();
-                try { customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ")); return true; }
+                try { customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")); return true; }
                 catch (PurchaseException ex) { return false; }
             };
             var first = executor.submit(checkout);

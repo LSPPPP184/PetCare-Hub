@@ -102,7 +102,7 @@ class MoneyWebTest {
             .andExpect(redirectedUrl("/cart"));
         page("/cart", "CUSTOMER", "80.000 VNĐ", "0 VNĐ");
         page("/checkout", "CUSTOMER", "80.000 VNĐ");
-        var result = customerPost("/checkout", "shippingAddress", "12 Nguyễn Trãi")
+        var result = customerPost("/checkout", "shippingAddress", "12 Nguyễn Trãi", "recipientPhone", "0901234567")
             .andExpect(status().is3xxRedirection()).andReturn();
         var path = result.getResponse().getRedirectedUrl();
         var id = Long.valueOf(path.substring("/orders/".length()));
@@ -149,7 +149,7 @@ class MoneyWebTest {
     @Test void revenueChartAndTableShowTheSameFullAmount() throws Exception {
         var item = product(ProductType.ACCESSORY, "1234567.50");
         var cart = new Cart(customer()); cart.add(item, 1);
-        var order = Order.fromCart(cart, "Địa chỉ có dấu");
+        var order = Order.fromCart(cart, "Địa chỉ có dấu", "0901234567");
         order.recordCreatedAt(LocalDateTime.of(2026, 1, 1, 9, 0));
         order.confirm(); order.ship(); order.complete(); orders.saveAndFlush(order);
         page("/admin", "ADMIN", "1.234.568 VNĐ", "0 VNĐ");

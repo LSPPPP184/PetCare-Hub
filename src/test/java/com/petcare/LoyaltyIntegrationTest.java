@@ -77,7 +77,7 @@ class LoyaltyIntegrationTest {
     }
     Long place(String price) {
         var product = product(ProductType.ACCESSORY, price);
-        return customer(() -> { carts.addItem(customerId, product, 1); return orderService.placeOrderFromCart(customerId, "Địa chỉ thử").getId(); });
+        return customer(() -> { carts.addItem(customerId, product, 1); return orderService.placeOrderFromCart(customerId, "Địa chỉ thử", "0901234567").getId(); });
     }
     void shipping(Long id) { staff(() -> { orderService.confirm(id); orderService.ship(id); return null; }); }
     void complete(Long id) { staff(() -> orderService.complete(id)); }
@@ -146,11 +146,11 @@ class LoyaltyIntegrationTest {
         var product = product(ProductType.ACCESSORY, "5000");
         customer(() -> { carts.addItem(customerId, product, 1); return null; });
         assertThatThrownBy(() -> customer(() -> db(() -> {
-            orderService.placeOrderFromCart(customerId, "Địa chỉ thử");
+            orderService.placeOrderFromCart(customerId, "Địa chỉ thử", "0901234567");
             throw new IllegalStateException("Buộc rollback sau khi dùng voucher");
         }))).isInstanceOf(IllegalStateException.class);
         assertThat(customer(loyalty::mine).voucherAvailable()).isTrue();
-        Long id = customer(() -> orderService.placeOrderFromCart(customerId, "Địa chỉ thử").getId());
+        Long id = customer(() -> orderService.placeOrderFromCart(customerId, "Địa chỉ thử", "0901234567").getId());
         assertThat(orders.findById(id).orElseThrow().getFinalAmount()).isEqualByComparingTo("0");
         assertThat(customer(loyalty::mine).voucherAvailable()).isFalse();
         shipping(id); complete(id);

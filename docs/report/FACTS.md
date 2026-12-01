@@ -204,6 +204,7 @@ Nguồn: [src/main/java/com/petcare/domain/Order.java](../../src/main/java/com/p
 | `finalAmount` | `BigDecimal` | `@Column(nullable = false, precision = 19, scale = 2)` |
 | `createdAt` | `LocalDateTime` | `@Column(nullable = false, updatable = false)` |
 | `shippingAddress` | `String` | `@Column(nullable = false, length = 1000)` |
+| `recipientPhone` | `String` | `@Nationalized @Column(name = "recipient_phone", length = PhoneNumber.MAX_LENGTH, updatable = false)`; `MAX_LENGTH=20`, nullable để giữ đơn cũ |
 | `stateName` | `OrderStatus` | `@Enumerated(EnumType.STRING) @Column(nullable = false, length = 20)` |
 
 #### OrderItem → `order_items`
@@ -430,7 +431,7 @@ Nguồn: [src/main/java/com/petcare/dto/QuizAnswers.java](../../src/main/java/co
 | --- | --- | --- |
 | PetProfile | Các mức 1–5; giờ cần chăm sóc hữu hạn trong [0,25;24]; cập nhật hồ sơ đã lưu phải khớp version | [PetProfile.java](../../src/main/java/com/petcare/domain/PetProfile.java) |
 | Product | Form kiểm tra loại và các trường tương ứng; sửa không đổi ProductType; tồn kho/trạng thái Pet do đơn quản lý | [ProductForm.java](../../src/main/java/com/petcare/dto/ProductForm.java), [ProductService.java](../../src/main/java/com/petcare/service/ProductService.java), Pet/Accessory |
-| Cart/Order | Số lượng dương, không tràn int; Pet chỉ mua 1 khi AVAILABLE; Accessory không vượt tồn; dịch vụ tắm tỉa/thú y đặt qua lịch; một loại gói mỗi đơn mới; địa chỉ không trắng, tối đa 1000 ký tự | [Cart.java](../../src/main/java/com/petcare/domain/Cart.java), [Order.java](../../src/main/java/com/petcare/domain/Order.java), [purchase](../../src/main/java/com/petcare/domain/purchase) |
+| Cart/Order | Số lượng dương, không tràn int; Pet chỉ mua 1 khi AVAILABLE; Accessory không vượt tồn; dịch vụ tắm tỉa/thú y đặt qua lịch; một loại gói mỗi đơn mới; địa chỉ không trắng, tối đa 1000 ký tự; số người nhận bắt buộc ở đơn mới, cùng quy tắc đăng ký qua PhoneNumber, chuẩn hóa rồi lưu bản sao | [Cart.java](../../src/main/java/com/petcare/domain/Cart.java), [Order.java](../../src/main/java/com/petcare/domain/Order.java), [purchase](../../src/main/java/com/petcare/domain/purchase) |
 | OwnedPet/HealthRecord | Chủ phải CUSTOMER, ngày sinh không tương lai; sửa mô tả không đổi chủ/loài/ngày sinh. Ngày bản ghi không trước sinh, service không cho tương lai; cân nặng nếu có >0, tối đa 99999,99 kg, tối đa 2 số lẻ | [OwnedPet.java](../../src/main/java/com/petcare/domain/OwnedPet.java), [HealthRecord.java](../../src/main/java/com/petcare/domain/HealthRecord.java), [PetHealthService.java](../../src/main/java/com/petcare/service/PetHealthService.java) |
 | Subscription | Khách CUSTOMER; ownedPet nếu có phải đúng chủ; quantity, số tháng, số lượt dương; sourceKey không trắng và ≤100; tập dịch vụ có ít nhất một dịch vụ đặt lịch đang hiển thị | [Subscription.java](../../src/main/java/com/petcare/domain/Subscription.java), [SubscriptionBenefits.java](../../src/main/java/com/petcare/domain/subscription/SubscriptionBenefits.java), [PackageCoverage.java](../../src/main/java/com/petcare/domain/subscription/PackageCoverage.java) |
 
@@ -952,7 +953,7 @@ Nguồn route/quyền: mục 8 và các controller được dẫn; dữ liệu c
 | img-07-quan-ly-san-pham.png | Quản lý sản phẩm / STAFF | `/staff/products` | Chụp lọc danh mục và nút sửa/ẩn/thêm |
 | img-08-gio-hang.png | Giỏ / CUSTOMER | `/cart` | Dùng khách Đồng hoặc khách mới; thêm phụ kiện còn tồn và một loại gói hợp lệ |
 | img-09-checkout-giam-gia.png | Checkout / CUSTOMER | `/checkout` | Khách có hạng/voucher: đổi 100 điểm trước nếu cần; thêm hàng đủ giá; chụp tổng/giảm/thực trả trước submit |
-| img-10-don-cho-xac-nhan.png | Đơn cá nhân / CUSTOMER | `/orders/{id}` | Submit checkout với địa chỉ demo; chụp PENDING và dòng giá chốt |
+| img-10-don-cho-xac-nhan.png | Đơn cá nhân / CUSTOMER | `/orders/{id}` | Submit checkout với số điện thoại người nhận hợp lệ và địa chỉ demo; chụp PENDING và dòng giá chốt |
 | img-11-don-da-xac-nhan.png | Xử lý đơn / STAFF | `/staff/orders/{id}` | Mở đúng đơn mới, bấm Xác nhận; chụp CONFIRMED và nút hợp lệ |
 | img-12-don-hoan-tat.png | Hoàn tất đơn / STAFF | `/staff/orders/{id}` | Từ CONFIRMED bấm Giao hàng rồi Hoàn tất; chụp COMPLETED; dùng đơn này để kiểm chứng thẻ/gói sau đó |
 | img-13-danh-sach-dich-vu.png | Dịch vụ / khách | `/appointments/services` | Có tắm tỉa/thú y active; chụp giá/thời lượng và nút đặt |
@@ -1033,3 +1034,9 @@ Chạy `python -X utf8 docs/report/check_report.py` để kiểm tra link cục 
 - [docs/UNICODE-AUDIT.md](../../docs/UNICODE-AUDIT.md)
 
 <!-- END DOCS -->
+
+### Bổ sung ngày 01/12/2026: số điện thoại khi đặt hàng
+
+Checkout thêm `recipientPhone` vào form/OrderView và bản sao `orders.recipient_phone` (`nvarchar(20)`, nullable, không cập nhật theo hồ sơ). Quy tắc đăng ký được trích sang [PhoneNumber.java](../../src/main/java/com/petcare/domain/PhoneNumber.java), dùng chung bởi form và domain; đăng ký vẫn cho để trống. Form giữ nguyên đầu vào khi lỗi, đơn chỉ lưu số đã chuẩn hóa. Không đổi State/kho/tiền. Chủ đơn và STAFF/ADMIN thấy số tại chi tiết; danh sách giữ projection tóm tắt; đơn cũ hiển thị “Chưa có” qua `th:text`. Gia hạn dùng số hồ sơ theo lựa chọn người dùng, từ chối thiếu/sai số trước khi tạo đơn. Seed mới có 8 đơn có số và 2 NULL đúng khóa ổn định.
+
+Kiểm thử bổ sung: [CheckoutPhoneTest.java](../../src/test/java/com/petcare/CheckoutPhoneTest.java), [OrderPhoneSchemaTest.java](../../src/test/java/com/petcare/OrderPhoneSchemaTest.java), mở rộng CommerceWebTest, OrderServiceIntegrationTest, SubscriptionIntegrationTest, StageNineDemoTest, UnicodePersistenceTest. Test đăng ký cũ giữ nguyên; các fixture checkout cũ thêm số hợp lệ để giữ đúng mục đích kiểm thử. Lần chạy toàn bộ `mvn -B -ntp clean test` ngày 01/12/2026 bằng Java 21 thành công: **637 test / 50 lớp, 0 thất bại, 0 lỗi, 0 bỏ qua**. [CHECKOUT-PHONE.md](../CHECKOUT-PHONE.md) ghi chi tiết lý do từng test sửa và các bước SQL Server/web cần người dùng kiểm chứng. Các con số thống kê nguồn/test ở phần báo cáo trước là ảnh chụp lịch sử.

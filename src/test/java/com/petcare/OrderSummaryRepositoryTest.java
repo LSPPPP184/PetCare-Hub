@@ -44,7 +44,7 @@ class OrderSummaryRepositoryTest {
         var cart = new Cart(customer);
         cart.add(accessory, quantity);
         if (pet != null) cart.add(pet, 1);
-        return orders.saveAndFlush(Order.fromCart(cart, "Địa chỉ thử nghiệm"));
+        return orders.saveAndFlush(Order.fromCart(cart, "Địa chỉ thử nghiệm", "0901234567"));
     }
     @BeforeEach void setup() {
         var customer = users.saveAndFlush(new User("Khách thứ nhất", "first-summary@petcare.vn", "test-hash", "", Role.CUSTOMER));

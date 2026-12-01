@@ -69,7 +69,7 @@ class DashboardIntegrationTest {
 
     private void order(User customer, Product product, int quantity, LocalDateTime time, boolean completed) {
         var cart = new Cart(customer); cart.add(product, quantity);
-        var order = Order.fromCart(cart, "Địa chỉ kiểm thử");
+        var order = Order.fromCart(cart, "Địa chỉ kiểm thử", "0901234567");
         order.snapshotDiscount(new BigDecimal("10.00")); order.recordCreatedAt(time);
         if (completed) { order.confirm(); order.ship(); order.complete(); }
         orders.save(order);

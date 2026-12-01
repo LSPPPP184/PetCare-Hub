@@ -33,8 +33,13 @@ public class CommerceService {
     @Transactional public void removeItem(Long productId) {
         carts.removeItem(access.currentCustomer().getId(), productId);
     }
-    @Transactional public Long placeOrder(String address) {
-        return orders.placeOrderFromCart(access.currentCustomer().getId(), address).getId();
+    public CheckoutForm checkoutForm() {
+        var form = new CheckoutForm();
+        form.setRecipientPhone(access.currentCustomer().getPhone());
+        return form;
+    }
+    @Transactional public Long placeOrder(String address, String recipientPhone) {
+        return orders.placeOrderFromCart(access.currentCustomer().getId(), address, recipientPhone).getId();
     }
     public List<OrderSummaryView> myOrders() {
         return orderRepository.findSummaries(access.currentCustomer().getId(), null);

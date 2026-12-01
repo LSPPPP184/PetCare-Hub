@@ -13,3 +13,7 @@
 - [x] GĐ9 Dashboard, hoàn thiện, kiểm thử - mã nguồn, 470 test và tài liệu đã hoàn tất
   - [ ] Kiểm chứng SQL Server thật/Unicode theo [STAGE9.md](STAGE9.md) - chưa có thông tin kết nối trong môi trường thực hiện
 - [ ] GĐ10 Tài liệu báo cáo
+- [x] Số điện thoại khi đặt hàng
+  - [x] Bản sao số nhận hàng, validation dùng chung đăng ký, giao diện và quyền xem chi tiết
+  - [x] Đơn cũ nullable, seed mới/cũ, kiểm thử schema H2 và cập nhật tài liệu
+  - [ ] Người dùng kiểm chứng nâng cấp cột nvarchar và thao tác thực tế trên SQL Server theo [CHECKOUT-PHONE.md](CHECKOUT-PHONE.md)
