@@ -1,7 +1,9 @@
 package com.petcare.controller;
 
+import com.petcare.config.MoneyFormatter;
 import com.petcare.domain.loyalty.*;
 import com.petcare.service.LoyaltyService;
+import java.math.BigDecimal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,7 +18,7 @@ public class LoyaltyController {
         return "loyalty/card";
     }
     @PostMapping("/membership/redeem") String redeem(RedirectAttributes flash) {
-        try { loyalty.redeem(); flash.addFlashAttribute("success", "Đã đổi 100 điểm lấy voucher 10.000đ."); }
+        try { loyalty.redeem(); flash.addFlashAttribute("success", "Đã đổi 100 điểm lấy voucher " + MoneyFormatter.format(new BigDecimal("10000")) + "."); }
         catch (LoyaltyException ex) { flash.addFlashAttribute("error", ex.getMessage()); }
         return "redirect:/membership";
     }

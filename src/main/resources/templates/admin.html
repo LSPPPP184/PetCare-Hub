@@ -16,13 +16,13 @@
 <p>Tổng tiền sau giảm giá của đơn đã hoàn tất, nhóm theo tháng tạo đơn trong 12 tháng gần nhất. Chưa bao gồm tiền lịch hẹn.</p>
 <figure class="pc-revenue-figure" aria-labelledby="revenue-caption"
     th:with="amounts=${#lists.sort(dashboard.revenue.![amount])}, ceiling=${#lists.isEmpty(amounts) ? 0 : amounts[amounts.size() - 1]}">
-    <figcaption id="revenue-caption">Doanh thu 12 tháng · Đơn vị: triệu đồng. Mỗi cột có nhãn giá trị; bảng bên dưới giữ số tiền đầy đủ.</figcaption>
+    <figcaption id="revenue-caption">Doanh thu 12 tháng · Đơn vị: VNĐ. Mỗi cột và bảng bên dưới hiển thị số tiền đầy đủ.</figcaption>
     <div class="pc-chart-scroll" role="region" aria-label="Biểu đồ doanh thu theo tháng, có thể cuộn ngang" tabindex="0">
         <div class="pc-revenue-chart">
             <div class="pc-chart-column" th:each="row : ${dashboard.revenue}">
                 <div class="pc-chart-track">
                     <div class="pc-chart-bar" th:style="|--bar-height: ${ceiling > 0 ? row.amount * 100.0 / ceiling : 0}%|">
-                        <span class="pc-chart-value" th:text="${#numbers.formatDecimal(row.amount / 1000000.0, 1, 2)}"></span>
+                        <span class="money pc-chart-value" th:text="${@money.format(row.amount)}"></span>
                     </div>
                 </div>
                 <span class="pc-chart-month" th:text="${row.month}"></span>
@@ -30,7 +30,7 @@
         </div>
     </div>
 </figure>
-<details class="pc-chart-data"><summary>Xem bảng doanh thu đầy đủ (VNĐ)</summary><div class="table-responsive" tabindex="0" aria-label="Bảng doanh thu tháng"><table class="table table-striped"><caption>Doanh thu đơn hàng (VNĐ)</caption><thead><tr><th scope="col">Tháng</th><th scope="col" class="text-end">Doanh thu</th></tr></thead><tbody><tr th:each="row : ${dashboard.revenue}"><th scope="row" th:text="${row.month}"></th><td class="text-end" th:text="${#numbers.formatDecimal(row.amount, 1, 'POINT', 0, 'COMMA')} + ' đ'"></td></tr></tbody></table>
+<details class="pc-chart-data"><summary>Xem bảng doanh thu đầy đủ (VNĐ)</summary><div class="table-responsive" tabindex="0" aria-label="Bảng doanh thu tháng"><table class="table table-striped"><caption>Doanh thu đơn hàng (VNĐ)</caption><thead><tr><th scope="col">Tháng</th><th scope="col" class="text-end">Doanh thu</th></tr></thead><tbody><tr th:each="row : ${dashboard.revenue}"><th scope="row" th:text="${row.month}"></th><td class="money text-end" th:text="${@money.format(row.amount)}"></td></tr></tbody></table>
 </div></details><a class="pc-panel-link" th:href="@{/staff/orders}">Xem đơn hàng</a></div></section>
 <div class="col-lg-6 pc-dashboard-side"><section class="pc-panel"><h2 class="h4">Top 5 sản phẩm bán chạy</h2><p>Theo số lượng trong đơn hoàn tất, toàn bộ thời gian.</p>
 <div class="table-responsive" tabindex="0" aria-label="Năm sản phẩm bán chạy"><table class="table"><thead><tr><th scope="col">Sản phẩm</th><th scope="col">Số lượng</th></tr></thead><tbody><tr th:each="row : ${dashboard.bestSellers}"><td><a th:href="@{/staff/products/{id}/edit(id=${row.productId})}" th:text="${row.name}"></a></td><td th:text="${row.quantity}"></td></tr><tr th:if="${#lists.isEmpty(dashboard.bestSellers)}"><td colspan="2">Chưa có sản phẩm bán ra từ đơn hoàn tất.</td></tr></tbody></table></div></section>

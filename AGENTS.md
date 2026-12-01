@@ -20,4 +20,4 @@
    - Thao tác có thể chạy đồng thời trên cùng dữ liệu (tồn kho, trạng thái thú cưng, lịch hẹn) phải nằm trong giao dịch và có cơ chế chống ghi đè hoặc chống trùng (khóa, @Version); form sửa không được ghi đè trực tiếp trường mà luồng nghiệp vụ khác quản lý
 - Mọi cột chuỗi trên SQL Server phải là nvarchar để lưu được tiếng Việt có dấu; mỗi giai đoạn có dữ liệu seed tiếng Việt phải kiểm tra không bị mất dấu.
 - Dữ liệu demo (seed) nhận diện bằng khóa ổn định, không dùng tên; chạy lại ứng dụng nhiều lần không được tạo bản sao.
-
+- Mọi số tiền hiển thị phải qua MoneyFormatter (dạng 80.000 VNĐ); không định dạng tiền ở chỗ khác.

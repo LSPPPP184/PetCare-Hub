@@ -10,12 +10,12 @@
     <p th:text="${#temporals.format(selection.startTime, 'dd/MM/yyyy HH:mm') + ' – ' + #temporals.format(selection.endTime, 'HH:mm') + ' (giờ Việt Nam)'}"></p>
     <div class="alert alert-info" th:if="${subscriptionPreview != null}">
         <p th:text="${'Dự kiến dùng gói #' + subscriptionPreview.id + ' - Lượt còn lại: ' + subscriptionPreview.remainingUses}"></p>
-        <p>Giá lịch hẹn dự kiến: <strong>0đ</strong> (dùng 1 lượt).</p>
+        <p>Giá lịch hẹn dự kiến: <strong class="money" th:text="${@money.format(0)}"></strong> (dùng 1 lượt).</p>
         <p>Xem trang không trừ lượt. Gói được kiểm tra lại khi xác nhận; nếu không còn áp dụng, lịch sẽ tính giá thông thường.</p>
         <a th:href="@{/subscriptions}">Kiểm tra Gói của tôi</a>
     </div>
     <th:block th:if="${subscriptionPreview == null}">
-        <p th:text="${'Giá: ' + selection.price + ' VNĐ'}"></p>
+        <p><th:block th:text="${'Giá: '}"></th:block><span class="money" th:text="${@money.format(selection.price)}"></span></p>
         <div th:replace="~{loyalty/fragments :: quote}"></div>
     </th:block>
     </aside><form class="pc-panel" method="post" th:action="@{/appointments}" th:object="${form}">

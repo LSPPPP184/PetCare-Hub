@@ -14,16 +14,16 @@
         <dt class="col-sm-3">Địa chỉ giao hàng</dt><dd class="col-sm-9" th:text="${order.shippingAddress}"></dd>
     </dl></section><div class="pc-two-column pc-order-content">
     <div class="table-responsive pc-table-wrap" tabindex="0" aria-label="Sản phẩm đã đặt"><table class="table">
-        <thead><tr><th>Sản phẩm</th><th>Số lượng</th><th>Đơn giá khi mua</th><th>Thành tiền</th></tr></thead>
+        <thead><tr><th>Sản phẩm</th><th>Số lượng</th><th class="money">Đơn giá khi mua</th><th class="money">Thành tiền</th></tr></thead>
         <tbody><tr th:each="item : ${order.items}">
             <td><a th:if="${item.active}" th:href="@{/products/{id}(id=${item.productId})}" th:text="${item.name}"></a>
                 <span th:unless="${item.active}" th:text="${item.name}"></span></td>
-            <td th:text="${item.quantity}"></td><td th:text="${item.unitPrice + ' VNĐ'}"></td><td th:text="${item.total + ' VNĐ'}"></td>
+            <td th:text="${item.quantity}"></td><td class="money" th:text="${@money.format(item.unitPrice)}"></td><td class="money" th:text="${@money.format(item.total)}"></td>
         </tr></tbody>
     </table></div>
-    <aside class="pc-panel pc-summary"><h2>Thanh toán</h2><p th:text="${'Tổng tiền: ' + order.totalAmount + ' VNĐ'}"></p>
-    <p th:text="${'Giảm giá: ' + order.discountAmount + ' VNĐ'}"></p>
-    <p class="fw-bold" th:text="${'Thanh toán: ' + order.finalAmount + ' VNĐ'}"></p>
+    <aside class="pc-panel pc-summary"><h2>Thanh toán</h2><p><th:block th:text="${'Tổng tiền: '}"></th:block><span class="money" th:text="${@money.format(order.totalAmount)}"></span></p>
+    <p><th:block th:text="${'Giảm giá: '}"></th:block><span class="money" th:text="${@money.format(order.discountAmount)}"></span></p>
+    <p class="fw-bold"><th:block th:text="${'Thanh toán: '}"></th:block><span class="money" th:text="${@money.format(order.finalAmount)}"></span></p>
     <div th:replace="~{commerce/order-fragments :: actions(${order}, ${staff})}"></div>
 </aside></div></main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>

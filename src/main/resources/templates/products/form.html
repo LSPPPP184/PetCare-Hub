@@ -10,7 +10,7 @@
 <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}"><p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p></div>
 <section class="pc-form-section"><h2>Thông tin chung</h2><div class="pc-form-grid"><div class="mb-3" ><label for="name">Tên sản phẩm</label><input class="form-control" id="name" th:field="*{name}" type="text" ></div>
 <div class="mb-3" ><label for="description">Mô tả</label><input class="form-control" id="description" th:field="*{description}" type="text" ></div>
-<div class="mb-3" ><label for="basePrice">Giá niêm yết</label><input class="form-control" id="basePrice" th:field="*{basePrice}" type="number" step="0.01" min="0"></div>
+<div class="mb-3" ><label for="basePrice">Giá niêm yết</label><input class="form-control" id="basePrice" th:field="*{basePrice}" type="number" step="0.01" min="0"><small class="form-text">Hiển thị: <span class="money" th:text="${@money.format(form.basePrice)}"></span></small></div>
 <div class="mb-3" ><label for="imageUrl">Đường dẫn ảnh</label><input class="form-control" id="imageUrl" th:field="*{imageUrl}" type="text" ></div>
 </div></section><section class="pc-form-section"><h2>Thông tin theo loại</h2><div class="pc-form-grid"><div class="mb-3" th:if="${fields.contains('durationMinutes')}"><label for="durationMinutes">Thời lượng (phút)</label><input class="form-control" id="durationMinutes" th:field="*{durationMinutes}" type="number" min="0"></div>
 <div class="mb-3" th:if="${fields.contains('species')}"><label for="species">Loài</label><select class="form-select" id="species" th:field="*{species}"><option th:each="v : ${speciesOptions}" th:value="${v}" th:text="${v.label}"></option></select></div>
@@ -24,7 +24,7 @@
 <div class="mb-3" th:if="${id == null and fields.contains('stockQuantity')}"><label for="stockQuantity">Tồn kho</label><input class="form-control" id="stockQuantity" th:field="*{stockQuantity}" type="number" min="0"></div>
 <p class="text-muted" th:if="${id != null and (fields.contains('status') or fields.contains('stockQuantity'))}">Tồn kho và trạng thái thú cưng được cập nhật qua xác nhận/hủy đơn hàng.</p>
 <div class="mb-3" th:if="${fields.contains('category')}"><label for="category">Nhóm phụ kiện</label><input class="form-control" id="category" th:field="*{category}" type="text" ></div>
-<div class="mb-3" th:if="${fields.contains('petSizeSurcharge')}"><label for="petSizeSurcharge">Phụ phí kích thước</label><input class="form-control" id="petSizeSurcharge" th:field="*{petSizeSurcharge}" type="number" step="0.01" min="0"></div>
+<div class="mb-3" th:if="${fields.contains('petSizeSurcharge')}"><label for="petSizeSurcharge">Phụ phí kích thước</label><input class="form-control" id="petSizeSurcharge" th:field="*{petSizeSurcharge}" type="number" step="0.01" min="0"><small class="form-text">Hiển thị: <span class="money" th:text="${@money.format(form.petSizeSurcharge)}"></span></small></div>
 <div class="mb-3" th:if="${fields.contains('doctorName')}"><label for="doctorName">Bác sĩ phụ trách</label><input class="form-control" id="doctorName" th:field="*{doctorName}" type="text" ></div>
 <div class="mb-3" th:if="${fields.contains('durationMonths')}"><label for="durationMonths">Số tháng</label><input class="form-control" id="durationMonths" th:field="*{durationMonths}" type="number" min="0"></div>
 <div class="mb-3" th:if="${fields.contains('includedUses')}"><label for="includedUses">Số lượt</label><input class="form-control" id="includedUses" th:field="*{includedUses}" type="number" min="0"></div>

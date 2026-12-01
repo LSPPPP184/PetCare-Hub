@@ -581,8 +581,8 @@ class SubscriptionIntegrationTest {
         var earliest = seed(TODAY.minusDays(3), 2);
         seed(TODAY.minusDays(3), 3); // Cùng hạn: ID nhỏ hơn được chọn.
         var before = read(earliest); var appointmentCount = appointments.count();
-        assertThat(previewHtml()).contains("Dự kiến dùng gói #" + earliest, "Lượt còn lại: 2", "<strong>0đ</strong>")
-            .doesNotContain("Thanh toán dự kiến", "Giá: 100000");
+        assertThat(previewHtml()).contains("Dự kiến dùng gói #" + earliest, "Lượt còn lại: 2", "<strong class=\"money\">0 VNĐ</strong>")
+            .doesNotContain("Thanh toán dự kiến", "Giá: <span class=\"money\">100.000 VNĐ</span>");
         assertThat(previewHtml()).contains("Lượt còn lại: 2");
         var after = read(earliest);
         assertThat(after.getRemainingUses()).isEqualTo(before.getRemainingUses());
@@ -609,7 +609,7 @@ class SubscriptionIntegrationTest {
                 ProductFactoryTest.form(ProductType.VET, "Khám ngoài gói", "100000"))).getId();
         }
         var before = id == null ? null : read(id);
-        assertThat(previewHtml()).contains("Thanh toán dự kiến", "100000").doesNotContain("Dự kiến dùng gói #", "<strong>0đ</strong>");
+        assertThat(previewHtml()).contains("Thanh toán dự kiến", "100.000 VNĐ").doesNotContain("Dự kiến dùng gói #", "<strong class=\"money\">0 VNĐ</strong>");
         if (id != null) {
             assertThat(read(id).getRemainingUses()).isEqualTo(before.getRemainingUses());
             assertThat(read(id).getVersion()).isEqualTo(before.getVersion());

@@ -8,7 +8,7 @@
     <ol class="pc-steps" aria-label="Các bước đặt lịch"><li aria-current="step"><span aria-hidden="true">1</span>Chọn dịch vụ</li><li><span aria-hidden="true">2</span>Chọn ngày và giờ</li><li><span aria-hidden="true">3</span>Xác nhận lịch hẹn</li></ol><p class="pc-empty" role="status" th:if="${services.empty}">Chưa có dịch vụ đặt lịch.</p>
     <div class="row g-3 pc-service-grid"><article class="col-md-6" th:each="service : ${services}"><div class="card h-100"><div class="card-body pc-service-card">
         <span class="pc-card-mark" aria-hidden="true">♡</span><h2 class="h4" th:text="${service.name}"></h2><p th:text="${service.description}"></p>
-        <p class="pc-price" th:text="${service.durationMinutes + ' phút - ' + service.price + ' VNĐ'}"></p>
+        <p class="pc-price"><th:block th:text="${service.durationMinutes + ' phút - '}"></th:block><span class="money" th:text="${@money.format(service.price)}"></span></p>
         <a class="btn btn-primary" sec:authorize="hasRole('CUSTOMER')" th:href="@{/appointments/slots(serviceId=${service.id})}">Chọn ngày và khung giờ</a>
         <a sec:authorize="isAnonymous()" th:href="@{/login}">Đăng nhập để đặt lịch</a>
         <a class="ms-2" th:href="@{/products/{id}(id=${service.id})}">Chi tiết dịch vụ</a>

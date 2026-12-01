@@ -565,10 +565,10 @@ Chia trọng số trước khi nhân 100. Điểm >100 nhưng ≤100+7×ULP(100)
 
 Nguồn: [LoyaltyService.java](../../src/main/java/com/petcare/service/LoyaltyService.java), [LoyaltyAccount.java](../../src/main/java/com/petcare/domain/LoyaltyAccount.java), [LoyaltyProperties.java](../../src/main/java/com/petcare/config/LoyaltyProperties.java), [LoyaltyPricingService.java](../../src/main/java/com/petcare/service/LoyaltyPricingService.java), [AbstractTierDiscount.java](../../src/main/java/com/petcare/domain/discount/AbstractTierDiscount.java), [application.properties](../../src/main/resources/application.properties).
 
-- Chỉ khi Order COMPLETED hoặc Appointment DONE mới tích: `points = finalAmount.divideToIntegralValue(10000).longValueExact()`, tức **mỗi 10.000đ thực trả được 1 điểm**, bỏ phần lẻ. Dùng finalAmount sau giảm, không dùng tổng trước giảm; lịch gói 0đ có số điểm cộng bằng 0. Không tích ở checkout/confirm.
+- Chỉ khi Order COMPLETED hoặc Appointment DONE mới tích: `points = finalAmount.divideToIntegralValue(10000).longValueExact()`, tức **mỗi 10.000 VNĐ thực trả được 1 điểm**, bỏ phần lẻ. Dùng finalAmount sau giảm, không dùng tổng trước giảm; lịch gói 0 VNĐ có số điểm cộng bằng 0. Không tích ở checkout/confirm.
 - `totalPoints` dùng xếp hạng; `currentPoints` là số dư có thể tiêu. Credit cộng cả hai có chống tràn long. Tiêu/điều chỉnh âm chỉ giảm currentPoints, không hạ totalPoints. Cấu hình ngưỡng hiện hành được tính ngay khi đọc, không cần cập nhật hàng loạt cột tier; giá đơn/lịch đã chốt không đổi theo hạng mới.
 - Giảm theo hạng: `discount = HALF_UP(amount*rate,2)`, số sau giảm `HALF_UP(amount-discount,2)`. Sau đó, với đơn hàng có voucher: trừ `min(afterTier,10000)`. Không âm số tiền phải trả.
-- **100 điểm → một voucher 10.000đ** cho đơn kế tiếp, chỉ giữ một voucher chưa dùng; thiếu 100 hoặc còn voucher thì từ chối. Voucher không áp dụng lịch hẹn. Khi chốt đơn, tự tiêu voucher nếu khoản giảm >0; không có bước người dùng nhập mã. Code hiện tại không hoàn lại voucher khi hủy đơn; không mô tả voucher có hạn sử dụng vì entity chỉ lưu boolean voucherAvailable.
+- **100 điểm → một voucher 10.000 VNĐ** cho đơn kế tiếp, chỉ giữ một voucher chưa dùng; thiếu 100 hoặc còn voucher thì từ chối. Voucher không áp dụng lịch hẹn. Khi chốt đơn, tự tiêu voucher nếu khoản giảm >0; không có bước người dùng nhập mã. Code hiện tại không hoàn lại voucher khi hủy đơn; không mô tả voucher có hạn sử dụng vì entity chỉ lưu boolean voucherAvailable.
 - ADMIN điều chỉnh điểm khác 0, lý do sau strip dài 1–800 ký tự; âm không vượt số dư. Có ledger PointTransaction, sourceKey cho EARN là `EARN:ORDER:id`/`EARN:APPOINTMENT:id`; khóa tài khoản và UNIQUE chống lặp. REDEEM/ADJUST dùng UUID trong sourceKey. Observer đồng bộ MANDATORY giữ nguyên tử khi rollback.
 
 | Mã hạng | Nhãn cấu hình | totalPoints mặc định | Giảm |
@@ -928,7 +928,7 @@ Những khác biệt tài liệu cần giữ khi viết báo cáo:
 - `docs/NAVIGATION-AUDIT.md` ghi 71 route và thiếu GET `/admin`, `/staff` trong bảng; bảng code hiện tại ở mục 8 là nguồn số đếm.
 - `docs/ui/DESIGN_PROPOSAL.md`, `ui/INVENTORY.md` còn mô tả thời điểm chưa tích hợp CSS; hiện static/css/petcare.css đã tồn tại và layout sử dụng.
 - `docs/STAGE8.md` đề nghị khách Bạc chưa có gói seed; hiện SubscriptionDemoSeeder cấp thêm gói Bạc/Vàng.
-- `docs/GD7-MANUAL.md` bước đặt lịch bằng khách Vàng để thấy giảm 5% chỉ đúng nếu không có gói phù hợp; seed hiện tại có thể làm lịch giá 0đ.
+- `docs/GD7-MANUAL.md` bước đặt lịch bằng khách Vàng để thấy giảm 5% chỉ đúng nếu không có gói phù hợp; seed hiện tại có thể làm lịch giá 0 VNĐ.
 - `docs/STAGE2.md` mô tả lọc/sắp/cắt trang catalog trong bộ nhớ; hiện [ProductRepository.searchPage](../../src/main/java/com/petcare/repository/ProductRepository.java) trả Page với lọc nhóm và sắp giá trong JPQL, [ProductService.search](../../src/main/java/com/petcare/service/ProductService.java) yêu cầu 12 sản phẩm/trang.
 - `docs/STAGE4.md` còn mô tả kích hoạt seed qua ApplicationReadyEvent và lịch IN_PROGRESS tương lai; hiện AppointmentDemoSeeder được DemoDataRunner gọi, chọn ngày làm việc từ today cho mẫu IN_PROGRESS. `docs/STAGE5B.md` gọi SCHEDULED màu xám là mô tả UI cũ; hệ màu hướng A hiện dùng nhóm thông tin xanh dương.
 - `docs/PLAN.md`, tài liệu STAGE và `_verification/README.md` có các số test lịch sử khác nhau; chỉ dùng lần chạy mới mục 9 để ghi kết quả hiện tại.
@@ -958,7 +958,7 @@ Nguồn route/quyền: mục 8 và các controller được dẫn; dữ liệu c
 | img-13-danh-sach-dich-vu.png | Dịch vụ / khách | `/appointments/services` | Có tắm tỉa/thú y active; chụp giá/thời lượng và nút đặt |
 | img-14-khung-gio.png | Chọn slot / CUSTOMER | `/appointments/slots?serviceId={id}` | Chọn ngày làm việc tương lai; dùng link UI, có STAFF; tránh lịch seed đang chiếm |
 | img-15-xac-nhan-lich-tra-phi.png | Xác nhận / CUSTOMER | `/appointments/confirm?serviceId=…&staffId=…&startTime=…` | Chọn khách Đồng/khách mới không có gói phù hợp, chọn slot từ UI; chụp giá/giảm hạng |
-| img-16-xac-nhan-lich-goi.png | Xác nhận dùng gói / CUSTOMER | `/appointments/confirm?serviceId=…&staffId=…&startTime=…` | Khách chính/Bạc/Vàng có ACTIVE còn lượt, đúng service và ngày trong hạn; chụp dự tính 0đ, mã gói/lượt; GET chưa trừ lượt |
+| img-16-xac-nhan-lich-goi.png | Xác nhận dùng gói / CUSTOMER | `/appointments/confirm?serviceId=…&staffId=…&startTime=…` | Khách chính/Bạc/Vàng có ACTIVE còn lượt, đúng service và ngày trong hạn; chụp dự tính 0 VNĐ, mã gói/lượt; GET chưa trừ lượt |
 | img-17-lich-da-dat.png | Chi tiết lịch / CUSTOMER | `/appointments/{id}` | Submit lịch dùng gói; chụp BOOKED và mã gói, so số lượt trước/sau ở ảnh 24 |
 | img-18-lich-huy-hoan-luot.png | Hủy lịch / CUSTOMER | `/appointments/{id}` | Chọn lịch còn ≥2 giờ, BOOKED; hủy; chụp CANCELLED và đã hoàn lượt. Không dùng lịch đã start |
 | img-19-lich-lam-viec.png | Lịch làm việc / STAFF | `/staff/appointments?date=YYYY-MM-DD` | Đặt một lịch giao đúng staff đăng nhập; chụp lịch ngày và link chi tiết |

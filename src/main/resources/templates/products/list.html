@@ -25,7 +25,7 @@
             <div class="row pc-product-grid">
                 <article class="col-md-4 border p-3 pc-product-card" th:each="p : ${products.content}">
                     <div th:replace="~{products/image :: image(${p})}"></div>
-                    <h2 th:text="${p.name}"></h2><p class="pc-price" th:text="${p.price + ' VNĐ'}"></p><a th:href="@{/products/{id}(id=${p.id})}">Chi tiết</a>
+                    <h2 th:text="${p.name}"></h2><p class="money pc-price" th:text="${@money.format(p.price)}"></p><a th:href="@{/products/{id}(id=${p.id})}">Chi tiết</a>
                     <div th:replace="~{commerce/purchase :: purchase(${p})}"></div>
                     <div class="pc-product-management" th:if="${staff == true}"><span class="pc-catalog-status" th:text="${p.active ? 'Đang hiển thị' : 'Đã ẩn'}"></span><a class="btn btn-outline-primary btn-sm" th:href="@{/staff/products/{id}/edit(id=${p.id})}">Sửa</a><form th:action="@{/staff/products/{id}/hide(id=${p.id})}" method="post"><button class="btn btn-outline-danger btn-sm">Ẩn sản phẩm</button></form></div>
                 </article>
