@@ -52,7 +52,7 @@ PRODUCTS = [
  {'id':'pet','name':'Bông - Corgi thân thiện','group':'PET','category':'Thú cưng','price':8500000,'image':'friends','note':'6 tháng tuổi · Thích vận động','description':'Bông là hồ sơ thú cưng minh họa: thích những buổi đi dạo và chơi cùng gia đình. Tìm hiểu nhu cầu chăm sóc trước khi lựa chọn.','spec':'Chó Corgi · 6 tháng tuổi · Đực'},
  {'id':'package','name':'Gói chăm sóc An Tâm','group':'SERVICE','category':'Gói chăm sóc','price':790000,'image':'care','note':'1 tháng · 4 lượt dịch vụ','description':'Gói mẫu gồm bốn lượt tắm và chăm sóc lông trong một tháng. Trang này chỉ minh họa cách trình bày quyền lợi.','spec':'Thời hạn 1 tháng · 4 lượt · Tắm và chăm sóc lông'}
 ]
-def money(amount): return f'{amount:,}'.replace(',', '.') + ' ₫'
+def money(amount): return f'{amount:,}'.replace(',', '.') + ' VNĐ'
 def badge(kind, label):
     symbols = {'info':'◷','progress':'↻','success':'✓','warning':'!','danger':'!','neutral':'×'}
     return f'<span class="badge {kind}"><span aria-hidden="true">{symbols[kind]}</span> {label}</span>'
@@ -131,7 +131,7 @@ for key, theme in THEMES.items():
 JS = '''
 'use strict';
 const products = PRODUCTS_DATA;
-const money = value => new Intl.NumberFormat('vi-VN').format(value) + ' ₫';
+const money = value => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0, roundingMode: 'halfExpand' }).format(value ?? 0) + ' VNĐ';
 const normalize = value => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
 const params = new URLSearchParams(location.search);
 const filters = document.getElementById('filters');

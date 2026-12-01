@@ -2,6 +2,8 @@
 
 Bài tập lớn Lập trình hướng đối tượng Java: cửa hàng thú cưng, đặt lịch dịch vụ, hồ sơ sức khỏe/tiêm phòng, quiz ghép đôi, thành viên thân thiết và gói chăm sóc tháng. Giao diện tiếng Việt dùng Thymeleaf và Bootstrap 5 CDN, không có framework JavaScript.
 
+Mọi số tiền hiển thị qua `MoneyFormatter`: `80000.00` → **80.000 VNĐ**, `null` → **0 VNĐ**, phần lẻ làm tròn `HALF_UP` đến đồng chỉ khi hiển thị. Giá trị `BigDecimal`, dữ liệu lưu, phép tính và ô nhập số giữ nguyên. Xem [phạm vi thay đổi và kiểm tra giao diện tiền](docs/MONEY-DISPLAY.md).
+
 ## Yêu cầu
 
 - Java **21**, Maven 3.9+; kiểm tra bằng `java -version` và `mvn -version`.

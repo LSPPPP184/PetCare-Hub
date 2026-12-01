@@ -11,8 +11,8 @@
             <h1>Chi tiết sản phẩm</h1>
             <h2 th:text="${product.name}"></h2>
             <p th:text="${product.description}"></p>
-            <p class="pc-price" th:text="${product.price + ' VNĐ'}"></p>
-            <dl><div th:each="d : ${product.details}"><dt th:text="${d.key}"></dt><dd th:text="${d.value}"></dd></div></dl>
+            <p class="money pc-price" th:text="${@money.format(product.price)}"></p>
+            <dl><div th:each="d : ${product.details}"><dt th:text="${d.key}"></dt><dd th:attr="data-testid=${d.key == 'Phụ phí kích thước' ? 'product-surcharge' : null}" th:classappend="${#strings.endsWith(d.value, ' VNĐ')} ? 'money'" th:text="${d.value}"></dd></div></dl>
             <div th:replace="~{commerce/purchase :: purchase(${product})}"></div>
         </section>
     </div>

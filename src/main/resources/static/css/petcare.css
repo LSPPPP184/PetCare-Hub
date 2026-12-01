@@ -445,10 +445,10 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-revenue-figure { margin-block: 24px; }
 .pc-revenue-figure figcaption { font-size: .875rem; color: var(--pc-muted); margin-bottom: 24px; }
 .pc-chart-scroll { overflow-x: auto; padding: 8px 4px; }
-.pc-revenue-chart { display: grid; grid-template-columns: repeat(12, minmax(44px, 1fr)); gap: 10px; min-width: 640px; }
+.pc-revenue-chart { display: grid; grid-template-columns: repeat(12, minmax(max-content, 1fr)); gap: 10px; min-width: 640px; }
 .pc-chart-track { height: 240px; display: flex; align-items: end; padding-top: 32px; border-bottom: 1px solid var(--pc-border); background: repeating-linear-gradient(to top, transparent 0, transparent 59px, var(--pc-tint) 59px, var(--pc-tint) 60px); }
 .pc-chart-bar { position: relative; width: 100%; height: var(--bar-height); min-height: 2px; background: var(--pc-primary); border-radius: 8px 8px 0 0; }
-.pc-chart-value { position: absolute; bottom: calc(100% + 5px); left: 0; width: 100%; text-align: center; font-size: .75rem; font-weight: 700; color: var(--pc-primary); background: var(--pc-surface); font-variant-numeric: tabular-nums; }
+.pc-chart-value { display: block; position: relative; top: 0; transform: translateY(calc(-100% - 5px)); min-width: 100%; text-align: center; font-size: .75rem; font-weight: 700; color: var(--pc-primary); background: var(--pc-surface); font-variant-numeric: tabular-nums; }
 .pc-chart-month { display: block; margin-top: 12px; font-size: .75rem; color: var(--pc-muted); text-align: center; }
 .pc-chart-data { margin-top: 16px; }
 .pc-chart-data summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--pc-primary); font-weight: 600; }
@@ -512,3 +512,7 @@ small, .text-muted { color: var(--pc-muted) !important; }
   .pc-form-submit > .btn { width: 100%; }
   .pc-member-filter .form-select.w-auto { width: 100% !important; }
 }
+
+/* Định dạng trình bày chung cho tiền, giữ nguyên màu và cỡ chữ hiện có. */
+.money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table td.money, .table th.money { text-align: right; }

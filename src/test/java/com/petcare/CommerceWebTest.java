@@ -86,8 +86,8 @@ class CommerceWebTest {
         customerPost("/cart/items", "productId", accessory.toString(), "quantity", "1").andExpect(redirectedUrl("/cart"));
         customerPost("/cart/items/" + accessory + "/quantity", "quantity", "2").andExpect(redirectedUrl("/cart"));
         customerPost("/cart/items", "productId", pet.toString(), "quantity", "1").andExpect(redirectedUrl("/cart"));
-        assertThat(customerGet("/cart")).contains("300.00 VNĐ", "href=\"/checkout\"", "/quantity", "/remove");
-        assertThat(customerGet("/checkout")).contains("name=\"shippingAddress\"", "300.00 VNĐ");
+        assertThat(customerGet("/cart")).contains("300 VNĐ", "href=\"/checkout\"", "/quantity", "/remove");
+        assertThat(customerGet("/checkout")).contains("name=\"shippingAddress\"", "300 VNĐ");
         customerPost("/checkout", "shippingAddress", " ").andExpect(status().isOk())
             .andExpect(model().attributeHasFieldErrors("checkoutForm", "shippingAddress"));
         assertThat(orders.count()).isZero();
@@ -96,7 +96,7 @@ class CommerceWebTest {
         Long id = Long.valueOf(result.getResponse().getRedirectedUrl().substring("/orders/".length()));
         assertThat(customerGet("/cart")).contains("Giỏ hàng đang trống");
         assertThat(customerGet("/orders")).contains("href=\"/orders/" + id + "\"");
-        assertThat(customerGet("/orders/" + id)).contains("300.00 VNĐ", "123 Đường A", "text-bg-warning", "/" + id + "/cancel")
+        assertThat(customerGet("/orders/" + id)).contains("300 VNĐ", "123 Đường A", "text-bg-warning", "/" + id + "/cancel")
             .doesNotContain("/" + id + "/confirm");
         assertThat(stock(accessory)).isEqualTo(10);
         assertThat(petStatus(pet)).isEqualTo(PetStatus.AVAILABLE);
@@ -207,7 +207,7 @@ class CommerceWebTest {
             .isEqualTo(3);
         String html = mvc.perform(get("/cart").with(user("customer@petcare.vn").roles("CUSTOMER"))
                 .flashAttrs(failure.getFlashMap())).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        assertThat(html).contains("alert-danger", "Dữ liệu không hợp lệ", "300.00 VNĐ");
+        assertThat(html).contains("alert-danger", "Dữ liệu không hợp lệ", "300 VNĐ");
 
         customerPost("/cart/items/" + productId + "/quantity", "quantity", "4")
             .andExpect(redirectedUrl("/cart")).andExpect(flash().attribute("success", "Đã cập nhật số lượng."));

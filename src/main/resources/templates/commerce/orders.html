@@ -16,12 +16,12 @@
     </form>
     <p class="pc-empty" role="status" th:if="${orders.empty}">Chưa có đơn hàng phù hợp.</p>
     <div class="table-responsive pc-table-wrap" tabindex="0" aria-label="Danh sách đơn hàng" th:unless="${orders.empty}"><table class="table align-middle pc-records-table">
-        <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th th:if="${staff}">Khách hàng</th><th>Thành tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th th:if="${staff}">Khách hàng</th><th class="money">Thành tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
         <tbody><tr th:each="order : ${orders}">
             <td><a th:href="${staff} ? @{/staff/orders/{id}(id=${order.id})} : @{/orders/{id}(id=${order.id})}" th:text="${'#' + order.id}"></a></td>
             <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
             <td th:if="${staff}" th:text="${order.customerName}"></td>
-            <td th:text="${order.finalAmount + ' VNĐ'}"></td>
+            <td class="money" th:text="${@money.format(order.finalAmount)}"></td>
             <td><span th:replace="~{commerce/order-fragments :: badge(${order})}"></span></td>
             <td><div th:replace="~{commerce/order-fragments :: actions(${order}, ${staff})}"></div></td>
         </tr></tbody>

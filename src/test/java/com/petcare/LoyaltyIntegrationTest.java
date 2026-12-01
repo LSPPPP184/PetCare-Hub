@@ -163,14 +163,14 @@ class LoyaltyIntegrationTest {
         customer(() -> { carts.addItem(customerId, product, 1); return null; });
         for (String path : List.of("/cart", "/checkout")) {
             mvc.perform(get(path).with(user(email).roles("CUSTOMER"))).andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Hạng Bạc - giảm: 3000.00 VNĐ")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Thanh toán dự kiến: 97000.00 VNĐ")));
+                .andExpect(result -> assertThat(result.getResponse().getContentAsString().replaceAll("<[^>]+>", "")).contains("Hạng Bạc - giảm: 3.000 VNĐ"))
+                .andExpect(result -> assertThat(result.getResponse().getContentAsString().replaceAll("<[^>]+>", "")).contains("Thanh toán dự kiến: 97.000 VNĐ"));
         }
         var serviceId = product(ProductType.GROOMING, "100000");
         var staffId = users.findByEmail("staff@petcare.vn").orElseThrow().getId();
         mvc.perform(get("/appointments/confirm").with(user(email).roles("CUSTOMER")).param("serviceId", serviceId.toString())
             .param("staffId", staffId.toString()).param("startTime", "2026-01-06T09:00:00"))
-            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Hạng Bạc - giảm: 3000.00 VNĐ")));
+            .andExpect(status().isOk()).andExpect(result -> assertThat(result.getResponse().getContentAsString().replaceAll("<[^>]+>", "")).contains("Hạng Bạc - giảm: 3.000 VNĐ"));
     }
     @Test void concurrentReplayCreditsOnlyOnce() throws Exception {
         Long id = place("100000"); shipping(id);

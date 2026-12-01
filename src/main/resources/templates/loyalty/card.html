@@ -15,9 +15,9 @@
             <div class="progress-bar" th:style="${'width: ' + member.progress + '%'}" th:text="${member.progress + '%'}"></div>
         </div>
         </div><div class="pc-member-benefits"><p class="mt-3">Điểm tích lũy dùng để xét hạng, không giảm khi đổi điểm hoặc điều chỉnh trừ điểm.</p>
-        <p th:if="${member.voucherAvailable}" class="alert alert-success">Có voucher 10.000đ đang chờ áp dụng cho đơn hàng kế tiếp.</p>
+        <p th:if="${member.voucherAvailable}" class="alert alert-success">Có voucher <span class="money" th:text="${@money.format(10000)}"></span> đang chờ áp dụng cho đơn hàng kế tiếp.</p>
         <div th:unless="${admin}">
-            <form method="post" th:action="@{/membership/redeem}"><button class="btn btn-primary" th:disabled="${member.currentPoints < 100 or member.voucherAvailable}">Đổi 100 điểm lấy voucher 10.000đ</button></form>
+            <form method="post" th:action="@{/membership/redeem}"><button class="btn btn-primary" th:disabled="${member.currentPoints < 100 or member.voucherAvailable}">Đổi 100 điểm lấy voucher <span class="money" th:text="${@money.format(10000)}"></span></button></form>
             <p class="small mt-2">Mỗi lần giữ một voucher. Tự áp dụng sau giảm theo hạng cho đơn kế tiếp; tối đa bằng tiền đơn. Phần dư và voucher của đơn bị hủy không được hoàn. Voucher không áp dụng cho lịch hẹn.</p>
             <a th:href="@{/cart}">Đến giỏ hàng</a>
         </div>
@@ -37,7 +37,7 @@
     <h2 class="pc-section-heading">Lịch sử điểm</h2>
     <p class="pc-empty" th:if="${member.history.empty}">Chưa có giao dịch điểm.</p>
     <div class="table-responsive"><table class="table"><thead><tr><th>Thời gian (Việt Nam)</th><th>Loại</th><th>Điểm</th><th>Nội dung</th><th>Nguồn</th></tr></thead><tbody>
-        <tr th:each="entry : ${member.history}"><td th:text="${#temporals.format(entry.createdAt, 'dd/MM/yyyy HH:mm')}"></td><td th:text="${entry.type}"></td><td th:text="${entry.points}"></td><td th:text="${entry.description}"></td><td>
+        <tr th:each="entry : ${member.history}"><td th:text="${#temporals.format(entry.createdAt, 'dd/MM/yyyy HH:mm')}"></td><td th:text="${entry.type}"></td><td th:text="${entry.points}"></td><td data-testid="point-description"><th:block th:replace="~{fragments/money :: text(${entry.description})}"></th:block></td><td>
             <a th:if="${entry.orderId != null}" th:href="${admin} ? @{/staff/orders/{id}(id=${entry.orderId})} : @{/orders/{id}(id=${entry.orderId})}" th:text="${'Đơn #' + entry.orderId}"></a>
             <a th:if="${entry.appointmentId != null}" th:href="${admin} ? @{/staff/appointments/{id}(id=${entry.appointmentId})} : @{/appointments/{id}(id=${entry.appointmentId})}" th:text="${'Lịch #' + entry.appointmentId}"></a>
         </td></tr>

@@ -1,5 +1,6 @@
 package com.petcare.service;
 
+import com.petcare.config.MoneyFormatter;
 import com.petcare.config.LoyaltyProperties;
 import com.petcare.domain.*;
 import com.petcare.domain.loyalty.*;
@@ -56,7 +57,7 @@ public class LoyaltyService {
     public void redeem() {
         var account = accounts.locked(access.currentCustomer().getId());
         account.redeem();
-        record(account, PointTransactionType.REDEEM, -100, "Đổi 100 điểm lấy voucher 10.000đ cho đơn kế tiếp");
+        record(account, PointTransactionType.REDEEM, -100, "Đổi 100 điểm lấy voucher " + MoneyFormatter.format(new BigDecimal("10000")) + " cho đơn kế tiếp");
     }
     private void admin() {
         if (access.currentStaff().getRole() != Role.ADMIN) throw new AccessDeniedException("Chỉ quản trị viên được quản lý điểm.");
