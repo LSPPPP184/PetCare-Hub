@@ -39,6 +39,7 @@ public class Order {
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20)
     private OrderStatus stateName = OrderStatus.PENDING;
 
+    /** Lấy số lượng đã chuẩn hóa từ giỏ; OrderItem kiểm tra lại bất biến Pet bằng 1. */
     public static Order fromCart(Cart cart, String shippingAddress, String recipientPhone) {
         var normalizedPhone = PhoneNumber.requireRecipient(recipientPhone);
         if (cart.getItems().isEmpty()) throw new PurchaseException("Giỏ hàng đang trống.");

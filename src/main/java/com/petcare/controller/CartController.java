@@ -26,15 +26,22 @@ public class CartController {
         cartModel(model);
         return "commerce/cart";
     }
-    @PostMapping("/cart/items") String add(@RequestParam Long productId, @Valid @ModelAttribute QuantityForm form, RedirectAttributes flash) {
-        service.addItem(productId, form.getQuantity());
+    @PostMapping("/cart/items") String add(@RequestParam Long productId, @Valid @ModelAttribute QuantityForm form,
+            BindingResult errors, RedirectAttributes flash) {
+        service.addItem(productId, () -> quantityValue(form, errors));
         flash.addFlashAttribute("success", "Đã thêm sản phẩm vào giỏ hàng.");
         return "redirect:/cart";
     }
-    @PostMapping("/cart/items/{id}/quantity") String quantity(@PathVariable Long id, @Valid @ModelAttribute QuantityForm form, RedirectAttributes flash) {
-        service.setQuantity(id, form.getQuantity());
+    @PostMapping("/cart/items/{id}/quantity") String quantity(@PathVariable Long id, @Valid @ModelAttribute QuantityForm form,
+            BindingResult errors, RedirectAttributes flash) {
+        service.setQuantity(id, () -> quantityValue(form, errors));
         flash.addFlashAttribute("success", "Đã cập nhật số lượng.");
         return "redirect:/cart";
+    }
+    /** Trì hoãn báo lỗi form để policy Pet không phụ thuộc vào tham số số lượng. */
+    private int quantityValue(QuantityForm form, BindingResult errors) {
+        if (errors.hasErrors()) throw new com.petcare.domain.purchase.PurchaseException(CommerceExceptionHandler.INVALID_INPUT_MESSAGE);
+        return form.getQuantity();
     }
     @PostMapping("/cart/items/{id}/remove") String remove(@PathVariable Long id, RedirectAttributes flash) {
         service.removeItem(id);

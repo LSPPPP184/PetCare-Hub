@@ -29,9 +29,9 @@ class CartPurchaseTest {
     @Test void petHasOneUnitAndMustBeAvailable() {
         var pet = product(ProductType.PET);
         var cart = cart();
-        assertThatThrownBy(() -> cart.add(pet, 2)).isInstanceOf(PurchaseException.class);
-        cart.add(pet, 1);
-        assertThatThrownBy(() -> cart.add(pet, 1)).isInstanceOf(PurchaseException.class);
+        cart.add(pet, 2);
+        assertThatThrownBy(() -> cart.add(pet, 1)).isInstanceOf(PurchaseException.class)
+            .hasMessage("Thú cưng này đã có trong giỏ hàng");
         assertThat(cart.getItems()).hasSize(1);
         assertThat(cart.getItems().getFirst().getQuantity()).isEqualTo(1);
         PurchasePolicies.forProduct(pet).consume(pet, 1);

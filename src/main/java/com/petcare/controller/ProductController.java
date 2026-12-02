@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 @Controller @RequiredArgsConstructor public class ProductController  {
     private final ProductService service;
+    private final com.petcare.service.CommerceService commerce;
     private static final Map<ProductType,List<String>> FIELDS=Map.of(ProductType.PET,List.of("species","breed","ageMonths","gender","size","healthNote","status"),ProductType.ACCESSORY,List.of("brand","stockQuantity","category"),ProductType.GROOMING,List.of("durationMinutes","petSizeSurcharge"),ProductType.VET,List.of("durationMinutes","doctorName"),ProductType.MONTHLY,List.of("durationMinutes","durationMonths","includedUses","includedServices"));
     @ModelAttribute("types") ProductType[] types() {
         return ProductType.values();
@@ -26,7 +27,9 @@ import java.util.*;
         return "products/list";
     }
     @GetMapping("/products/{id}") String detail(@PathVariable Long id,Model m) {
-        m.addAttribute("product",service.detail(id));
+        var product = service.detail(id);
+        m.addAttribute("product", product);
+        m.addAttribute("alreadyInCart", product.individual() && product.isPurchasable() && commerce.isInCurrentCart(id));
         return "products/detail";
     }
     @GetMapping("/staff/products") String manage(@RequestParam(defaultValue="") String group,@RequestParam(defaultValue="") String q,@RequestParam(defaultValue="0") @jakarta.validation.constraints.Min(0) @jakarta.validation.constraints.Max(10000) int page,@RequestParam(defaultValue="false") boolean descending,@RequestParam(defaultValue="ACTIVE") String status,Model m) {

@@ -307,6 +307,7 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-quantity { min-width: 200px; align-items: center; flex-wrap: wrap; }
 .pc-quantity .form-control { width: 86px; }
 .pc-quantity .btn { padding-inline: 14px; }
+.pc-individual-quantity { white-space: nowrap; }
 .pc-checkout .list-group { border-radius: 16px; overflow: hidden; }
 .pc-checkout .list-group-item { background: var(--pc-surface); color: var(--pc-ink); border-color: var(--pc-border); padding: 16px; gap: 12px; flex-wrap: wrap; }
 .pc-checkout .list-group-item > span:last-child { font-weight: 650; font-variant-numeric: tabular-nums; }

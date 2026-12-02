@@ -83,6 +83,135 @@ class CommerceWebTest {
     private int stock(Long id) { return ((Accessory) products.findById(id).orElseThrow()).getStockQuantity(); }
     private PetStatus petStatus(Long id) { return ((Pet) products.findById(id).orElseThrow()).getStatus(); }
 
+    private String productRow(String html, Long id) {
+        var rows = java.util.regex.Pattern.compile("<tr\\b[^>]*>.*?</tr>", java.util.regex.Pattern.DOTALL).matcher(html);
+        while (rows.find()) {
+            if (rows.group().contains("href=\"/products/" + id + "\"")) return rows.group();
+        }
+        throw new AssertionError("Không tìm thấy dòng sản phẩm " + id);
+    }
+
+    private int savedCartQuantity(Long id) {
+        return jdbc.queryForObject("select i.quantity from cart_items i join carts c on c.id = i.cart_id "
+            + "where c.customer_id = ? and i.product_id = ?", Integer.class, customerId, id);
+    }
+
+    @ParameterizedTest @NullAndEmptySource
+    @ValueSource(strings = {"0", "1", "2", "-1", "999999", "abc", "999999999999999999999999"})
+    void petRequestsIgnoreQuantityOnAddAndRejectDuplicateOrUpdateWithoutMutation(String quantity) throws Exception {
+        var pet = product(ProductType.PET);
+        var add = post("/cart/items").with(user("customer@petcare.vn").roles("CUSTOMER")).with(csrf())
+            .param("productId", pet.toString());
+        if (quantity != null) add.param("quantity", quantity);
+        mvc.perform(add).andExpect(redirectedUrl("/cart")).andExpect(flash().attributeExists("success"));
+        assertThat(savedCartQuantity(pet)).isEqualTo(1);
+        mvc.perform(add).andExpect(redirectedUrl("/cart"))
+            .andExpect(flash().attribute("error", "Thú cưng này đã có trong giỏ hàng"));
+        var update = post("/cart/items/" + pet + "/quantity")
+            .with(user("customer@petcare.vn").roles("CUSTOMER")).with(csrf());
+        if (quantity != null) update.param("quantity", quantity);
+        var rejected = mvc.perform(update).andExpect(redirectedUrl("/cart"))
+            .andExpect(flash().attribute("error", "Thú cưng chỉ có thể mua 1 cá thể")).andReturn();
+        var html = mvc.perform(get("/cart").with(user("customer@petcare.vn").roles("CUSTOMER"))
+            .flashAttrs(rejected.getFlashMap())).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("Thú cưng chỉ có thể mua 1 cá thể", "100 VNĐ");
+        assertThat(savedCartQuantity(pet)).isEqualTo(1);
+        assertThat(db(() -> carts.findByCustomerId(customerId).orElseThrow().getItems().size())).isEqualTo(1);
+        assertThat(petStatus(pet)).isEqualTo(PetStatus.AVAILABLE);
+    }
+
+    @Test void petDetailShowsOnlyAddOrDisabledOwnCartButtonAndRemovalEnablesAddAgain() throws Exception {
+        var pet = product(ProductType.PET);
+        assertThat(customerGet("/products/" + pet)).contains("Thêm vào giỏ", "action=\"/cart/items\"", "name=\"_csrf\"")
+            .doesNotContain("name=\"quantity\"", "Đã có trong giỏ");
+        customerPost("/cart/items", "productId", pet.toString()).andExpect(flash().attributeExists("success"));
+        assertThat(customerGet("/products/" + pet)).contains("href=\"/cart\"", "Xem giỏ hàng")
+            .containsPattern("<button[^>]*disabled[^>]*>Đã có trong giỏ</button>")
+            .doesNotContain("name=\"quantity\"", "action=\"/cart/items\"");
+        var other = mvc.perform(get("/products/" + pet).with(user("other-web@petcare.vn").roles("CUSTOMER")))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(other).contains("Thêm vào giỏ", "action=\"/cart/items\"").doesNotContain("Đã có trong giỏ", "name=\"quantity\"");
+        customerPost("/cart/items/" + pet + "/remove").andExpect(flash().attributeExists("success"));
+        assertThat(customerGet("/products/" + pet)).contains("Thêm vào giỏ").doesNotContain("Đã có trong giỏ");
+    }
+
+    @ParameterizedTest @org.junit.jupiter.params.provider.EnumSource(value = PetStatus.class, names = {"RESERVED", "SOLD"})
+    void unavailablePetKeepsExistingMessageEvenWhenAlreadyInCart(PetStatus state) throws Exception {
+        var pet = product(ProductType.PET);
+        customerPost("/cart/items", "productId", pet.toString());
+        db(() -> { var p = products.findById(pet).orElseThrow(); var form = p.toForm(); form.setStatus(state); p.update(form); return null; });
+        assertThat(customerGet("/products/" + pet)).contains("Thú cưng không còn sẵn sàng để mua.")
+            .doesNotContain("name=\"quantity\"", "Đã có trong giỏ", "action=\"/cart/items\"");
+        db(() -> { products.findById(pet).orElseThrow().hide(); return null; });
+        mvc.perform(get("/products/" + pet).with(user("customer@petcare.vn").roles("CUSTOMER"))).andExpect(status().isNotFound());
+    }
+
+    @Test void mixedCartAndOrderViewsKeepEditableNonPetRowsAndConsistentIndividualLabel() throws Exception {
+        var pet = product(ProductType.PET); var accessory = product(ProductType.ACCESSORY);
+        var grooming = product(ProductType.GROOMING); var pack = product(ProductType.MONTHLY);
+        db(() -> { products.findById(pack).orElseThrow().configureCoveredServices(
+            java.util.List.of((ServiceItem) products.findById(grooming).orElseThrow())); return null; });
+        customerPost("/cart/items", "productId", pet.toString());
+        for (var id : java.util.List.of(accessory, pack)) {
+            assertThat(customerGet("/products/" + id)).contains("name=\"quantity\" value=\"1\"");
+            customerPost("/cart/items", "productId", id.toString(), "quantity", "2").andExpect(flash().attributeExists("success"));
+            customerPost("/cart/items", "productId", id.toString(), "quantity", "1").andExpect(flash().attributeExists("success"));
+            customerPost("/cart/items/" + id + "/quantity", "quantity", "4").andExpect(flash().attributeExists("success"));
+            assertThat(savedCartQuantity(id)).isEqualTo(4);
+        }
+        var html = customerGet("/cart");
+        assertThat(productRow(html, pet)).contains("1 cá thể", "Xóa khỏi giỏ", "/cart/items/" + pet + "/remove", "aria-label=")
+            .doesNotContain("name=\"quantity\"", "/quantity", "Cập nhật");
+        for (var id : java.util.List.of(accessory, pack)) {
+            assertThat(productRow(html, id)).contains("name=\"quantity\"", "value=\"4\"", "Cập nhật", "/cart/items/" + id + "/quantity");
+        }
+        assertThat(html).contains("900 VNĐ", "table-responsive", "petcare.css").doesNotContain("style=");
+        assertThat(customerGet("/checkout")).contains("Sản phẩm thử PET · 1 cá thể", "Sản phẩm thử ACCESSORY × 4",
+            "Sản phẩm thử MONTHLY × 4", "900 VNĐ");
+        var checkout = customerPost("/checkout", "shippingAddress", "12 Nguyễn Trãi", "recipientPhone", "0901234567")
+            .andExpect(flash().attributeExists("success")).andReturn();
+        var path = checkout.getResponse().getRedirectedUrl();
+        for (var detail : java.util.List.of(customerGet(path), staffGet("/staff" + path))) {
+            assertThat(productRow(detail, pet)).contains("1 cá thể", "100 VNĐ").doesNotContain("name=\"quantity\"");
+            assertThat(productRow(detail, accessory)).contains("<td>4</td>", "400 VNĐ");
+            assertThat(productRow(detail, pack)).contains("<td>4</td>", "400 VNĐ");
+            assertThat(detail).contains("900 VNĐ");
+        }
+        assertThat(stock(accessory)).isEqualTo(10);
+    }
+
+    @ParameterizedTest @ValueSource(ints = {-1, 0, 2, 999999, Integer.MAX_VALUE})
+    void legacyPetCartNormalizesOnReadAndCheckoutWithoutDataRewrite(int quantity) throws Exception {
+        var pet = product(ProductType.PET);
+        customerPost("/cart/items", "productId", pet.toString());
+        jdbc.update("update cart_items set quantity = ? where product_id = ?", quantity, pet);
+        assertThat(productRow(customerGet("/cart"), pet)).contains("1 cá thể", "100 VNĐ");
+        assertThat(customerGet("/checkout")).contains("Sản phẩm thử PET · 1 cá thể", "100 VNĐ");
+        assertThat(savedCartQuantity(pet)).isEqualTo(quantity);
+        customerPost("/checkout", "shippingAddress", "Địa chỉ", "recipientPhone", "0901234567")
+            .andExpect(flash().attributeExists("success"));
+        assertThat(jdbc.queryForObject("select quantity from order_items where product_id = ?", Integer.class, pet)).isEqualTo(1);
+        assertThat(orders.findAll().getFirst().getFinalAmount()).isEqualByComparingTo("100.00");
+    }
+
+    @ParameterizedTest @ValueSource(ints = {-1, 0, 2, 999999, Integer.MAX_VALUE})
+    void completedLegacyPetOrderRendersWithoutRewritingSnapshotOrTotals(int quantity) throws Exception {
+        var pet = product(ProductType.PET); var id = checkout(pet, 1);
+        staffPost(id, "confirm"); staffPost(id, "ship"); staffPost(id, "complete");
+        jdbc.update("update order_items set quantity = ? where product_id = ?", quantity, pet);
+        jdbc.update("update orders set total_amount = 400, discount_amount = 50, final_amount = 350 where id = ?", id);
+        for (var detail : java.util.List.of(customerGet("/orders/" + id), staffGet("/staff/orders/" + id))) {
+            assertThat(productRow(detail, pet)).contains("1 cá thể").doesNotContain("name=\"quantity\"");
+            assertThat(detail).contains("400 VNĐ", "50 VNĐ", "350 VNĐ", "Hoàn thành");
+        }
+        assertThat(jdbc.queryForObject("select quantity from order_items where product_id = ?", Integer.class, pet)).isEqualTo(quantity);
+        var order = orders.findById(id).orElseThrow();
+        assertThat(order.getTotalAmount()).isEqualByComparingTo("400");
+        assertThat(order.getDiscountAmount()).isEqualByComparingTo("50");
+        assertThat(order.getFinalAmount()).isEqualByComparingTo("350");
+        assertThat(order.getStateName()).isEqualTo(OrderStatus.COMPLETED);
+    }
+
     private String phoneInput(String html) {
         var matcher = java.util.regex.Pattern.compile("<input\\b(?=[^>]*\\sid=\"recipientPhone\")[^>]*>").matcher(html);
         assertThat(matcher.find()).as("Có ô số điện thoại người nhận").isTrue();

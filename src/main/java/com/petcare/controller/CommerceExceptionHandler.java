@@ -14,13 +14,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @org.springframework.core.annotation.Order(0)
 @ControllerAdvice(assignableTypes = {CartController.class, OrderController.class, StaffOrderController.class})
 public class CommerceExceptionHandler {
+    static final String INVALID_INPUT_MESSAGE = "Dữ liệu không hợp lệ. Vui lòng kiểm tra số lượng, mã sản phẩm hoặc trạng thái đã chọn.";
     @ExceptionHandler({PurchaseException.class, InvalidStateTransitionException.class})
     String business(RuntimeException ex, HttpServletRequest request, RedirectAttributes flash) {
         return redirect(ex.getMessage(), request, flash);
     }
     @ExceptionHandler({BindException.class, MethodArgumentTypeMismatchException.class, MissingServletRequestParameterException.class})
     String invalidInput(Exception ex, HttpServletRequest request, RedirectAttributes flash) {
-        return redirect("Dữ liệu không hợp lệ. Vui lòng kiểm tra số lượng, mã sản phẩm hoặc trạng thái đã chọn.", request, flash);
+        return redirect(INVALID_INPUT_MESSAGE, request, flash);
     }
     @ExceptionHandler(ConcurrencyFailureException.class)
     String concurrentUpdate(ConcurrencyFailureException ex, HttpServletRequest request, RedirectAttributes flash) {

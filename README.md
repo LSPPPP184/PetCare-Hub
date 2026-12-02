@@ -75,6 +75,12 @@ Chi tiết nguyên nhân, danh sách đầy đủ tham chiếu, đồng thời v
 Dashboard có bảng HTML doanh thu 12 tháng gần nhất, lịch hẹn hôm nay (trừ lịch hủy), số thú sắp đến hạn/quá hạn tiêm, top 5 sản phẩm và số thẻ theo hạng. Quy ước: doanh thu là `finalAmount` sau giảm giá của **đơn đã hoàn tất**, nhóm theo **tháng tạo đơn**, chưa tính thu từ lịch hẹn. Top 5 theo số lượng trong đơn hoàn tất toàn thời gian; khi bằng nhau xếp theo ID sản phẩm. Mỗi nhóm cảnh báo đếm thú riêng biệt; một thú có thể có cả mũi sắp đến hạn và quá hạn. Số thẻ theo ngưỡng tổng điểm hiện hành, không tính khách chưa mở thẻ.
 
 
+## Số lượng thú cưng
+
+Thú cưng là cá thể duy nhất: số lượng cố định **1**, không có ô chọn/sửa số lượng. Thêm lại cùng thú báo **Thú cưng này đã có trong giỏ hàng**; trang chi tiết hiện nút **Đã có trong giỏ** và liên kết tới giỏ riêng. Giỏ, checkout và chi tiết đơn của khách/nhân viên thống nhất nhãn **1 cá thể**. Phụ kiện và gói chăm sóc vẫn thêm/cộng/sửa số lượng như trước.
+
+Server bỏ qua mọi tham số `quantity` khi thêm Pet (kể cả thiếu, âm hoặc `abc`); cập nhật số lượng Pet luôn bị từ chối. Giỏ cũ được đọc với số lượng 1 mà không ghi sửa DB; đơn lịch sử giữ số lượng và tiền đã lưu. Không thay schema hay seed nên **không cần tạo lại database** cho thay đổi này. Quy tắc, rà soát đầy đủ và bước thử SQL Server: [Số lượng thú cưng](docs/PET-QUANTITY.md).
+
 ## Số điện thoại khi đặt hàng
 
 Checkout bắt buộc nhập **Số điện thoại người nhận**, điền sẵn từ hồ sơ nếu có và cho phép sửa riêng cho đơn. Quy tắc dùng chung với đăng ký: cắt khoảng trắng hai đầu, gộp khoảng trắng liên tiếp; 8–20 chữ số, dấu `+` chỉ ở đầu, cho phép khoảng trắng/ngoặc/gạch nối, tổng tối đa 20 ký tự sau chuẩn hóa. Đăng ký vẫn cho phép để trống.

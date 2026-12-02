@@ -24,20 +24,26 @@ public class Cart {
     }
     public List<CartItem> getItems() { return Collections.unmodifiableList(items); }
 
-    public void add(Product product, int quantity) {
+    /** Chính sách Pet bỏ qua số lượng yêu cầu và từ chối thêm trùng cùng cá thể. */
+    public void add(Product product, int requestedQuantity) {
+        var policy = PurchasePolicies.forProduct(product);
+        int quantity = policy.cartQuantity(() -> requestedQuantity);
         if (quantity <= 0) throw new PurchaseException("Số lượng phải lớn hơn 0.");
         var existing = items.stream().filter(i -> i.getProduct().getId().equals(product.getId())).findFirst();
+        policy.checkCartAddition(existing.isPresent());
         int total = quantity;
         try { if (existing.isPresent()) total = Math.addExact(existing.get().getQuantity(), quantity); }
         catch (ArithmeticException ex) { throw new PurchaseException("Số lượng quá lớn."); }
-        PurchasePolicies.forProduct(product).validate(product, total);
+        policy.validate(product, total);
         if (existing.isPresent()) existing.get().changeQuantity(total);
         else items.add(new CartItem(this, product, total));
     }
     public void setQuantity(Long productId, int quantity) {
         var item = items.stream().filter(i -> i.getProduct().getId().equals(productId)).findFirst()
             .orElseThrow(() -> new PurchaseException("Sản phẩm không có trong giỏ."));
-        PurchasePolicies.forProduct(item.getProduct()).validate(item.getProduct(), quantity);
+        var policy = PurchasePolicies.forProduct(item.getProduct());
+        policy.requireQuantityChange();
+        policy.validate(item.getProduct(), quantity);
         item.changeQuantity(quantity);
     }
     public void remove(Long productId) { items.removeIf(i -> i.getProduct().getId().equals(productId)); }

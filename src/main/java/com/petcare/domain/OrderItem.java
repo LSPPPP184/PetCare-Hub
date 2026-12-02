@@ -29,6 +29,7 @@ public class OrderItem {
         inverseJoinColumns = @JoinColumn(name = "service_id"))
     private Set<ServiceItem> snapshotServices = new HashSet<>();
 
+    /** Chặn số lượng Pet khác 1 ngay tại domain; bản chụp đơn lịch sử không bị chuẩn hóa lại. */
     OrderItem(Order order, Product product, int quantity) {
         PurchasePolicies.forProduct(product).validate(product, quantity);
         this.order = order;
@@ -58,5 +59,12 @@ public class OrderItem {
             return result;
         } catch (ArithmeticException ex) { throw new PurchaseException("Số tiền chỉ được có tối đa hai chữ số thập phân."); }
     }
-    public BigDecimal getLineTotal() { return money(unitPrice.multiply(BigDecimal.valueOf(quantity))); }
+    /**
+     * Giữ phép nhân và số tiền lịch sử, kể cả dòng Pet cũ có số lượng sai.
+     * Không áp lại kiểm tra tạo mới khi đọc dòng Pet; tổng/giảm giá đã lưu không bị sửa.
+     */
+    public BigDecimal getLineTotal() {
+        var total = unitPrice.multiply(BigDecimal.valueOf(quantity));
+        return PurchasePolicies.forProduct(product).isIndividual() ? total : money(total);
+    }
 }

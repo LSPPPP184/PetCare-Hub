@@ -15,6 +15,15 @@ mvn spring-boot:run '-Dspring-boot.run.profiles=demo'
 4. Giao diện đang dùng hướng A “Nhà của những người bạn”: xanh trầm `#285444`, nền ấm `#FAF6EE`, header phân quyền, menu trên màn hình nhỏ, thẻ và bảng theo template Thymeleaf. Bản preview tĩnh có dữ liệu khác nên không dùng trong demo nghiệp vụ.
 5. Kiểm tra trước phụ kiện còn hàng, dịch vụ còn hoạt động, ngày làm việc tương lai và gói chưa bị dùng/hủy. Seed chạy lại giữ nguyên dữ liệu đã thao tác. Ngày T là ngày thực lúc seed; ngày H là ngày healthClock hiện trên trang giả lập.
 
+## Thử riêng luồng mua thú cưng
+
+1. CUSTOMER mở danh mục **Thú cưng**, chọn một Pet đang bán/AVAILABLE và bấm **Thêm vào giỏ**; không có bước chọn số lượng. Mở lại chi tiết: nút **Đã có trong giỏ** bị vô hiệu, liên kết **Xem giỏ hàng** vẫn bấm được.
+2. Giỏ hiển thị **1 cá thể**, giá và **Xóa khỏi giỏ**, không có ô số lượng hoặc nút cập nhật cho Pet. Thêm phụ kiện và gói tháng hợp lệ để đối chiếu: các dòng này vẫn chọn/cộng/sửa số lượng bình thường.
+3. Đặt hàng rồi xem chi tiết bằng CUSTOMER và STAFF: Pet vẫn là **1 cá thể**, tổng tiền đúng giá Pet một lần cộng các dòng khác. Kho và trạng thái chỉ đổi theo luồng xác nhận/hủy cũ.
+4. Hai khách có thể cùng tạo đơn PENDING; chỉ một đơn được xác nhận mua Pet thành công. Muốn thử lại dùng một Pet AVAILABLE khác hoặc hủy đơn CONFIRMED theo luồng hợp lệ. Không cần tạo lại DB để dùng quy tắc số lượng mới; chỉ tạo database demo riêng nếu muốn bộ dữ liệu ban đầu còn trống.
+
+Các request giả mạo, giỏ cũ và kiểm chứng SQL Server: [PET-QUANTITY.md](PET-QUANTITY.md). Khởi động lại với `mvn spring-boot:run '-Dspring-boot.run.profiles=demo'`; seed không nhân bản hoặc reset dữ liệu.
+
 ## Tài khoản mẫu trong code
 
 | Tài khoản | Mật khẩu demo | Vai trò và mục đích |

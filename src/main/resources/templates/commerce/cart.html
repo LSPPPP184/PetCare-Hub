@@ -20,13 +20,14 @@
                     <span th:unless="${item.active}" th:text="${item.name}"></span>
                     <p class="text-danger mb-0" th:if="${item.problem != null}" th:text="${item.problem}"></p></td>
                 <td class="money" th:text="${@money.format(item.unitPrice)}"></td>
-                <td><form class="d-flex gap-2 pc-quantity" th:action="@{/cart/items/{id}/quantity(id=${item.productId})}" method="post">
+                <td><span th:if="${item.individual}" class="pc-individual-quantity">1 cá thể</span>
+                    <form th:unless="${item.individual}" class="d-flex gap-2 pc-quantity" th:action="@{/cart/items/{id}/quantity(id=${item.productId})}" method="post">
                     <input class="form-control" type="number" name="quantity" min="1" max="2147483647" required
                            th:value="${item.quantity}" th:attr="aria-label=${'Số lượng ' + item.name}">
                     <button class="btn btn-outline-primary">Cập nhật</button></form></td>
                 <td class="money" th:text="${@money.format(item.total)}"></td>
                 <td><form th:action="@{/cart/items/{id}/remove(id=${item.productId})}" method="post">
-                    <button class="btn btn-outline-danger">Xóa</button></form></td>
+                    <button class="btn btn-outline-danger" th:attr="aria-label=${'Xóa khỏi giỏ: ' + item.name}" th:text="${item.individual ? 'Xóa khỏi giỏ' : 'Xóa'}">Xóa</button></form></td>
             </tr></tbody>
         </table></div><aside class="pc-panel pc-summary"><h2>Đơn hàng của bạn</h2>
         <p class="fw-bold"><th:block th:text="${'Tạm tính: '}"></th:block><span class="money" th:text="${@money.format(cart.total)}"></span></p>

@@ -358,6 +358,82 @@ class OrderServiceIntegrationTest {
         assertThat(stock(accessory)).isEqualTo(5);
     }
 
+    @ParameterizedTest @ValueSource(ints = {0, 1, 2, -1, 999999, Integer.MAX_VALUE})
+    void directPetServiceIgnoresAddQuantityRejectsUpdateAndChecksOutOne(int quantity) {
+        var pet = product(ProductType.PET);
+        customer(() -> carts.addItem(customerId, pet, quantity));
+        assertThatThrownBy(() -> customer(() -> carts.addItem(customerId, pet, quantity)))
+            .isInstanceOf(PurchaseException.class).hasMessage("Thú cưng này đã có trong giỏ hàng");
+        assertThatThrownBy(() -> customer(() -> carts.setQuantity(customerId, pet, quantity)))
+            .isInstanceOf(PurchaseException.class).hasMessage("Thú cưng chỉ có thể mua 1 cá thể");
+        assertThat(db(() -> cartRepository.findByCustomerId(customerId).orElseThrow().getItems().size())).isEqualTo(1);
+        assertThat(db(() -> cartRepository.findByCustomerId(customerId).orElseThrow().getItems().getFirst().getQuantity())).isEqualTo(1);
+        var id = customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")).getId();
+        assertThat(db(() -> orderRepository.findById(id).orElseThrow().getItems().getFirst().getQuantity())).isEqualTo(1);
+        assertThat(orderRepository.findById(id).orElseThrow().getFinalAmount()).isEqualByComparingTo("100.25");
+    }
+
+    @Test void directCheckoutOfLegacyPetCartUsesOneWithoutNeedingAWebRead() {
+        var pet = product(ProductType.PET);
+        customer(() -> carts.addItem(customerId, pet, 1));
+        db(() -> entityManager.createNativeQuery("update cart_items set quantity = 99 where product_id = :id")
+            .setParameter("id", pet).executeUpdate());
+        var id = customer(() -> orders.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")).getId();
+        assertThat(db(() -> orderRepository.findById(id).orElseThrow().getItems().getFirst().getQuantity())).isEqualTo(1);
+        assertThat(orderRepository.findById(id).orElseThrow().getFinalAmount()).isEqualByComparingTo("100.25");
+    }
+
+    @Test void concurrentAddsToSameCartCreateOnePetLine() throws Exception {
+        var pet = product(ProductType.PET);
+        var start = new CountDownLatch(1);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            Callable<Boolean> add = () -> {
+                start.await();
+                try { customer(() -> carts.addItem(customerId, pet, 999999)); return true; }
+                catch (PurchaseException ex) {
+                    assertThat(ex).hasMessage("Thú cưng này đã có trong giỏ hàng");
+                    return false;
+                }
+            };
+            var first = executor.submit(add); var second = executor.submit(add); start.countDown();
+            assertThat(List.of(first.get(30, TimeUnit.SECONDS), second.get(30, TimeUnit.SECONDS)))
+                .containsExactlyInAnyOrder(true, false);
+        }
+        assertThat(db(() -> cartRepository.findByCustomerId(customerId).orElseThrow().getItems().size())).isEqualTo(1);
+        assertThat(db(() -> cartRepository.findByCustomerId(customerId).orElseThrow().getItems().getFirst().getQuantity())).isEqualTo(1);
+    }
+
+    @Test void twoCustomersAddAndCheckoutConcurrentlyButOnlyOnePetPurchaseCanBeConfirmed() throws Exception {
+        var pet = product(ProductType.PET);
+        var start = new CountDownLatch(1);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var first = executor.submit(() -> {
+                start.await();
+                return customer(() -> { carts.addItem(customerId, pet, 999999);
+                    return orders.placeOrderFromCart(customerId, "Địa chỉ", "0901234567").getId(); });
+            });
+            var second = executor.submit(() -> {
+                start.await();
+                return as("other@petcare.vn", () -> { carts.addItem(otherId, pet, -1);
+                    return orders.placeOrderFromCart(otherId, "Địa chỉ", "0901234567").getId(); });
+            });
+            start.countDown();
+            var ids = List.of(first.get(30, TimeUnit.SECONDS), second.get(30, TimeUnit.SECONDS));
+            var confirmStart = new CountDownLatch(1);
+            var results = ids.stream().map(id -> executor.submit(() -> {
+                confirmStart.await();
+                try { staff(() -> orders.confirm(id)); return true; }
+                catch (PurchaseException ex) { return false; }
+            })).toList();
+            confirmStart.countDown();
+            assertThat(List.of(results.getFirst().get(30, TimeUnit.SECONDS), results.getLast().get(30, TimeUnit.SECONDS)))
+                .containsExactlyInAnyOrder(true, false);
+            assertThat(ids.stream().map(this::state)).containsExactlyInAnyOrder(OrderStatus.CONFIRMED, OrderStatus.PENDING);
+            for (var id : ids) assertThat(db(() -> orderRepository.findById(id).orElseThrow().getItems().getFirst().getQuantity())).isEqualTo(1);
+        }
+        assertThat(petStatus(pet)).isEqualTo(PetStatus.SOLD);
+    }
+
     @Test void concurrentConfirmationsCannotSellOnePetTwice() throws Exception {
         Long pet = product(ProductType.PET);
         Long first = place(pet, 1);
