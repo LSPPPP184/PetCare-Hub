@@ -92,3 +92,26 @@ Tổng: **71 mapping controller**. Ngoài ra Spring Security xử lý `POST /log
 - Các route thay đổi dữ liệu dùng POST; form Thymeleaf thêm `_csrf`. Thiếu token bị chặn trước controller.
 - GET không biết đường dẫn được đưa tới 404 công khai; phương thức khác không khớp nhóm route cho phép bị từ chối. Dispatcher ERROR/FORWARD được phép để trang lỗi không quay vòng đăng nhập.
 - Chỉ kiểm tra tự động nội dung HTML/HTTP và quyền; chưa thực hiện kiểm tra hình ảnh trên trình duyệt với SQL Server thật.
+
+## Cập nhật lối vào tài khoản trên header — 03/12/2026
+
+Phần dưới bổ sung cho bản rà soát GĐ9 ở trên, không thay đổi đường dẫn hay quyền truy cập:
+
+- Bỏ mục chữ **Tài khoản của tôi** đầu header; ô tên/email cuối menu trở thành liên kết `/account`, giữ nguyên tên đăng nhập hiện có. Liên kết trong nội dung trang chủ giữ nguyên.
+- CUSTOMER: **Gói của tôi → ô tên/email → Đăng xuất**. STAFF: **Nhân viên → ô tên/email → Đăng xuất**. ADMIN: **Gói đang hoạt động → ô tên/email → Đăng xuất**. Khách không thấy liên kết tài khoản trong header.
+- Liên kết có `aria-label="Tài khoản của tôi: [tên đăng nhập]"`, `title` đầy đủ, hover/focus và ellipsis. `/account` cùng `/account/**` có `aria-current="page"` và `pc-nav-current`; các trang khác không có. Giữ nguyên form POST đăng xuất và CSRF.
+- Menu điện thoại vẫn dùng `details/summary`; mở **Menu** để thấy ô tài khoản ngay trước **Đăng xuất**, không thêm JavaScript hay thư viện.
+
+Kiểm thử điều hướng được cập nhật và bổ sung:
+
+| Test | Thay đổi và lý do |
+| --- | --- |
+| `AccountWebTest.navigationVisibilityAndCurrentPageFollowRole` | Giữ các assertion quyền, trang chủ, dashboard và active cũ; bổ sung kiểm tra riêng header để liên kết trong nội dung trang chủ không che lỗi menu. Mỗi vai trò có đúng một thẻ `a` tài khoản mang tên đăng nhập, nhãn truy cập/title đúng, không còn mục chữ riêng; khách không thấy. Kiểm tra ngay sau mục cuối theo vai trò, ngay trước form POST đăng xuất có CSRF và nằm trong menu thu gọn; active ở hồ sơ, không active ở trang chủ. |
+| `MenuNavigationTest.customerCurrentPageAndOtherLinksRemainInactive` | Thêm `/account` vào bảng tham số để xác nhận chỉ liên kết tài khoản có cả `aria-current` và class active, các mục khác không bị đánh dấu nhầm. Giữ nguyên mọi ca cũ. |
+| `AccountWebTest.accountSelectionIncludesChildrenButNotSimilarPrefixes` (mới) | Kiểm tra cả ba vai trò với `/account/`, `/account/preferences`, `/account-extra`: khớp đúng ranh giới đường dẫn; dùng header trang 404 thật vì chưa có route con, không thêm route nghiệp vụ. |
+| `AccountWebTest.accountLinkPreservesApplicationContextPath` (mới) | Kiểm tra cả ba vai trò khi ứng dụng đặt dưới `/petcare`: liên kết và trạng thái active vẫn đúng nhờ `th:href`/đường dẫn trong ứng dụng. |
+| `AccountWebTest.longAccountNameKeepsFullTextAndEscapedAccessibleAttributes` (mới) | Kiểm tra cả ba vai trò với tên dài, tiếng Việt, dấu nháy và ký tự HTML: nội dung/title/nhãn giữ đủ tên, được escape; chỉ CSS cắt phần hiển thị. |
+
+Không xóa, `@Disabled` hay nới lỏng assertion cũ. `mvn -B -ntp clean test` trên Java 21: **835 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS**.
+
+Đã kiểm tra Edge headless trên ứng dụng thật với profile `test`/H2, tắt JavaScript và bật giảm chuyển động để đo ổn định: **24 tổ hợp** (CUSTOMER/STAFF/ADMIN × 320, 375, 640, 768, 959, 960, 1024, 1440px) đều đạt. Có kiểm tra mở liên kết `/account`, menu thu gọn, Tab/focus 3px, hover/con trỏ, ellipsis, title đầy đủ và không tràn ngang. Tên dài được thay trong DOM kiểm tra, không ghi DB; MockMvc riêng đã xác minh giữ/escape tên principal dài. Kết quả nằm trong `target/menu-browser-results.json`, ảnh trong `target/menu-*-desktop.png` và `target/menu-*-mobile-long.png`; đây là tệp kiểm chứng tạm, có thể bị xóa khi chạy `clean`. Chưa kiểm tra SQL Server thật; các bước tự xem ở [kịch bản demo](demo-script.md) và [ACCOUNT.md](ACCOUNT.md).

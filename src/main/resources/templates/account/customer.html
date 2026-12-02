@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Hồ sơ khách hàng')}"></head><body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container pc-customer">
+    <p class="pc-page-links"><a th:href="@{/staff/customers}">Danh sách khách hàng</a></p>
+    <p class="pc-eyebrow">Thông tin hiện tại</p><h1>Hồ sơ khách hàng</h1>
+    <section class="pc-panel"><h2 th:text="${customer.fullName}"></h2>
+        <p class="text-muted">Hồ sơ chỉ đọc, do khách hàng tự cập nhật. Địa chỉ và số điện thoại giao hàng của từng đơn được lưu riêng khi đặt.</p>
+        <dl class="row pc-facts">
+            <dt class="col-sm-4">Email</dt><dd class="col-sm-8" th:text="${customer.email}"></dd>
+            <dt class="col-sm-4">Số điện thoại</dt><dd class="col-sm-8" th:text="${#strings.isEmpty(customer.phone) ? 'Chưa cập nhật' : customer.phone}"></dd>
+            <dt class="col-sm-4">Số nhà/đường</dt><dd class="col-sm-8" th:text="${customer.address.street ?: 'Chưa cập nhật'}"></dd>
+            <dt class="col-sm-4">Phường/xã</dt><dd class="col-sm-8" th:text="${customer.address.ward ?: 'Chưa cập nhật'}"></dd>
+            <dt class="col-sm-4">Quận/huyện</dt><dd class="col-sm-8" th:text="${customer.address.district ?: 'Chưa cập nhật'}"></dd>
+            <dt class="col-sm-4">Tỉnh/thành phố</dt><dd class="col-sm-8" th:text="${customer.address.city ?: 'Chưa cập nhật'}"></dd>
+            <dt class="col-sm-4">Hạng thẻ thành viên</dt><dd class="col-sm-8"><span th:replace="~{account/fragments :: tier(${customer})}"></span></dd>
+            <dt class="col-sm-4">Điểm hiện có</dt><dd class="col-sm-8" th:text="${customer.currentPoints}"></dd>
+            <dt class="col-sm-4">Điểm tích lũy</dt><dd class="col-sm-8" th:text="${customer.totalPoints}"></dd>
+            <dt class="col-sm-4">Ngày tạo</dt><dd class="col-sm-8" th:text="${#temporals.format(customer.createdAt, 'dd/MM/yyyy HH:mm')}"></dd>
+        </dl>
+    </section>
+</main><footer th:replace="~{fragments/layout :: footer}"></footer>
+</body></html>

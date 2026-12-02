@@ -1,5 +1,7 @@
 # FACTS - nguồn sự thật cho báo cáo PetCare Hub
 
+Bổ sung ngày **03/12/2026**: `/account` cho mọi vai trò đã đăng nhập tự sửa họ tên/điện thoại/địa chỉ; `/staff/customers` và `/staff/customers/{id}` là danh bạ CUSTOMER chỉ đọc cho STAFF/ADMIN. Hồ sơ chỉ lưu ở User, hạng/điểm lấy live, checkout gợi ý và đơn giữ bản sao. Thêm bốn cột nvarchar nullable và phiên bản hồ sơ riêng, không thêm `@Version` User. Không sửa seeder cũ; bộ bổ sung hồ sơ demo không ghi đè dữ liệu đã sửa/xóa. Phạm vi và kiểm chứng: [ACCOUNT.md](../ACCOUNT.md). Thống kê lịch sử phía dưới giữ theo mốc đã ghi.
+
 Bổ sung ngày **02/12/2026**: Pet là cá thể duy nhất, bỏ chọn/sửa số lượng trong luồng mua; nhãn **1 cá thể** dùng ở giỏ/checkout/chi tiết đơn khách và STAFF. Tham số quantity khi thêm Pet bị bỏ qua, thêm trùng/sửa bị từ chối ở domain/service; giỏ cũ đọc thành 1, đơn cũ giữ dữ liệu và tiền. Phụ kiện/gói, State và khóa xác nhận đơn giữ nguyên. Danh sách rà soát, file/test thay đổi và kiểm chứng SQL Server nằm tại [PET-QUANTITY.md](../PET-QUANTITY.md); các bảng thống kê lịch sử bên dưới vẫn theo mốc đối chiếu đã ghi.
 
 Ngày đối chiếu: **25/11/2026 (Asia/Saigon)**. Commit nguồn: `104c824ba5d0ddb23ca82931427ac084041175e9`. Phạm vi: mã ứng dụng và test trong `src/`, `pom.xml`, `AGENTS.md`, tài liệu trong `docs/`. Thông tin bìa: [INFO.md](INFO.md).
@@ -640,6 +642,17 @@ Thao tác book nằm trong transaction; khóa User khách → User nhân viên �
 Không suy rộng thành “không thể deadlock trong mọi tải” hoặc “đã chứng minh trên SQL Server”: test cạnh tranh hiện tại chạy H2. **[CẦN XÁC MINH]** khóa, timeout, cạnh tranh và schema thực trên SQL Server; chưa có phép đo tải.
 
 ## 8. Route và phân quyền theo vai trò
+
+Các route bổ sung ngày 03/12/2026 (tách khỏi bảng thống kê lịch sử):
+
+| HTTP | Đường dẫn | Chức năng | Vai trò được phép |
+| --- | --- | --- | --- |
+| GET | `/account` | Hồ sơ của chính phiên đăng nhập, không nhận ID | CUSTOMER, STAFF, ADMIN |
+| POST | `/account` | Sửa họ tên, điện thoại, địa chỉ của chính mình; CSRF + phiên bản hồ sơ | CUSTOMER, STAFF, ADMIN |
+| GET | `/staff/customers` | CUSTOMER: tìm tên/email/số điện thoại, phân trang, DTO tóm tắt | STAFF, ADMIN |
+| GET | `/staff/customers/{id}` | Hồ sơ CUSTOMER hiện tại chỉ đọc; thiếu/khác vai trò trả 404 | STAFF, ADMIN |
+
+Khách chưa đăng nhập vào cả bốn route chuyển `/login`; người đã đăng nhập sai quyền nhận 403. Không có route STAFF/ADMIN sửa khách. SecurityConfig chỉ thêm matcher `/account`, `/account/**`; các matcher cũ giữ nguyên. Menu/trang chủ/tổng quan và liên kết hồ sơ từ đơn đã cập nhật; chi tiết đơn ghi rõ **Thông tin giao hàng của đơn này**.
 
 Nguồn chính: [SecurityConfig.java](../../src/main/java/com/petcare/config/SecurityConfig.java), [ProductSecurityConfig.java](../../src/main/java/com/petcare/config/ProductSecurityConfig.java), từng controller trong bảng, [CommerceAccess.java](../../src/main/java/com/petcare/service/CommerceAccess.java). Không có role hierarchy tự cho ADMIN quyền CUSTOMER. STAFF/ADMIN cùng truy cập `/staff/**`; `/admin/**` chỉ ADMIN. Lịch sử quiz mọi tài khoản đăng nhập nhưng chỉ dữ liệu chính chủ. STAFF chỉ xử lý lịch được giao, ADMIN được tất cả; quản lý sức khỏe/đơn hàng dùng quyền STAFF hoặc ADMIN, không giới hạn theo staff được giao như Appointment.
 

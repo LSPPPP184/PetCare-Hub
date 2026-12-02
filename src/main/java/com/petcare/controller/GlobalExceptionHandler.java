@@ -25,6 +25,11 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 public class GlobalExceptionHandler {
     private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    @ExceptionHandler(com.petcare.domain.ProfileConflictException.class)
+    ModelAndView profileConflict() {
+        return new ModelAndView("account/conflict", HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler({com.petcare.domain.ProductVersionConflictException.class, org.springframework.dao.OptimisticLockingFailureException.class, jakarta.persistence.OptimisticLockException.class})
     ModelAndView conflict() { return page(HttpStatus.CONFLICT, "Dữ liệu đã được thay đổi, vui lòng tải lại trang"); }
 

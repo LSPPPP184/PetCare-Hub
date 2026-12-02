@@ -19,6 +19,8 @@ public class CommerceAccess {
         return users.findByEmail(auth.getName().strip().toLowerCase(Locale.ROOT)).orElseThrow(this::denied);
     }
     private AccessDeniedException denied() { return new AccessDeniedException("Bạn không có quyền thực hiện thao tác này."); }
+    /** Hồ sơ của mọi vai trò đều lấy từ phiên đăng nhập, không nhận ID từ request. */
+    public User currentUser() { return actor(); }
     public User customer(Long customerId) {
         var actor = actor();
         if (actor.getRole() != Role.CUSTOMER || !actor.getId().equals(customerId)) throw denied();

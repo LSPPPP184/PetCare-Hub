@@ -85,9 +85,19 @@ Server bỏ qua mọi tham số `quantity` khi thêm Pet (kể cả thiếu, âm
 
 Checkout bắt buộc nhập **Số điện thoại người nhận**, điền sẵn từ hồ sơ nếu có và cho phép sửa riêng cho đơn. Quy tắc dùng chung với đăng ký: cắt khoảng trắng hai đầu, gộp khoảng trắng liên tiếp; 8–20 chữ số, dấu `+` chỉ ở đầu, cho phép khoảng trắng/ngoặc/gạch nối, tổng tối đa 20 ký tự sau chuẩn hóa. Đăng ký vẫn cho phép để trống.
 
-Đơn lưu bản sao chuẩn hóa tại `orders.recipient_phone` (`nvarchar(20)`, cho phép NULL, không cập nhật theo hồ sơ). Chủ đơn, STAFF và ADMIN xem số ở chi tiết đơn; danh sách vẫn dùng DTO tóm tắt. Đơn cũ hiển thị **Chưa có** và tiếp tục xử lý bình thường. Gia hạn gói lấy số từ hồ sơ; thiếu/sai thì báo lỗi tiếng Việt, không tạo đơn hoặc đánh dấu đang gia hạn. Hiện chưa có màn hình sửa số điện thoại hồ sơ; ô checkout không cập nhật hồ sơ.
+Đơn lưu bản sao chuẩn hóa tại `orders.recipient_phone` (`nvarchar(20)`, cho phép NULL, không cập nhật theo hồ sơ). Chủ đơn, STAFF và ADMIN xem số ở chi tiết đơn; danh sách vẫn dùng DTO tóm tắt. Đơn cũ hiển thị **Chưa có** và tiếp tục xử lý bình thường. Gia hạn gói lấy số từ hồ sơ; thiếu/sai thì báo lỗi tiếng Việt, không tạo đơn hoặc đánh dấu đang gia hạn. Người dùng cập nhật số tại **Tài khoản của tôi**; ô checkout không cập nhật hồ sơ.
 
 `ddl-auto=update` tự thêm cột vào DB đang dùng, **không cần tạo lại DB để nâng cấp**. Muốn xem seed mới (8 đơn có số, 2 đơn cũ không có số, tài khoản customer mẫu có số), tạo database demo riêng mới và đổi `DB_URL`; seed không bổ sung/reset DB đã có dữ liệu. Xem [kiểm thử, lý do sửa test và các bước thử tay](docs/CHECKOUT-PHONE.md).
+
+## Tài khoản của tôi và Khách hàng
+
+Mọi người dùng đã đăng nhập vào **Tài khoản của tôi** (`/account`) để sửa họ tên, số điện thoại và địa chỉ bốn phần của chính mình. Email/vai trò/ngày tạo chỉ đọc; CUSTOMER xem thêm hạng và điểm trực tiếp từ tài khoản thân thiết. Form cũ có xung đột nhận HTTP 409 và hướng dẫn tải lại. Điện thoại/địa chỉ được xóa về NULL nếu để trống.
+
+STAFF/ADMIN có **Khách hàng** (`/staff/customers`): tìm kiếm, phân trang và xem hồ sơ hiện tại chỉ đọc. Quản lý/chi tiết đơn có liên kết đến hồ sơ; thông tin giao hàng trên đơn vẫn là bản sao lúc đặt. Checkout gợi ý từ hồ sơ, chỉ ghép địa chỉ khi đủ bốn phần, không ghi ngược thay đổi của đơn.
+
+Không cần tạo lại database để nâng cấp; Hibernate thêm các cột nullable. `AccountDemoSeeder` bổ sung hồ sơ cho tài khoản mẫu còn nguyên gốc sau runner demo, không tạo thêm tài khoản và không ghi đè sửa/xóa của người dùng. DB thiếu bộ mẫu gốc thì dùng database demo riêng mới để trình diễn đầy đủ.
+
+Tính năng **Tài khoản của tôi** và danh bạ **Khách hàng**: xem [quy tắc, phạm vi file, kiểm thử và hướng dẫn thử tay](docs/ACCOUNT.md).
 
 ## Kiểm thử và độ phủ
 

@@ -65,7 +65,7 @@ class MenuNavigationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"/cart, /cart", "/checkout, /checkout", "/orders, /orders",
+    @CsvSource({"/account, /account", "/cart, /cart", "/checkout, /checkout", "/orders, /orders",
         "/appointments, /appointments", "/my-pets, /my-pets", "/my-pets/new, /my-pets/new",
         "/membership, /membership", "/subscriptions, /subscriptions", "/quiz/history, /quiz/history",
         "/appointments/services, /appointments/services"})

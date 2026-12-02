@@ -10,6 +10,7 @@ public class SecurityConfig {
  @Bean SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
   return http.authorizeHttpRequests(auth->auth
    .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR, jakarta.servlet.DispatcherType.FORWARD).permitAll()
+   .requestMatchers("/account", "/account/**").authenticated()
    .requestMatchers("/quiz/history", "/quiz/history/**").authenticated()
    .requestMatchers("/quiz", "/quiz/results").permitAll()
    .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
