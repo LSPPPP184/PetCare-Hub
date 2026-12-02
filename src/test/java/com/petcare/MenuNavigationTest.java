@@ -7,6 +7,7 @@ import com.petcare.dto.ProductForm;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -111,6 +112,48 @@ class MenuNavigationTest {
 
     @Test void applicationContextPathDoesNotBreakSelection() throws Exception {
         current(get("/petcare/products").contextPath("/petcare"), "/petcare/products");
+    }
+
+    @ParameterizedTest
+    @CsvSource({"STAFF, ACTIVE", "STAFF, HIDDEN", "STAFF, ALL",
+        "ADMIN, ACTIVE", "ADMIN, HIDDEN", "ADMIN, ALL"})
+    void productFiltersKeepManagementCurrent(String role, String status) throws Exception {
+        current(get("/staff/products").param("status", status).with(user("viewer").roles(role)),
+            "/staff/products", "/staff");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"STAFF", "ADMIN"})
+    @Transactional
+    void hiddenProductChildrenKeepManagementCurrent(String role) throws Exception {
+        var product = new ProductFactory().create(
+            ProductFactoryTest.form(ProductType.ACCESSORY, "Phụ kiện ẩn kiểm tra menu", "80000"));
+        product.hide();
+        var id = products.saveAndFlush(product).getId();
+        for (String path : new String[]{"/staff/products/" + id, "/staff/products/" + id + "/edit"}) {
+            current(get(path).with(user("viewer").roles(role)), "/staff/products", "/staff");
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "/petcare"})
+    @Transactional
+    void hiddenProductDeleteConfirmationKeepsManagementCurrent(String contextPath) throws Exception {
+        var product = new ProductFactory().create(
+            ProductFactoryTest.form(ProductType.ACCESSORY, "Phụ kiện ẩn xác nhận xóa", "80000"));
+        product.hide();
+        var id = products.saveAndFlush(product).getId();
+        current(get(contextPath + "/admin/products/" + id + "/delete").contextPath(contextPath)
+                .with(user("viewer").roles("ADMIN")),
+            contextPath + "/staff/products", contextPath + "/admin");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"STAFF", "ADMIN"})
+    void hiddenFilterPreservesSelectionWithApplicationContextPath(String role) throws Exception {
+        current(get("/petcare/staff/products?status=HIDDEN").contextPath("/petcare")
+                .with(user("viewer").roles(role)),
+            "/petcare/staff/products", "/petcare/staff");
     }
 
     @Test void errorPageDoesNotMarkAnUnrelatedMenuLink() throws Exception {

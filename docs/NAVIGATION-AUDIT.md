@@ -54,7 +54,7 @@
 | PageController | `GET /403` | Công khai | Logo / menu và trang chủ theo vai trò; /403 do Security chuyển tiếp |
 | ProductController | `GET /products` | Công khai | Menu Danh mục / Quản lý sản phẩm → chi tiết / thêm / sửa; form lưu / ẩn |
 | ProductController | `GET /products/{id}` | Công khai | Menu Danh mục / Quản lý sản phẩm → chi tiết / thêm / sửa; form lưu / ẩn |
-| ProductController | `GET /staff/products` | STAFF, ADMIN | Menu Danh mục / Quản lý sản phẩm → chi tiết / thêm / sửa; form lưu / ẩn |
+| ProductController | `GET /staff/products` | STAFF, ADMIN | Menu Quản lý sản phẩm → bộ lọc Đang bán / Đã ẩn / Tất cả → chi tiết / thêm / sửa; form lưu / ẩn / hiện lại |
 | ProductController | `GET /staff/products/new` | STAFF, ADMIN | Menu Danh mục / Quản lý sản phẩm → chi tiết / thêm / sửa; form lưu / ẩn |
 | ProductController | `GET /staff/products/{id}/edit` | STAFF, ADMIN | Menu Danh mục / Quản lý sản phẩm → chi tiết / thêm / sửa; form lưu / ẩn |
 | ProductController | `POST /staff/products/save` | STAFF, ADMIN | Menu Danh mục / Quản lý sản phẩm → chi tiết / thêm / sửa; form lưu / ẩn |
@@ -92,6 +92,30 @@ Tổng: **71 mapping controller**. Ngoài ra Spring Security xử lý `POST /log
 - Các route thay đổi dữ liệu dùng POST; form Thymeleaf thêm `_csrf`. Thiếu token bị chặn trước controller.
 - GET không biết đường dẫn được đưa tới 404 công khai; phương thức khác không khớp nhóm route cho phép bị từ chối. Dispatcher ERROR/FORWARD được phép để trang lỗi không quay vòng đăng nhập.
 - Chỉ kiểm tra tự động nội dung HTML/HTTP và quyền; chưa thực hiện kiểm tra hình ảnh trên trình duyệt với SQL Server thật.
+
+## Bỏ mục menu Sản phẩm đã ẩn — 03/12/2026
+
+STAFF/ADMIN vào **Quản lý sản phẩm → Đã ẩn** trên thanh bộ lọc ngay phía trên danh sách. Header không còn mục riêng **Sản phẩm đã ẩn**; thứ tự, nội dung và quyền của các mục khác giữ nguyên. CUSTOMER/khách vẫn không thấy mục này.
+
+URL cũ `/staff/products?status=HIDDEN`, liên kết trong nội dung trang chủ, các trang tổng quan và thông báo flash không thay đổi. STAFF/ADMIN vẫn xem và hiện lại; chỉ ADMIN xóa vĩnh viễn. Bộ lọc, badge **Đã ẩn**, dòng **Sản phẩm đã ẩn: N** và nội dung trang quản lý giữ nguyên.
+
+Menu lấy đường dẫn trong ứng dụng, không kèm query: các bộ lọc ACTIVE/HIDDEN/ALL và `/staff/products/**` đã đánh dấu đúng **Quản lý sản phẩm**. Bổ sung nhánh `/admin/products/` cho trang xác nhận xóa; dùng cùng `aria-current="page"` và class `pc-nav-current`. Cơ chế đánh dấu dashboard cha `/staff` hoặc `/admin` giữ nguyên, không đổi các mục khác.
+
+| Test | Thay đổi và lý do |
+| --- | --- |
+| `ProductNavigationTest.guestSeesCatalogWithoutManagementLink` | Giữ assertion Danh mục/quyền cũ; thêm kiểm tra header không có nhãn hoặc URL menu sản phẩm ẩn ở khách. |
+| `ProductNavigationTest.headerShowsManagementOnlyToStaffAndAdmin` | Giữ assertion quyền Quản lý sản phẩm cũ; thêm kiểm tra không còn mục sản phẩm ẩn cho CUSTOMER/STAFF/ADMIN, tách header khỏi liên kết trong nội dung. |
+| `ProductNavigationTest.hiddenFilterAndLegacyUrlKeepActionsAndCount` (mới) | Với STAFF/ADMIN, tìm và đi theo liên kết **Đã ẩn** trong thanh bộ lọc, đồng thời mở URL cũ; yêu cầu 200, đúng sản phẩm/badge, nút hiện lại, dòng đếm chính xác, bộ lọc active và quyền nút xóa. |
+| `ProductNavigationTest.hiddenListStillRejectsCustomerAndRedirectsGuestToLogin` (mới) | URL cũ vẫn trả 403 cho CUSTOMER, 302 tới đăng nhập cho khách. |
+| `ProductNavigationTest.homeHiddenProductsLinkRemainsOutsideHeader` (mới) | Liên kết sản phẩm ẩn trong nội dung trang chủ vẫn tồn tại và mở được cho STAFF/ADMIN sau khi bỏ mục header. |
+| `MenuNavigationTest.productFiltersKeepManagementCurrent` (mới) | Cả hai vai trò, ba bộ lọc đều có đúng tập liên kết mang `aria-current="page"` và `pc-nav-current`; không đánh dấu nhầm mục khác. |
+| `MenuNavigationTest.hiddenProductChildrenKeepManagementCurrent` (mới) | Chi tiết và sửa sản phẩm đã ẩn vẫn thuộc Quản lý sản phẩm cho STAFF/ADMIN. |
+| `MenuNavigationTest.hiddenProductDeleteConfirmationKeepsManagementCurrent` (mới) | Xác nhận xóa dưới `/admin/products/{id}/delete` thuộc Quản lý sản phẩm, kể cả ứng dụng đặt dưới `/petcare`. |
+| `MenuNavigationTest.hiddenFilterPreservesSelectionWithApplicationContextPath` (mới) | URL có query HIDDEN và context path `/petcare` vẫn đánh dấu đúng cho STAFF/ADMIN. |
+
+Không xóa, vô hiệu hóa hay nới lỏng assertion; giữ nguyên toàn bộ test ẩn/hiện lại/xóa trong `ProductLifecycleWebTest` và `ProductLifecycleIntegrationTest`. Các bước tự xem với SQL Server và lệnh chạy profile demo nằm trong [kịch bản demo](demo-script.md).
+
+Kết quả `mvn -B -ntp clean test` trên Java 21.0.12.1: **852 test / 58 lớp, 0 thất bại, 0 lỗi, 0 bỏ qua; BUILD SUCCESS** (thêm 17 ca). `MenuNavigationTest`: 46 ca; `ProductNavigationTest`: 11 ca; hai lớp vòng đời giữ nguyên: 43 ca, tất cả đạt. Kiểm chứng HTML/HTTP bằng MockMvc với H2/profile test; chưa kiểm chứng trình duyệt hoặc SQL Server thật trong lần sửa này.
 
 ## Cập nhật lối vào tài khoản trên header — 03/12/2026
 

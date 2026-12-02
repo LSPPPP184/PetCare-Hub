@@ -62,7 +62,7 @@ Các request giả mạo, giỏ cũ và kiểm chứng SQL Server: [PET-QUANTITY
 
 ## Vòng đời sản phẩm: ẩn, hiện lại và thử xóa
 
-1. STAFF → menu **Sản phẩm đã ẩn**: thấy Mèo Mướp tạm ẩn, Vòng cổ tạm ẩn, Tắm thảo dược tạm ẩn. Mở chi tiết từ quản lý, bấm **Hiển thị lại**, kiểm tra danh mục công khai rồi **Ẩn** lại. Giữ nguyên tồn kho 7 của Vòng cổ. Thử Đang bán/Đã ẩn/Tất cả, tìm tên và chuyển trang.
+1. STAFF → menu **Quản lý sản phẩm** → bộ lọc **Đã ẩn**: thấy Mèo Mướp tạm ẩn, Vòng cổ tạm ẩn, Tắm thảo dược tạm ẩn. Mở chi tiết từ quản lý, bấm **Hiển thị lại**, kiểm tra danh mục công khai rồi **Ẩn** lại. Giữ nguyên tồn kho 7 của Vòng cổ. Thử Đang bán/Đã ẩn/Tất cả, tìm tên và chuyển trang.
 2. ADMIN → **Quản lý sản phẩm** → **Tất cả**: chọn **Phụ kiện 1** → **Xóa vĩnh viễn** → trang cảnh báo không thể khôi phục → xác nhận. Có thông báo từ chối vì đã có đơn, lịch sử đơn vẫn xem được.
 3. Chọn **Đồ chơi mẫu để thử xóa** → trang xác nhận → **Hủy** để kiểm tra còn nguyên; vào lại và xác nhận xóa. Khởi động lại không tái tạo mẫu đã xóa. STAFF không có nút xóa và gọi trực tiếp đường dẫn ADMIN nhận 403.
 4. CUSTOMER thêm phụ kiện vào giỏ; STAFF ẩn; CUSTOMER thấy **không còn bán**, checkout bị chặn. Bấm **Xác nhận gỡ sản phẩm không còn bán**; chỉ dòng ẩn bị gỡ, không tạo đơn/trừ kho.
@@ -71,6 +71,17 @@ Các request giả mạo, giỏ cũ và kiểm chứng SQL Server: [PET-QUANTITY
 7. Checkout có sản phẩm ẩn hướng dẫn gỡ khỏi giỏ; xác nhận đơn PENDING và gia hạn gói ẩn chỉ báo Sản phẩm không còn bán, không nhắc giỏ. Xem thêm các bước trong [Vòng đời sản phẩm](product-lifecycle.md).
 
 Seed vòng đời dùng khóa `DEMO:LIFECYCLE:*`; database trống có 31 sản phẩm. Database đã dùng cần **database demo riêng mới** nếu muốn bốn mẫu mới (không cần tạo lại để dùng chức năng). Chạy `mvn spring-boot:run '-Dspring-boot.run.profiles=demo'` sau khi cấu hình DB_URL, DB_USERNAME, DB_PASSWORD. Quy tắc/nguồn tham chiếu và kịch bản SQL Server chi tiết ở [Vòng đời sản phẩm](product-lifecycle.md).
+
+## Kiểm tra menu sau khi bỏ mục Sản phẩm đã ẩn — 03/12/2026
+
+Sau khi cấu hình `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, chạy `mvn spring-boot:run '-Dspring-boot.run.profiles=demo'` với Java 21 và SQL Server demo. Dùng dữ liệu thử trong các bước ẩn/hiện lại/xóa ở trên.
+
+1. Đăng nhập STAFF rồi ADMIN: header không có mục **Sản phẩm đã ẩn**, các mục còn lại giữ nguyên thứ tự. Trên điện thoại, mở **Menu** để kiểm tra tương tự.
+2. Bấm **Quản lý sản phẩm → Đã ẩn**. Bộ lọc nằm trên danh sách, thấy badge **Đã ẩn**, nút **Hiển thị lại**, dòng **Sản phẩm đã ẩn: N**. Mục **Quản lý sản phẩm** nổi bật và có `aria-current="page"` khi xem HTML.
+3. Mở trực tiếp `/staff/products?status=HIDDEN`, rồi mở chi tiết sản phẩm đã ẩn: cả STAFF/ADMIN vẫn xem được và mục **Quản lý sản phẩm** vẫn nổi bật. Với ADMIN, mở **Xóa vĩnh viễn** để kiểm tra trang xác nhận cũng đánh dấu mục này; bấm **Hủy** nếu chỉ kiểm tra menu. STAFF không có nút xóa.
+4. Thử liên kết **Sản phẩm đã ẩn** trong nội dung trang chủ và các lối vào đang dùng từ `/staff`, `/admin`; chúng vẫn hoạt động. Kiểm tra ẩn/hiện lại và thông báo flash theo phần vòng đời phía trên; dòng đếm phải thay đổi đúng.
+5. Với CUSTOMER, URL danh sách ẩn trả 403; với phiên chưa đăng nhập, URL chuyển tới đăng nhập. Cả hai không thấy mục sản phẩm ẩn trong header.
+6. Kiểm tra tên sản phẩm và các nhãn tiếng Việt còn đủ dấu trên SQL Server; khởi động lại không nhân bản dữ liệu demo hoặc đặt lại trạng thái đã thao tác.
 
 ## SQL Server: các bước người dùng tự xác minh
 
