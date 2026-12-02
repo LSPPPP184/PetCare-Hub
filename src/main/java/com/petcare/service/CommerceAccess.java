@@ -7,6 +7,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import java.util.Locale;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -28,6 +29,13 @@ public class CommerceAccess {
         var actor = actor();
         if (actor.getRole() != Role.CUSTOMER) throw denied();
         return actor;
+    }
+    /** Trang sản phẩm công khai chỉ tra giỏ riêng khi phiên hiện tại thuộc khách hàng đã lưu. */
+    public Optional<Long> currentCustomerIdIfPresent() {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated()) return Optional.empty();
+        return users.findByEmail(auth.getName().strip().toLowerCase(Locale.ROOT))
+            .filter(user -> user.getRole() == Role.CUSTOMER).map(User::getId);
     }
     public void staff() {
         var role = actor().getRole();

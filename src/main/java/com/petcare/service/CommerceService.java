@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
+import java.util.function.IntSupplier;
 
 @Service @RequiredArgsConstructor @Transactional(readOnly = true)
 public class CommerceService {
@@ -24,10 +25,16 @@ public class CommerceService {
         return cartRepository.findByCustomerId(access.currentCustomer().getId())
             .map(CartView::from).orElseGet(CartView::empty);
     }
-    @Transactional public void addItem(Long productId, int quantity) {
+    public boolean isInCurrentCart(Long productId) {
+        return access.currentCustomerIdIfPresent()
+            .map(id -> cartRepository.existsByCustomerIdAndItemsProductId(id, productId)).orElse(false);
+    }
+    @Transactional public void addItem(Long productId, int quantity) { addItem(productId, () -> quantity); }
+    @Transactional public void addItem(Long productId, IntSupplier quantity) {
         carts.addItem(access.currentCustomer().getId(), productId, quantity);
     }
-    @Transactional public void setQuantity(Long productId, int quantity) {
+    @Transactional public void setQuantity(Long productId, int quantity) { setQuantity(productId, () -> quantity); }
+    @Transactional public void setQuantity(Long productId, IntSupplier quantity) {
         carts.setQuantity(access.currentCustomer().getId(), productId, quantity);
     }
     @Transactional public void removeItem(Long productId) {

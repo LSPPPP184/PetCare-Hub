@@ -5,11 +5,15 @@
         <span sec:authorize="hasAnyRole('STAFF','ADMIN')">Vui lòng sửa gói và chọn dịch vụ đang hiển thị trước khi bán tiếp.</span>
     </p>
     <th:block sec:authorize="hasRole('CUSTOMER')">
-        <form th:if="${product.purchasable}" th:action="@{/cart/items}" method="post" class="d-flex gap-2 align-items-end">
+        <form th:if="${product.purchasable and !(product.individual and alreadyInCart == true)}" th:action="@{/cart/items}" method="post" class="d-flex gap-2 align-items-end">
             <input type="hidden" name="productId" th:value="${product.id}">
-            <label>Số lượng <input class="form-control" type="number" name="quantity" value="1" min="1" max="2147483647" required></label>
+            <label th:unless="${product.individual}">Số lượng <input class="form-control" type="number" name="quantity" value="1" min="1" max="2147483647" required></label>
             <button class="btn btn-primary">Thêm vào giỏ</button>
         </form>
+        <div th:if="${product.purchasable and product.individual and alreadyInCart == true}" class="d-flex flex-wrap gap-2 align-items-center">
+            <button class="btn btn-primary" type="button" disabled>Đã có trong giỏ</button>
+            <a th:href="@{/cart}">Xem giỏ hàng</a>
+        </div>
         <p class="text-muted" th:if="${!product.purchasable and !product.packageSuspended}" th:text="${product.purchaseProblem}"></p>
         <a th:if="${product.appointmentService}" th:href="@{/appointments/slots(serviceId=${product.id})}">Đặt lịch dịch vụ này</a>
     </th:block>

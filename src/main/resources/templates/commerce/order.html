@@ -19,7 +19,7 @@
         <tbody><tr th:each="item : ${order.items}">
             <td><a th:if="${item.active}" th:href="@{/products/{id}(id=${item.productId})}" th:text="${item.name}"></a>
                 <span th:unless="${item.active}" th:text="${item.name}"></span></td>
-            <td th:text="${item.quantity}"></td><td class="money" th:text="${@money.format(item.unitPrice)}"></td><td class="money" th:text="${@money.format(item.total)}"></td>
+            <td th:classappend="${item.individual} ? 'pc-individual-quantity'" th:text="${item.individual ? '1 cá thể' : item.quantity}"></td><td class="money" th:text="${@money.format(item.unitPrice)}"></td><td class="money" th:text="${@money.format(item.total)}"></td>
         </tr></tbody>
     </table></div>
     <aside class="pc-panel pc-summary"><h2>Thanh toán</h2><p><th:block th:text="${'Tổng tiền: '}"></th:block><span class="money" th:text="${@money.format(order.totalAmount)}"></span></p>

@@ -28,3 +28,11 @@
   - [x] Bản sao số nhận hàng, validation dùng chung đăng ký, giao diện và quyền xem chi tiết
   - [x] Đơn cũ nullable, seed mới/cũ, kiểm thử schema H2 và cập nhật tài liệu
   - [ ] Người dùng kiểm chứng nâng cấp cột nvarchar và thao tác thực tế trên SQL Server theo [CHECKOUT-PHONE.md](CHECKOUT-PHONE.md)
+- [x] Bỏ chọn/sửa số lượng thú cưng trong luồng mua hàng
+  - [x] Rà chi tiết/form mua, giỏ/cập nhật, checkout, đơn khách/STAFF, domain/service/policy, tồn kho, seed và tài liệu; danh sách đầy đủ tại [PET-QUANTITY.md](PET-QUANTITY.md)
+  - [x] Pet luôn 1: bỏ qua quantity khi thêm, chặn thêm trùng và sửa số lượng; policy/domain quyết định, giữ QuantityForm cho phụ kiện/gói
+  - [x] Nút đã có trong giỏ riêng, nhãn 1 cá thể thống nhất, CSS hướng A; không thêm JS/schema/thư viện
+  - [x] Chuẩn hóa khi đọc giỏ cũ không ghi dữ liệu; kiểm tra OrderItem mới; giữ dữ liệu và tiền đơn lịch sử
+  - [x] Bổ sung kiểm thử domain, service trực tiếp, MockMvc, dữ liệu cũ và đồng thời; cập nhật README/demo-script/FACTS
+  - [x] `mvn -B -ntp clean test`: **751 test, 0 failure/error/skipped**, Java 21, ngày 02/12/2026; thêm 58 ca so với 693 ca trước thay đổi
+  - [ ] Người dùng kiểm chứng SQL Server/khóa/nvarchar, responsive và demo chạy lặp theo [PET-QUANTITY.md](PET-QUANTITY.md); không cần tạo lại DB cho thay đổi này
