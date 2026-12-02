@@ -113,7 +113,8 @@ class ProductFlowTest {
         assertThat(service.get(id).getName()).isEqualTo("Đã sửa");
         assertThat(service.get(id).getBasePrice()).isEqualByComparingTo("200");
         SUBTYPE_CHECKS.get(type).accept(service.get(id).toForm());
-        mvc.perform(post("/staff/products/" + id + "/hide").with(user("staff").roles("STAFF")).with(csrf()))
+        mvc.perform(post("/staff/products/" + id + "/hide").with(user("staff").roles("STAFF")).with(csrf())
+            .param("version", Long.toString(service.get(id).getVersion())))
             .andExpect(redirectedUrl("/staff/products"));
         mvc.perform(get("/products/" + id)).andExpect(status().isNotFound());
         assertThat(service.search("", "Đã sửa", 0, false, false)).isEmpty();
@@ -179,7 +180,7 @@ class ProductFlowTest {
         service.save(null, ProductFactoryTest.form(ProductType.VET, "Khám mèo", "200"));
         repository.flush();
         var hidden = repository.findAll().stream().filter(p -> p.getType() == ProductType.PET).findFirst().orElseThrow();
-        service.hide(hidden.getId());
+        hidden.hide();
         repository.flush();
         entityManager.clear();
         assertThat(repository.findForCatalog("mèo", false)).extracting(Product::getName)

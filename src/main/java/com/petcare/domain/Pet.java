@@ -8,6 +8,11 @@ import com.petcare.dto.ProductForm;
     @OneToOne(mappedBy = "pet", cascade = CascadeType.ALL, orphanRemoval = true)
     private PetProfile profile;
 
+    @Override public java.util.Optional<String> deletionProblem() {
+        return status == PetStatus.RESERVED || status == PetStatus.SOLD
+            ? java.util.Optional.of("thú cưng đang giữ chỗ hoặc đã bán") : java.util.Optional.empty();
+    }
+
     public void updateProfile(com.petcare.dto.PetProfileForm form) {
         if (profile == null) profile = new PetProfile(this, form);
         else profile.update(form);

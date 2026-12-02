@@ -13,6 +13,17 @@
 - [x] GĐ9 Dashboard, hoàn thiện, kiểm thử - mã nguồn, 470 test và tài liệu đã hoàn tất
   - [ ] Kiểm chứng SQL Server thật/Unicode theo [STAGE9.md](STAGE9.md) - chưa có thông tin kết nối trong môi trường thực hiện
 - [ ] GĐ10 Tài liệu báo cáo
+- [x] Hoàn thiện vòng đời sản phẩm
+  - [x] Bộ lọc repository/phân trang, ẩn/hiện có version, chi tiết riêng cho STAFF/ADMIN
+  - [x] Xóa chỉ ADMIN, xác nhận riêng, chính sách mọi tham chiếu và khóa chung trong giao dịch
+  - [x] Giỏ cảnh báo/gỡ có xác nhận, giữ quyền lợi và lịch sử, seed ổn định, giao diện hướng A
+  - [x] Bổ sung kiểm thử nguồn tham chiếu, quyền/CSRF, rollback và đồng thời
+  - [x] Sau review: gợi ý quiz hiện tại lọc ID bằng truy vấn gộp; lịch sử giữ bản chụp, gắn nhãn và bỏ liên kết mục không còn bán
+  - [x] Sau review: policy báo không còn bán; chỉ checkout hướng dẫn gỡ giỏ, xác nhận đơn/gia hạn không nhắc giỏ
+  - [x] Sau review: ẩn/hiện kiểm tra trạng thái dưới khóa trước version; cùng trạng thái thành công dù version cũ, không ghi/tăng version; khác trạng thái mới kiểm tra version và trả 409 nếu cũ
+  - [x] Giữ kiểm tra version/ràng buộc sửa và xóa; bổ sung test POST lặp, hai POST đồng thời, snapshot quiz và thông báo theo luồng
+  - [x] Sau sửa review, `mvn -B -ntp clean test`: 693 test / 52 lớp xanh (thêm 18 ca), không bỏ qua (02/12/2026, Java 21)
+  - [ ] Người dùng kiểm chứng SQL Server/nvarchar/khóa và giao diện theo [product-lifecycle.md](product-lifecycle.md)
 - [x] Số điện thoại khi đặt hàng
   - [x] Bản sao số nhận hàng, validation dùng chung đăng ký, giao diện và quyền xem chi tiết
   - [x] Đơn cũ nullable, seed mới/cũ, kiểm thử schema H2 và cập nhật tài liệu

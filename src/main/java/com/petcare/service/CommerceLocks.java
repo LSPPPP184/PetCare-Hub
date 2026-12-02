@@ -15,10 +15,15 @@ public class CommerceLocks {
         entityManager.flush();
         // Không nâng khóa trên entity đã tải với version cũ: Hibernate có thể báo
         // OptimisticLockException trước khi refresh. Refresh trực tiếp dưới khóa đọc bản mới nhất.
-        T entity = entityManager.find(type, id);
-        if (entity == null) throw new PurchaseException("Không tìm thấy dữ liệu yêu cầu.");
-        entityManager.refresh(entity, LockModeType.PESSIMISTIC_WRITE);
-        return entity;
+        try {
+            T entity = entityManager.find(type, id);
+            if (entity == null) throw new PurchaseException("Không tìm thấy dữ liệu yêu cầu.");
+            entityManager.refresh(entity, LockModeType.PESSIMISTIC_WRITE);
+            return entity;
+        } catch (EntityNotFoundException ex) {
+            // Bản ghi có thể bị xóa sau find nhưng trước khi lấy được khóa.
+            throw new PurchaseException("Không tìm thấy dữ liệu yêu cầu. Vui lòng tải lại trang.");
+        }
     }
     public void products(Collection<Long> ids) {
         ids.stream().distinct().sorted().forEach(id -> lock(Product.class, id));

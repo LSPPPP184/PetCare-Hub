@@ -26,6 +26,9 @@ public class OrderService {
         var cart = carts.findByCustomerId(customerId)
             .orElseThrow(() -> new PurchaseException("Giỏ hàng đang trống."));
         locks.products(cart.getItems().stream().map(i -> i.getProduct().getId()).toList());
+        // Chỉ checkout từ giỏ mới hướng dẫn gỡ dòng; đọc trạng thái sau khi lấy khóa chung với ẩn/hiện.
+        if (cart.getItems().stream().anyMatch(item -> !item.getProduct().isActive()))
+            throw new PurchaseException("Sản phẩm không còn bán. Vui lòng gỡ khỏi giỏ hàng trước khi đặt hàng.");
         var order = Order.fromCart(cart, shippingAddress, recipientPhone);
         order.snapshotDiscount(pricing.snapshot(customerId, order.getTotalAmount(), true).discountAmount());
         orders.save(order);

@@ -61,4 +61,21 @@ public class MatchingService {
         return QuizReport.from(history.findByIdAndOwnerEmail(id, email)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy kết quả quiz của bạn.")));
     }
+
+    /**
+     * Gợi ý hiện tại chỉ giữ thú cưng còn bán, đối chiếu bằng một truy vấn gộp.
+     * Giữ nguyên điểm và thứ tự; không sửa bản chụp trong session hoặc lịch sử đã lưu.
+     */
+    public QuizReport currentResults(QuizReport snapshot) {
+        if (snapshot == null) return null;
+        var available = availablePetIds(snapshot);
+        return new QuizReport(snapshot.id(), snapshot.strategyLabel(), snapshot.createdAt(), snapshot.answers(),
+            snapshot.matches().stream().filter(match -> available.contains(match.petId())).toList());
+    }
+
+    /** Trạng thái hiện tại chỉ dùng cho nhãn/liên kết; nội dung lịch sử vẫn là bản chụp lúc làm quiz. */
+    public Set<Long> availablePetIds(QuizReport snapshot) {
+        var ids = snapshot.matches().stream().map(QuizReport.Entry::petId).distinct().toList();
+        return ids.isEmpty() ? Set.of() : Set.copyOf(pets.findAvailableIds(ids));
+    }
 }

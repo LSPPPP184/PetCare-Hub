@@ -8,6 +8,10 @@
     <p class="pc-eyebrow">Những món quà nhỏ cho người bạn bốn chân</p><h1>Giỏ hàng</h1>
     <p class="pc-page-links"><a th:href="@{/products}">Tiếp tục mua sắm</a> · <a th:href="@{/orders}">Lịch sử đơn hàng</a></p>
     <p class="pc-empty" role="status" th:if="${cart.items.empty}">Giỏ hàng đang trống. Hãy chọn sản phẩm từ danh mục.</p>
+    <form th:if="${cart.hasHiddenItems()}" th:action="@{/cart/remove-hidden}" method="post" class="alert alert-warning">
+        <p>Có sản phẩm không còn bán. Xác nhận để gỡ các dòng này khỏi giỏ; thao tác không tạo đơn hoặc trừ kho.</p>
+        <button class="btn btn-outline-danger">Xác nhận gỡ sản phẩm không còn bán</button>
+    </form>
     <div class="table-responsive pc-cart-shell" th:unless="${cart.items.empty}">
         <div class="table-responsive pc-table-wrap" tabindex="0" aria-label="Sản phẩm trong giỏ hàng"><table class="table align-middle pc-cart-table">
             <thead><tr><th>Sản phẩm</th><th class="money">Đơn giá</th><th>Số lượng</th><th class="money">Thành tiền</th><th>Thao tác</th></tr></thead>

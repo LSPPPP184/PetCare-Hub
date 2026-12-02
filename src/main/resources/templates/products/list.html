@@ -6,11 +6,21 @@
     <nav class="pc-breadcrumb" aria-label="Điều hướng danh mục"><a th:href="@{/products}" aria-current="page">Danh mục sản phẩm</a> · <a sec:authorize="hasAnyRole('ADMIN','STAFF')" th:href="@{/staff/products}">Quản lý sản phẩm</a></nav>
     <div th:replace="~{fragments/layout :: flash}"></div>
     <p class="pc-eyebrow">Những điều nhỏ, niềm vui lớn</p>
-    <h1>Sản phẩm</h1>
-    <p class="pc-lead">Tìm một người bạn, một món đồ yêu thích hay một dịch vụ chăm sóc thật phù hợp.</p>
+    <h1 th:text="${staff == true ? 'Quản lý sản phẩm' : 'Sản phẩm'}">Sản phẩm</h1>
+    <p class="pc-lead" th:if="${staff == true}">Theo dõi sản phẩm đang bán, hiển thị lại sản phẩm đã ẩn và quản lý thông tin sản phẩm.</p>
+    <p class="pc-lead" th:unless="${staff == true}">Tìm một người bạn, một món đồ yêu thích hay một dịch vụ chăm sóc thật phù hợp.</p>
     <a class="btn btn-outline-primary mb-4" th:if="${staff == true}" th:href="@{/staff/products/new}">Thêm sản phẩm</a>
+    <nav th:if="${staff == true}" class="pc-visibility-tabs" aria-label="Trạng thái sản phẩm">
+        <a th:each="option : ${visibilityOptions}" class="btn btn-outline-primary"
+           th:classappend="${visibility == option} ? 'active'"
+           th:attr="aria-current=${visibility == option ? 'page' : null}"
+           th:href="@{/staff/products(status=${option.name()},group=${param.group},q=${param.q},descending=${param.descending})}"
+           th:text="${option.label}"></a>
+        <span th:text="${'Sản phẩm đã ẩn: ' + hiddenCount}"></span>
+    </nav>
     <div class="pc-catalog">
         <form method="get" class="pc-panel pc-filter">
+            <input th:if="${staff == true}" type="hidden" name="status" th:value="${visibility.name()}">
             <h2>Tìm điều phù hợp</h2>
             <label for="catalog-query">Tên sản phẩm</label>
             <input id="catalog-query" name="q" placeholder="Tìm theo tên" th:value="${param.q}">
@@ -25,12 +35,27 @@
             <div class="row pc-product-grid">
                 <article class="col-md-4 border p-3 pc-product-card" th:each="p : ${products.content}">
                     <div th:replace="~{products/image :: image(${p})}"></div>
-                    <h2 th:text="${p.name}"></h2><p class="money pc-price" th:text="${@money.format(p.price)}"></p><a th:href="@{/products/{id}(id=${p.id})}">Chi tiết</a>
+                    <h2 th:text="${p.name}"></h2><p class="money pc-price" th:text="${@money.format(p.price)}"></p>
+                    <a th:if="${staff == true}" th:href="@{/staff/products/{id}(id=${p.id})}">Chi tiết</a>
+                    <a th:unless="${staff == true}" th:href="@{/products/{id}(id=${p.id})}">Chi tiết</a>
                     <div th:replace="~{commerce/purchase :: purchase(${p})}"></div>
-                    <div class="pc-product-management" th:if="${staff == true}"><span class="pc-catalog-status" th:text="${p.active ? 'Đang hiển thị' : 'Đã ẩn'}"></span><a class="btn btn-outline-primary btn-sm" th:href="@{/staff/products/{id}/edit(id=${p.id})}">Sửa</a><form th:action="@{/staff/products/{id}/hide(id=${p.id})}" method="post"><button class="btn btn-outline-danger btn-sm">Ẩn sản phẩm</button></form></div>
+                    <div class="pc-product-management" th:if="${staff == true}">
+                        <span class="badge badge-product" th:attr="data-active=${p.active}" th:text="${p.active ? 'Đang bán' : 'Đã ẩn'}"></span>
+                        <a class="btn btn-outline-primary btn-sm" th:href="@{/staff/products/{id}/edit(id=${p.id})}">Sửa</a>
+                        <form th:if="${p.active}" th:action="@{/staff/products/{id}/hide(id=${p.id})}" method="post">
+                            <input type="hidden" name="version" th:value="${p.version}">
+                            <button class="btn btn-outline-secondary btn-sm pc-product-hide" th:attr="aria-label=${'Ẩn sản phẩm ' + p.name}">Ẩn</button>
+                        </form>
+                        <form th:unless="${p.active}" th:action="@{/staff/products/{id}/show(id=${p.id})}" method="post">
+                            <input type="hidden" name="version" th:value="${p.version}">
+                            <button class="btn btn-primary btn-sm" th:attr="aria-label=${'Hiển thị lại sản phẩm ' + p.name}">Hiển thị lại</button>
+                        </form>
+                        <a sec:authorize="hasRole('ADMIN')" class="btn btn-outline-danger btn-sm" th:href="@{/admin/products/{id}/delete(id=${p.id})}"
+                           th:attr="aria-label=${'Xóa vĩnh viễn sản phẩm ' + p.name}">Xóa vĩnh viễn</a>
+                    </div>
                 </article>
             </div>
-            <nav class="pc-pagination" aria-label="Phân trang sản phẩm"><a th:if="${products.hasPrevious()}" th:href="@{''(page=${products.number-1},group=${param.group},q=${param.q},descending=${param.descending})}">Trang trước</a> <span aria-current="page" th:text="${products.number+1}"></span> <a th:if="${products.hasNext()}" th:href="@{''(page=${products.number+1},group=${param.group},q=${param.q},descending=${param.descending})}">Trang sau</a></nav>
+            <nav class="pc-pagination" aria-label="Phân trang sản phẩm"><a th:if="${products.hasPrevious()}" th:href="@{''(page=${products.number-1},group=${param.group},q=${param.q},descending=${param.descending},status=${visibility})}">Trang trước</a> <span aria-current="page" th:text="${products.number+1}"></span> <a th:if="${products.hasNext()}" th:href="@{''(page=${products.number+1},group=${param.group},q=${param.q},descending=${param.descending},status=${visibility})}">Trang sau</a></nav>
         </section>
     </div>
 </main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

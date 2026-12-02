@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Xác nhận xóa sản phẩm')}"></head>
+<body><header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <nav class="pc-breadcrumb" aria-label="Điều hướng quản lý"><a th:href="@{/staff/products(status='ALL')}">Quản lý sản phẩm</a> · Xác nhận xóa</nav>
+    <section class="pc-panel pc-delete-confirmation" aria-labelledby="delete-title">
+        <h1 id="delete-title">Xác nhận xóa vĩnh viễn sản phẩm</h1>
+        <h2 th:text="${product.name}"></h2>
+        <p class="alert alert-danger">Thao tác này không thể khôi phục. Hồ sơ riêng của sản phẩm cũng sẽ bị xóa.</p>
+        <p>Chỉ xóa được sản phẩm chưa có dữ liệu liên quan và thú cưng chưa giữ chỗ hoặc bán. Nếu đã có giỏ hàng, đơn hàng, lịch hẹn, gói đăng ký hoặc lịch sử quiz, hãy dùng chức năng Ẩn.</p>
+        <form th:action="@{/admin/products/{id}/delete(id=${product.id})}" method="post" class="pc-delete-actions">
+            <input type="hidden" name="version" th:value="${product.version}">
+            <button class="btn btn-danger" th:attr="aria-label=${'Xác nhận xóa vĩnh viễn ' + product.name}">Xác nhận xóa vĩnh viễn</button>
+            <a class="btn btn-outline-secondary" th:href="@{/staff/products(status='ALL')}">Hủy, quay lại quản lý</a>
+        </form>
+    </section>
+</main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

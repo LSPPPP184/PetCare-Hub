@@ -101,6 +101,19 @@ class SubscriptionIntegrationTest {
         assertThat(read(id).isRenewalPending()).isFalse();
     }
 
+    @Test void hiddenPackageRenewalMessageDoesNotAskToRemoveAnythingFromCart() throws Exception {
+        var id = seed(TODAY.minusMonths(2), 4);
+        service.expireIfDue(id, TODAY);
+        db(() -> { products.findById(packId).orElseThrow().hide(); return null; });
+        var before = orders.count();
+        mvc.perform(post("/subscriptions/{id}/renew", id).with(user(email).roles("CUSTOMER")).with(csrf()))
+            .andExpect(redirectedUrl("/subscriptions"))
+            .andExpect(flash().attribute("error", "Sản phẩm không còn bán."));
+        assertThat(orders.count()).isEqualTo(before);
+        assertThat(read(id).isRenewalPending()).isFalse();
+        assertThat(read(id).getStateName()).isEqualTo(SubscriptionStatus.EXPIRED);
+    }
+
     @Test void renewalStoresNormalizedProfileSnapshot() {
         var id = seed(TODAY.minusMonths(2), 4);
         service.expireIfDue(id, TODAY);

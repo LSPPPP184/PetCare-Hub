@@ -22,4 +22,5 @@ public record CartView(List<Line> items, BigDecimal total) {
     public boolean isCheckoutAllowed() {
         return !items.isEmpty() && items.stream().allMatch(item -> item.problem() == null);
     }
+    public boolean hasHiddenItems() { return items.stream().anyMatch(item -> !item.active()); }
 }

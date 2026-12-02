@@ -33,6 +33,7 @@ public class CommerceService {
     @Transactional public void removeItem(Long productId) {
         carts.removeItem(access.currentCustomer().getId(), productId);
     }
+    @Transactional public void removeHiddenItems() { carts.removeHiddenItems(access.currentCustomer().getId()); }
     public CheckoutForm checkoutForm() {
         var form = new CheckoutForm();
         form.setRecipientPhone(access.currentCustomer().getPhone());

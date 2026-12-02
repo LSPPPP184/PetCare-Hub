@@ -46,6 +46,11 @@ public class CartController {
         cartModel(model);
         return "commerce/checkout";
     }
+    @PostMapping("/cart/remove-hidden") String removeHidden(org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        service.removeHiddenItems();
+        flash.addFlashAttribute("success", "Đã gỡ các sản phẩm không còn bán khỏi giỏ hàng.");
+        return "redirect:/cart";
+    }
     @PostMapping("/checkout") String place(@Valid @ModelAttribute CheckoutForm checkoutForm,
             BindingResult errors, Model model, RedirectAttributes flash) {
         if (errors.hasErrors()) {

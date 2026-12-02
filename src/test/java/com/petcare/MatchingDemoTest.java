@@ -26,6 +26,10 @@ class MatchingDemoTest {
 
     @Test void stableKeysDiverseProfilesVietnameseAndNoResetOnRerun() {
         var initial = pets.findCandidates();
+        var allIdsBefore = pets.findAll().stream().map(Pet::getId).toList();
+        assertThat(initial).allMatch(Pet::isActive);
+        assertThat(pets.findAll()).filteredOn(p -> !p.isActive()).extracting(Pet::getSeedKey)
+            .containsExactly("DEMO:LIFECYCLE:PET");
         var demo = initial.stream().filter(p -> p.getProfile().getSeedKey().startsWith("matching-")).toList();
         assertThat(demo).hasSize(8);
         assertThat(demo).extracting(Pet::getSpecies).contains(Species.DOG, Species.CAT, Species.OTHER);
@@ -47,7 +51,7 @@ class MatchingDemoTest {
         assertThat(restored.getName()).isEqualTo("Tên đã sửa vẫn giữ dấu");
         assertThat(restored.getStatus()).isEqualTo(PetStatus.SOLD);
         assertThat(restored.getProfile().getEnergyLevel()).isEqualTo(5);
-        assertThat(pets.findAll()).extracting(Pet::getId).containsExactlyInAnyOrderElementsOf(initial.stream().map(Pet::getId).toList());
+        assertThat(pets.findAll()).extracting(Pet::getId).containsExactlyInAnyOrderElementsOf(allIdsBefore);
     }
 
     @Test void legacyPetWithoutProfileGetsOneOnlyAndKeepsCatalog() {

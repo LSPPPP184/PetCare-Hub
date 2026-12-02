@@ -3,6 +3,7 @@ package com.petcare;
 import com.petcare.config.MatchingProperties;
 import com.petcare.domain.*;
 import com.petcare.dto.HomeSize;
+import com.petcare.dto.QuizReport;
 import com.petcare.repository.*;
 import com.petcare.service.MatchingService;
 import com.petcare.service.matching.*;
@@ -15,6 +16,44 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class MatchingServiceTest {
+    @Test void currentResultsUseOneBulkQueryAndPreserveScoresOrderAndSnapshot() {
+        var pets = mock(MatchingPetRepository.class);
+        var history = mock(QuizResultRepository.class);
+        var users = mock(UserRepository.class);
+        var strategy = mock(MatchingStrategy.class);
+        when(strategy.key()).thenReturn("weighted");
+        var service = new MatchingService(pets, history, users, new MatchingProperties(),
+            Clock.fixed(Instant.parse("2026-12-02T01:00:00Z"), ZoneOffset.UTC), List.of(strategy));
+        clearInvocations(strategy);
+        var entries = List.of(
+            new QuizReport.Entry(1L, "Mèo Một", 98.125, List.of("Lý do một"), "Giải thích một"),
+            new QuizReport.Entry(2L, "Mèo Hai", 87.25, List.of("Lý do hai"), "Giải thích hai"),
+            new QuizReport.Entry(3L, "Mèo Ba", 76.375, List.of("Lý do ba"), "Giải thích ba"));
+        var snapshot = new QuizReport(9L, "Cân bằng", LocalDateTime.of(2026, 12, 2, 8, 0),
+            MatchingStrategyTest.answers(HomeSize.LARGE, false, 3, 2, 3, false, 3), entries);
+        // Kết quả truy vấn không cần cùng thứ tự với bản chụp.
+        when(pets.findAvailableIds(List.of(1L, 2L, 3L))).thenReturn(List.of(3L, 1L));
+        var current = service.currentResults(snapshot);
+        assertThat(current.matches()).containsExactly(entries.get(0), entries.get(2));
+        assertThat(current).usingRecursiveComparison().ignoringFields("matches").isEqualTo(snapshot);
+        assertThat(snapshot.matches()).containsExactlyElementsOf(entries);
+        verify(pets).findAvailableIds(List.of(1L, 2L, 3L));
+        verifyNoMoreInteractions(pets);
+        verifyNoInteractions(strategy, history, users);
+    }
+
+    @Test void missingOrEmptyCurrentResultsDoNotQueryProducts() {
+        var pets = mock(MatchingPetRepository.class);
+        var service = new MatchingService(pets, mock(QuizResultRepository.class), mock(UserRepository.class),
+            new MatchingProperties(), Clock.fixed(Instant.EPOCH, ZoneOffset.UTC), List.of());
+        assertThat(service.currentResults(null)).isNull();
+        var empty = new QuizReport(null, "Cân bằng", LocalDateTime.of(2026, 12, 2, 8, 0),
+            MatchingStrategyTest.answers(HomeSize.LARGE, false, 3, 2, 3, false, 3), List.of());
+        assertThat(service.currentResults(empty)).isEqualTo(empty);
+        assertThat(service.availablePetIds(empty)).isEmpty();
+        verifyNoInteractions(pets);
+    }
+
     @Test void configuredStrategyAndInjectedClockAreUsedWithoutSavingGuest() {
         var pets = mock(MatchingPetRepository.class);
         var history = mock(QuizResultRepository.class);

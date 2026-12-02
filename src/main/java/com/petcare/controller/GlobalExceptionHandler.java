@@ -25,8 +25,15 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 public class GlobalExceptionHandler {
     private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    @ExceptionHandler({org.springframework.dao.OptimisticLockingFailureException.class, jakarta.persistence.OptimisticLockException.class})
+    @ExceptionHandler({com.petcare.domain.ProductVersionConflictException.class, org.springframework.dao.OptimisticLockingFailureException.class, jakarta.persistence.OptimisticLockException.class})
     ModelAndView conflict() { return page(HttpStatus.CONFLICT, "Dữ liệu đã được thay đổi, vui lòng tải lại trang"); }
+
+    @ExceptionHandler(com.petcare.domain.ProductDeletionException.class)
+    String deletionRejected(com.petcare.domain.ProductDeletionException ex,
+            org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        flash.addFlashAttribute("error", ex.getMessage());
+        return "redirect:/staff/products?status=ALL";
+    }
 
     @ExceptionHandler(InvalidStateTransitionException.class)
     ModelAndView transition() { return page(HttpStatus.CONFLICT, "Trạng thái hiện tại không cho phép thao tác này. Vui lòng tải lại trang."); }
