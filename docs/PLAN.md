@@ -13,6 +13,13 @@
 - [x] GĐ9 Dashboard, hoàn thiện, kiểm thử - mã nguồn, 470 test và tài liệu đã hoàn tất
   - [ ] Kiểm chứng SQL Server thật/Unicode theo [STAGE9.md](STAGE9.md) - chưa có thông tin kết nối trong môi trường thực hiện
 - [ ] GĐ10 Tài liệu báo cáo
+- [x] Tài khoản của tôi và khu Khách hàng chỉ đọc
+  - [x] DTO riêng, validation dùng chung điện thoại, địa chỉ bốn phần nullable, ghi hồ sơ theo phiên và phiên bản riêng
+  - [x] Hạng/điểm live, danh bạ projection/phân trang/tìm kiếm, gợi ý checkout và liên kết từ đơn giữ bản sao
+  - [x] Giao diện hướng A, menu/trang chủ/tổng quan theo vai trò, seed hồ sơ bổ sung riêng không ghi đè sửa tay
+  - [x] Kiểm thử quyền, IDOR/mass assignment, dữ liệu/Unicode, đồng thời, N+1, schema cũ, demo và điều hướng
+  - [x] `mvn -B -ntp clean test`: **819 test, 0 failure/error/skipped**, Java 21 ngày 03/12/2026; giữ nguyên 751 test cũ, thêm 68 test
+  - [ ] Người dùng kiểm chứng SQL Server thật, responsive và demo chạy lặp theo [ACCOUNT.md](ACCOUNT.md)
 - [x] Hoàn thiện vòng đời sản phẩm
   - [x] Bộ lọc repository/phân trang, ẩn/hiện có version, chi tiết riêng cho STAFF/ADMIN
   - [x] Xóa chỉ ADMIN, xác nhận riêng, chính sách mọi tham chiếu và khóa chung trong giao dịch

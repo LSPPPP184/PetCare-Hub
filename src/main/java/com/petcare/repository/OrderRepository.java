@@ -36,11 +36,11 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     @Query("""
         select new com.petcare.dto.OrderSummaryView(
-            o.id, o.createdAt, o.stateName, o.finalAmount, count(item.id), customer.fullName)
+            o.id, o.createdAt, o.stateName, o.finalAmount, count(item.id), customer.fullName, customer.id)
         from Order o join o.customer customer left join o.items item
         where (:customerId is null or customer.id = :customerId)
           and (:status is null or o.stateName = :status)
-        group by o.id, o.createdAt, o.stateName, o.finalAmount, customer.fullName
+        group by o.id, o.createdAt, o.stateName, o.finalAmount, customer.fullName, customer.id
         order by o.createdAt desc, o.id desc
         """)
     List<OrderSummaryView> findSummaries(@Param("customerId") Long customerId, @Param("status") OrderStatus status);

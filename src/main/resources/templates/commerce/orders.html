@@ -20,7 +20,7 @@
         <tbody><tr th:each="order : ${orders}">
             <td><a th:href="${staff} ? @{/staff/orders/{id}(id=${order.id})} : @{/orders/{id}(id=${order.id})}" th:text="${'#' + order.id}"></a></td>
             <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
-            <td th:if="${staff}" th:text="${order.customerName}"></td>
+            <td th:if="${staff}"><span th:text="${order.customerName}"></span><br><a th:href="@{/staff/customers/{id}(id=${order.customerId})}">Xem hồ sơ khách</a></td>
             <td class="money" th:text="${@money.format(order.finalAmount)}"></td>
             <td><span th:replace="~{commerce/order-fragments :: badge(${order})}"></span></td>
             <td><div th:replace="~{commerce/order-fragments :: actions(${order}, ${staff})}"></div></td>

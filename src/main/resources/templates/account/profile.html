@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tài khoản của tôi')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container pc-customer">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p class="pc-eyebrow">Góc riêng của bạn</p><h1>Tài khoản của tôi</h1>
+    <div class="pc-two-column">
+        <form class="pc-panel" th:action="@{/account}" th:object="${accountForm}" method="post">
+            <input type="hidden" th:field="*{profileRevision}">
+            <p class="alert alert-danger" role="alert" th:if="${#fields.hasAnyErrors()}">Chưa thể lưu hồ sơ. Vui lòng kiểm tra các ô được đánh dấu.</p>
+            <p class="text-danger" th:if="${#fields.hasErrors('profileRevision')}" th:errors="*{profileRevision}"></p>
+            <section class="pc-form-section" aria-labelledby="personal-title">
+                <h2 id="personal-title">Thông tin cá nhân</h2>
+                <div class="mb-3">
+                    <label class="form-label" for="fullName">Họ tên <span class="text-muted">(bắt buộc)</span></label>
+                    <input class="form-control" type="text" id="fullName" th:field="*{fullName}" autocomplete="name" maxlength="100" required
+                           th:errorclass="input-validation-error" th:attr="aria-invalid=${#fields.hasErrors('fullName')},aria-describedby=${#fields.hasErrors('fullName') ? 'fullNameError' : null}">
+                    <p class="text-danger" id="fullNameError" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="phone">Số điện thoại <span class="text-muted">(không bắt buộc)</span></label>
+                    <input class="form-control" type="tel" id="phone" th:field="*{phone}" autocomplete="tel" placeholder="Chưa cập nhật"
+                           th:errorclass="input-validation-error" aria-describedby="phoneHelp phoneError" th:attr="aria-invalid=${#fields.hasErrors('phone')}">
+                    <p class="small text-muted" id="phoneHelp">Từ 8 đến 20 chữ số, dấu + chỉ ở đầu; có thể dùng khoảng trắng, ngoặc và gạch nối. Tối đa 20 ký tự sau chuẩn hóa. Để trống để xóa.</p>
+                    <p class="text-danger" id="phoneError" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></p>
+                </div>
+            </section>
+            <section class="pc-form-section" aria-labelledby="address-title">
+                <h2 id="address-title">Địa chỉ</h2>
+                <p class="text-muted" id="addressHelp">Nhập đủ bốn phần hoặc để trống cả bốn để xóa địa chỉ.</p>
+                <div class="pc-form-grid">
+                    <div class="mb-3">
+                        <label class="form-label" for="street">Số nhà/đường</label>
+                        <input class="form-control" type="text" id="street" th:field="*{street}" maxlength="200" autocomplete="address-line1" placeholder="Chưa cập nhật"
+                               th:errorclass="input-validation-error" th:attr="aria-invalid=${#fields.hasErrors('street')},aria-describedby=${#fields.hasErrors('street') ? 'addressHelp streetError' : 'addressHelp'}">
+                        <p class="text-danger" id="streetError" th:if="${#fields.hasErrors('street')}" th:errors="*{street}"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="ward">Phường/xã</label>
+                        <input class="form-control" type="text" id="ward" th:field="*{ward}" maxlength="100" autocomplete="address-line2" placeholder="Chưa cập nhật"
+                               th:errorclass="input-validation-error" th:attr="aria-invalid=${#fields.hasErrors('ward')},aria-describedby=${#fields.hasErrors('ward') ? 'addressHelp wardError' : 'addressHelp'}">
+                        <p class="text-danger" id="wardError" th:if="${#fields.hasErrors('ward')}" th:errors="*{ward}"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="district">Quận/huyện</label>
+                        <input class="form-control" type="text" id="district" th:field="*{district}" maxlength="100" autocomplete="address-level2" placeholder="Chưa cập nhật"
+                               th:errorclass="input-validation-error" th:attr="aria-invalid=${#fields.hasErrors('district')},aria-describedby=${#fields.hasErrors('district') ? 'addressHelp districtError' : 'addressHelp'}">
+                        <p class="text-danger" id="districtError" th:if="${#fields.hasErrors('district')}" th:errors="*{district}"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="city">Tỉnh/thành phố</label>
+                        <input class="form-control" type="text" id="city" th:field="*{city}" maxlength="100" autocomplete="address-level1" placeholder="Chưa cập nhật"
+                               th:errorclass="input-validation-error" th:attr="aria-invalid=${#fields.hasErrors('city')},aria-describedby=${#fields.hasErrors('city') ? 'addressHelp cityError' : 'addressHelp'}">
+                        <p class="text-danger" id="cityError" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></p>
+                    </div>
+                </div>
+            </section>
+            <div class="pc-form-submit d-flex flex-wrap gap-2">
+                <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+                <a class="btn btn-outline-secondary" th:href="@{/account}">Hủy</a>
+            </div>
+        </form>
+        <aside class="pc-panel" aria-labelledby="account-title">
+            <h2 id="account-title">Thông tin tài khoản</h2>
+            <dl class="pc-facts">
+                <dt>Email</dt><dd th:text="${account.email}"></dd>
+                <dt>Vai trò</dt><dd th:text="${account.roleLabel}"></dd>
+                <dt>Ngày tạo</dt><dd th:text="${#temporals.format(account.createdAt, 'dd/MM/yyyy HH:mm')}"></dd>
+                <dt>Số điện thoại đã lưu</dt><dd th:text="${#strings.isEmpty(account.phone) ? 'Chưa cập nhật' : account.phone}"></dd>
+                <dt>Địa chỉ đã lưu</dt><dd th:text="${account.address.formatted() == null ? 'Chưa cập nhật' : account.address.formatted()}"></dd>
+                <th:block th:if="${account.customer}">
+                    <dt>Hạng thẻ thành viên</dt><dd><span th:replace="~{account/fragments :: tier(${account})}"></span></dd>
+                    <dt>Điểm hiện có</dt><dd th:text="${account.currentPoints}"></dd>
+                    <dt>Điểm tích lũy</dt><dd th:text="${account.totalPoints}"></dd>
+                </th:block>
+            </dl>
+            <nav class="d-flex flex-wrap gap-3" th:if="${account.customer}" aria-label="Tiện ích khách hàng">
+                <a th:href="@{/membership}">Thẻ thành viên</a>
+                <a th:href="@{/orders}">Đơn hàng của tôi</a>
+                <a th:href="@{/my-pets}">Thú cưng của tôi</a>
+            </nav>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body></html>

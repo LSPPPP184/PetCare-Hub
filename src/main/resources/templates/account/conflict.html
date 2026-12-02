@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Hồ sơ đã thay đổi')}"></head><body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container pc-error"><section class="pc-panel">
+    <p class="pc-eyebrow">Hồ sơ đã thay đổi</p><h1>Vui lòng tải lại hồ sơ</h1>
+    <p class="alert alert-warning" role="alert">Hồ sơ vừa được thay đổi ở một phiên khác. Thay đổi trong form cũ chưa được lưu. Vui lòng tải lại trang Tài khoản của tôi và kiểm tra trước khi lưu lại.</p>
+    <a class="btn btn-primary" th:href="@{/account}">Tải lại Tài khoản của tôi</a>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer>
+</body></html>

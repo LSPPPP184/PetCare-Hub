@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.AccessLevel;
+import org.hibernate.annotations.Nationalized;
 
 import java.time.LocalDateTime;
 
@@ -29,6 +30,25 @@ public class User {
     @Column(length = 20)
     private String phone;
 
+    @Nationalized
+    @Column(length = 200)
+    private String street;
+
+    @Nationalized
+    @Column(length = 100)
+    private String ward;
+
+    @Nationalized
+    @Column(length = 100)
+    private String district;
+
+    @Nationalized
+    @Column(length = 100)
+    private String city;
+
+    /** Phiên bản riêng của hồ sơ, nullable để nâng cấp bảng cũ mà không đổi khóa nghiệp vụ. */
+    private Long profileRevision;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Role role;
@@ -47,4 +67,6 @@ public class User {
     public void recordCreatedAt(LocalDateTime time) {
         if (createdAt == null) createdAt = time;
     }
+
+    public ProfileAddress getAddress() { return new ProfileAddress(street, ward, district, city); }
 }

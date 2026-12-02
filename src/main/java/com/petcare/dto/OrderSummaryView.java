@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public record OrderSummaryView(Long id, LocalDateTime createdAt, OrderStatus stateName,
-                               BigDecimal finalAmount, long itemCount, String customerName) {
+                               BigDecimal finalAmount, long itemCount, String customerName, Long customerId) {
     public OrderStatusView getStatus() { return OrderStatusView.from(stateName); }
     public List<OrderAction> getActions() {
         return OrderStateFactory.from(stateName).getAllowedActions().stream().sorted().toList();

@@ -43,7 +43,9 @@ public class CommerceService {
     @Transactional public void removeHiddenItems() { carts.removeHiddenItems(access.currentCustomer().getId()); }
     public CheckoutForm checkoutForm() {
         var form = new CheckoutForm();
-        form.setRecipientPhone(access.currentCustomer().getPhone());
+        var customer = access.currentCustomer();
+        form.setRecipientPhone(customer.getPhone());
+        form.setShippingAddress(customer.getAddress().formatted());
         return form;
     }
     @Transactional public Long placeOrder(String address, String recipientPhone) {

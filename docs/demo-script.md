@@ -95,3 +95,14 @@ Nguồn chính: `config/*DemoSeeder.java`, `config/DemoDataRunner.java`, `contro
 ## Kiểm tra bổ sung số điện thoại nhận hàng
 
 Làm theo [CHECKOUT-PHONE.md](CHECKOUT-PHONE.md): thử số thiếu/sai và giữ dữ liệu form; xác minh cột `orders.recipient_phone` là `nvarchar(20)` nullable trên DB cũ; kiểm tra chi tiết ở cả ba vai trò, bản sao sau khi hồ sơ đổi, phân quyền và gia hạn. Form dùng lại giao diện hướng A và CSRF hiện có.
+
+## Tài khoản của tôi và Khách hàng chỉ đọc
+
+1. CUSTOMER → bấm **ô tên/email cuối menu**, ngay sau **Gói của tôi** và trước **Đăng xuất**, để vào **Tài khoản của tôi**: sửa họ tên, số điện thoại, bốn phần địa chỉ; thử số sai/địa chỉ nhập dở, xem lỗi cạnh ô. Lưu `Nguyễn Văn Đạt`, `Phường Hạ Đình`, `Thành phố Hà Nội` và kiểm tra dấu sau tải lại. Thử xóa điện thoại/cả địa chỉ rồi lưu lại đầy đủ.
+2. Mở hai tab hồ sơ, lưu khác nhau: tab cũ nhận 409 và hướng dẫn tải lại. Thẻ/điểm hiển thị live, không có ô sửa email/vai trò/mật khẩu/điểm.
+3. CUSTOMER mở checkout: nhận gợi ý hồ sơ, có thể đổi riêng cho đơn; sau đặt, sửa hồ sơ rồi kiểm tra đơn vẫn giữ thông tin giao hàng cũ.
+4. STAFF/ADMIN → **Khách hàng** từ menu/trang chủ/tổng quan; tìm tên/email/số điện thoại, chuyển trang, xem hồ sơ hiện tại không có nút sửa. Từ quản lý/chi tiết đơn bấm **Xem hồ sơ khách**. STAFF/ADMIN bấm **ô tên/email cuối menu**, sau mục quản lý cuối cùng và trước **Đăng xuất**, để vào **Tài khoản của tôi**, chỉ sửa chính mình.
+5. Khách chưa đăng nhập vào đường bảo vệ được chuyển đăng nhập; CUSTOMER vào danh bạ bị 403. Khởi động lại demo không reset hồ sơ đã sửa/xóa và không thêm tài khoản.
+6. Cả ba vai trò không còn mục chữ **Tài khoản của tôi** riêng ở đầu header. Ô tên/email giữ nguyên tên đăng nhập, có nhãn truy cập **Tài khoản của tôi: [tên đăng nhập]** và tooltip đầy đủ; ở `/account` được đánh dấu đang mở, chuyển sang Danh mục thì hết đánh dấu. Dùng Tab/Enter kiểm tra viền focus và mở tài khoản. Thu cửa sổ xuống 320px, mở **Menu**, kiểm tra ô tên vẫn bấm được gần **Đăng xuất**, tên dài có dấu ba chấm và không tràn ngang. Khách không thấy ô này. Liên kết tài khoản trong nội dung trang chủ giữ nguyên.
+
+`AccountDemoSeeder` bổ sung hồ sơ cho các email mẫu còn nguyên gốc sau runner demo, không sửa seeder cũ. Customer/staff/admin và khách Đồng/Bạc có địa chỉ; khách Vàng/Kim cương có trường chưa cập nhật. Nâng cấp không cần tạo lại DB. Muốn đầy đủ bộ mẫu khi DB cũ thiếu dữ liệu, dùng database demo riêng mới, cấu hình biến môi trường rồi chạy `mvn spring-boot:run '-Dspring-boot.run.profiles=demo'`. Chi tiết kiểm chứng schema SQL Server và responsive: [ACCOUNT.md](ACCOUNT.md).

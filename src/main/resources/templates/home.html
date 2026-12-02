@@ -31,6 +31,10 @@
     <section class="pc-section pc-home-links">
     <p class="pc-eyebrow">Góc chăm sóc của bạn</p>
     <h2>Chào mừng đến PetCare Hub</h2>
+    <nav class="d-flex flex-wrap gap-3 my-4" aria-label="Hồ sơ">
+        <a sec:authorize="isAuthenticated()" th:href="@{/account}">Tài khoản của tôi</a>
+        <a sec:authorize="hasAnyRole('STAFF','ADMIN')" th:href="@{/staff/customers}">Khách hàng</a>
+    </nav>
     <p>Mỗi lịch hẹn, một sự quan tâm. Khám phá các tiện ích dành cho bạn và thú cưng.</p>
     <a class="btn btn-outline-primary" sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Bảng điều khiển quản trị</a>
     <a class="btn btn-outline-primary" sec:authorize="hasAnyRole('STAFF','ADMIN')" th:href="@{/staff}">Khu vực nhân viên</a>

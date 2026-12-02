@@ -8,7 +8,8 @@
     <p class="pc-page-links"><a th:href="${staff} ? @{/staff/orders} : @{/orders}">Quay lại danh sách đơn hàng</a></p>
     <p class="pc-eyebrow">Thông tin đơn hàng</p><h1 th:text="${'Đơn hàng #' + order.id}"></h1>
     <p><span th:replace="~{commerce/order-fragments :: badge(${order})}"></span></p>
-    <section class="pc-panel pc-section-compact"><h2>Thông tin nhận hàng</h2><dl class="row pc-facts">
+    <p th:if="${staff}"><a th:href="@{/staff/customers/{id}(id=${order.customerId})}">Xem hồ sơ khách</a> · Thông tin hiện tại của khách hàng.</p>
+    <section class="pc-panel pc-section-compact"><h2>Thông tin giao hàng của đơn này</h2><dl class="row pc-facts">
         <dt class="col-sm-3">Khách hàng</dt><dd class="col-sm-9" th:text="${order.customerName + ' - ' + order.customerEmail}"></dd>
         <dt class="col-sm-3">Ngày đặt</dt><dd class="col-sm-9" th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></dd>
         <dt class="col-sm-3">Số điện thoại người nhận</dt><dd class="col-sm-9" th:text="${#strings.isEmpty(order.recipientPhone) ? 'Chưa có' : order.recipientPhone}"></dd>
