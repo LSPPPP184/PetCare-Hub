@@ -44,7 +44,13 @@ Profile thường không tự tạo tài khoản có mật khẩu mẫu. Profile
 
 `DemoDataRunner` chỉ chạy với profile `demo`, kiểm tra các bảng gốc đều trống rồi tạo toàn bộ dữ liệu trong một giao dịch. Nếu database đã có dữ liệu, runner bỏ qua toàn bộ; không bổ sung lại bản ghi đã xóa, không đặt lại trạng thái/tồn kho/điểm. Muốn xem bộ demo GĐ9 đầy đủ trên dữ liệu cũ, tạo **database demo mới**, đổi `DB_URL` rồi chạy lại. Không cần và không nên xóa database đang sử dụng.
 
-Bộ demo tạo 9 tài khoản, 27 sản phẩm, 10 đơn đủ 5 trạng thái (6 đơn hoàn tất trải qua 6 tháng), 5 lịch hẹn đủ 4 trạng thái, 2 thú sở hữu với 12 lịch tiêm đủ 4 trạng thái, 4 thẻ ở đủ 4 hạng, 5 gói đăng ký trong đó 3 gói hoạt động. Ngày được tính theo `Clock` khi khởi tạo. Lịch đang thực hiện nằm hôm nay nếu là ngày làm việc, hoặc ngày làm việc kế tiếp nếu cửa hàng nghỉ. Các khóa email/seedKey/sourceKey ổn định giúp nhận diện dữ liệu mẫu, không dựa vào tên hiển thị.
+Bộ demo tạo 9 tài khoản, 31 sản phẩm (gồm 3 sản phẩm ẩn và 1 mẫu chưa có liên quan để thử xóa), 10 đơn đủ 5 trạng thái (6 đơn hoàn tất trải qua 6 tháng), 5 lịch hẹn đủ 4 trạng thái, 2 thú sở hữu với 12 lịch tiêm đủ 4 trạng thái, 4 thẻ ở đủ 4 hạng, 5 gói đăng ký trong đó 3 gói hoạt động. Ngày được tính theo `Clock` khi khởi tạo. Lịch đang thực hiện nằm hôm nay nếu là ngày làm việc, hoặc ngày làm việc kế tiếp nếu cửa hàng nghỉ. Các khóa email/seedKey/sourceKey ổn định giúp nhận diện dữ liệu mẫu, không dựa vào tên hiển thị.
+
+## Vòng đời sản phẩm
+
+STAFF/ADMIN vào **Quản lý sản phẩm**: Đang bán (mặc định), Đã ẩn, Tất cả; có thể ẩn/hiện lại mà không đổi tồn kho. Chỉ ADMIN được xóa qua trang xác nhận, khi chưa có tham chiếu từ giỏ, đơn, gói/quyền lợi, lịch hẹn hoặc quiz và Pet chưa RESERVED/SOLD. Sản phẩm ẩn không còn bán công khai, giỏ cảnh báo và yêu cầu xác nhận gỡ; đơn/lịch cũ và Subscription đã cấp được giữ. Form cũ nhận thông báo xung đột phiên bản tiếng Việt.
+
+Chi tiết nguyên nhân, danh sách đầy đủ tham chiếu, đồng thời và bước thử tay: [Vòng đời sản phẩm](docs/product-lifecycle.md). Demo: **Đồ chơi mẫu để thử xóa** xóa được; **Phụ kiện 1** đã có đơn nên bị từ chối. Database cũ vẫn dùng chức năng mới; chỉ tạo database demo riêng mới nếu cần bộ seed bổ sung.
 
 | Vai trò / hạng | Email | Mật khẩu mẫu công khai |
 | --- | --- | --- |

@@ -473,6 +473,12 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-product-management { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--pc-border); }
 .pc-catalog-status { width: 100%; font-size: .875rem; color: var(--pc-muted); }
 .pc-product-management form { margin: 0; }
+.pc-visibility-tabs, .pc-delete-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; }
+.badge-product { color: var(--pc-success); background: var(--pc-success-bg); }
+.badge-product[data-active='false'] { color: var(--pc-neutral); background: var(--pc-neutral-bg); }
+.pc-product-hide { --bs-btn-color: var(--pc-neutral); --bs-btn-border-color: var(--pc-neutral); --bs-btn-hover-bg: var(--pc-neutral); --bs-btn-hover-border-color: var(--pc-neutral); --bs-btn-active-bg: var(--pc-neutral); --bs-btn-active-border-color: var(--pc-neutral); }
+.pc-delete-confirmation { max-width: 760px; margin-inline: auto; overflow-wrap: anywhere; }
+.btn-danger { --bs-btn-bg: var(--pc-danger); --bs-btn-border-color: var(--pc-danger); --bs-btn-hover-bg: var(--pc-danger); --bs-btn-hover-border-color: var(--pc-danger); }
 .pc-work-filter, .pc-member-filter { margin-block: 24px; }
 .pc-member-filter > .form-select { width: auto; flex: 1 1 240px; }
 .pc-health-toolbar { margin-block: 24px; }

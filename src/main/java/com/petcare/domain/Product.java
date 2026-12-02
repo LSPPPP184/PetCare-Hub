@@ -26,6 +26,9 @@ import com.petcare.dto.ProductForm;
     public void hide() {
         active=false;
     }
+    /** Hiện lại chỉ đổi khả năng bán; không sửa giá, tồn kho hay trạng thái nghiệp vụ. */
+    public void show() { active = true; }
+    public java.util.Optional<String> deletionProblem() { return java.util.Optional.empty(); }
     public void update(ProductForm f) {
         name=f.getName();
         description=f.getDescription();

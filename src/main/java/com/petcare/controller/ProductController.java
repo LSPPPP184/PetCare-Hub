@@ -29,8 +29,11 @@ import java.util.*;
         m.addAttribute("product",service.detail(id));
         return "products/detail";
     }
-    @GetMapping("/staff/products") String manage(@RequestParam(defaultValue="") String group,@RequestParam(defaultValue="") String q,@RequestParam(defaultValue="0") @jakarta.validation.constraints.Min(0) @jakarta.validation.constraints.Max(10000) int page,@RequestParam(defaultValue="false") boolean descending,Model m) {
-        m.addAttribute("products",service.search(group,q,page,descending,true));
+    @GetMapping("/staff/products") String manage(@RequestParam(defaultValue="") String group,@RequestParam(defaultValue="") String q,@RequestParam(defaultValue="0") @jakarta.validation.constraints.Min(0) @jakarta.validation.constraints.Max(10000) int page,@RequestParam(defaultValue="false") boolean descending,@RequestParam(defaultValue="ACTIVE") String status,Model m) {
+        m.addAttribute("products",service.searchManagement(group,q,page,descending,status));
+        m.addAttribute("visibility",ProductVisibility.parse(status));
+        m.addAttribute("visibilityOptions",ProductVisibility.values());
+        m.addAttribute("hiddenCount",service.hiddenCount());
         m.addAttribute("staff",true);
         return "products/list";
     }
@@ -70,8 +73,28 @@ import java.util.*;
         }
         return "redirect:/staff/products";
     }
-    @PostMapping("/staff/products/{id}/hide") String hide(@PathVariable Long id) {
-        service.hide(id);
+    @GetMapping("/staff/products/{id}") String managementDetail(@PathVariable Long id, Model m) {
+        m.addAttribute("product", service.managementDetail(id));
+        return "products/detail";
+    }
+    @PostMapping("/staff/products/{id}/hide") String hide(@PathVariable Long id, @RequestParam long version,
+            org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        flash.addFlashAttribute("success", service.hide(id, version));
         return "redirect:/staff/products";
+    }
+    @PostMapping("/staff/products/{id}/show") String show(@PathVariable Long id, @RequestParam long version,
+            org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        flash.addFlashAttribute("success", service.show(id, version));
+        return "redirect:/staff/products?status=HIDDEN";
+    }
+    @GetMapping("/admin/products/{id}/delete") String confirmDelete(@PathVariable Long id, Model m) {
+        m.addAttribute("product", service.deletionConfirmation(id));
+        return "products/delete";
+    }
+    @PostMapping("/admin/products/{id}/delete") String delete(@PathVariable Long id, @RequestParam long version,
+            org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        service.delete(id, version);
+        flash.addFlashAttribute("success", "Đã xóa vĩnh viễn sản phẩm.");
+        return "redirect:/staff/products?status=ALL";
     }
 }

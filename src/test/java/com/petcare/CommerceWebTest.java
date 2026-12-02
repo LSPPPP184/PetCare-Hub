@@ -275,6 +275,22 @@ class CommerceWebTest {
         assertThat(state(id)).isEqualTo(OrderStatus.PENDING);
     }
 
+    @Test void hiddenProductGuidesRemovalOnlyDuringCheckoutNotStaffConfirmation() throws Exception {
+        Long id = product(ProductType.ACCESSORY);
+        Long orderId = checkout(id, 2);
+        customerPost("/cart/items", "productId", id.toString(), "quantity", "1").andExpect(redirectedUrl("/cart"));
+        db(() -> { products.findById(id).orElseThrow().hide(); return null; });
+        customerPost("/checkout", "shippingAddress", "Địa chỉ hợp lệ", "recipientPhone", "0901234567")
+            .andExpect(redirectedUrl("/cart"))
+            .andExpect(flash().attribute("error", "Sản phẩm không còn bán. Vui lòng gỡ khỏi giỏ hàng trước khi đặt hàng."));
+        staffPost(orderId, "confirm").andExpect(redirectedUrl("/staff/orders"))
+            .andExpect(flash().attribute("error", "Sản phẩm không còn bán."));
+        assertThat(state(orderId)).isEqualTo(OrderStatus.PENDING);
+        assertThat(orders.count()).isEqualTo(1);
+        assertThat(stock(id)).isEqualTo(10);
+        assertThat(db(() -> carts.findByCustomerId(customerId).orElseThrow().getItems().getFirst().getQuantity())).isEqualTo(1);
+    }
+
     @Test void businessFailuresBecomeFlashAndDoNotMutateCartOrOrder() throws Exception {
         Long accessory = product(ProductType.ACCESSORY);
         Long vet = product(ProductType.VET);
@@ -291,7 +307,7 @@ class CommerceWebTest {
         customerPost("/checkout", "shippingAddress", "Địa chỉ hợp lệ", "recipientPhone", "0901234567")
             .andExpect(redirectedUrl("/cart")).andExpect(flash().attributeExists("error"));
         assertThat(orders.count()).isEqualTo(1);
-        assertThat(customerGet("/cart")).contains("Sản phẩm đã ẩn");
+        assertThat(customerGet("/cart")).contains("Sản phẩm không còn bán", "Xác nhận gỡ sản phẩm không còn bán");
         customerPost("/cart/items/" + accessory + "/remove").andExpect(redirectedUrl("/cart"));
         assertThat(customerGet("/cart")).contains("Giỏ hàng đang trống");
         customerPost("/checkout", "shippingAddress", "Địa chỉ hợp lệ", "recipientPhone", "0901234567").andExpect(flash().attributeExists("error"));

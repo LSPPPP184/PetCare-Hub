@@ -700,6 +700,11 @@ Các POST có CSRF; form đăng nhập dùng email làm username, BCrypt; thiế
 | GET | `/staff/products/{id}/edit` | Form sửa kèm version | STAFF, ADMIN | [ProductController.edit](../../src/main/java/com/petcare/controller/ProductController.java) |
 | POST | `/staff/products/save` | Tạo/sửa sản phẩm | STAFF, ADMIN | [ProductController.save](../../src/main/java/com/petcare/controller/ProductController.java) |
 | POST | `/staff/products/{id}/hide` | Ẩn sản phẩm | STAFF, ADMIN | [ProductController.hide](../../src/main/java/com/petcare/controller/ProductController.java) |
+| POST | `/staff/products/{id}/show` | Hiển thị lại, kiểm tra version | STAFF, ADMIN | [ProductController.show](../../src/main/java/com/petcare/controller/ProductController.java) |
+| GET | `/staff/products/{id}` | Chi tiết quản lý, gồm sản phẩm ẩn | STAFF, ADMIN | [ProductController.managementDetail](../../src/main/java/com/petcare/controller/ProductController.java) |
+| GET | `/admin/products/{id}/delete` | Trang xác nhận, chưa xóa | ADMIN | [ProductController.confirmDelete](../../src/main/java/com/petcare/controller/ProductController.java) |
+| POST | `/admin/products/{id}/delete` | Xóa có điều kiện, version và CSRF | ADMIN | [ProductController.delete](../../src/main/java/com/petcare/controller/ProductController.java) |
+| POST | `/cart/remove-hidden` | Xác nhận gỡ các dòng vẫn không còn bán | CUSTOMER | [CartController.removeHidden](../../src/main/java/com/petcare/controller/CartController.java) |
 | GET | `/staff/appointments` | Lịch làm việc theo ngày | STAFF, ADMIN | [StaffAppointmentController.schedule](../../src/main/java/com/petcare/controller/StaffAppointmentController.java) |
 | GET | `/staff/appointments/{id}` | Chi tiết lịch được quản lý | STAFF, ADMIN | [StaffAppointmentController.detail](../../src/main/java/com/petcare/controller/StaffAppointmentController.java) |
 | POST | `/staff/appointments/{id}/start` | Bắt đầu lịch | STAFF, ADMIN | [StaffAppointmentController.start](../../src/main/java/com/petcare/controller/StaffAppointmentController.java) |
@@ -1034,6 +1039,22 @@ Chạy `python -X utf8 docs/report/check_report.py` để kiểm tra link cục 
 - [docs/UNICODE-AUDIT.md](../../docs/UNICODE-AUDIT.md)
 
 <!-- END DOCS -->
+
+### Bổ sung ngày 02/12/2026: vòng đời sản phẩm
+
+Nguyên nhân kiểm chứng từ mã trước sửa: controller quản lý gọi search với `staff=true`, repository dùng `(:staff=true or p.active=true)`, nên danh sách quản lý đã bao gồm sản phẩm ẩn. Template thiếu bộ lọc/hiện lại/xóa, luôn có nút Ẩn và dẫn Chi tiết sang URL công khai trả 404 khi ẩn. Mã mới lọc ACTIVE/HIDDEN/ALL ở JPQL, mặc định ACTIVE, 12 dòng/trang; có chi tiết riêng STAFF/ADMIN, badge/nút đúng trạng thái, số đã ẩn trên quản lý. Menu/trang chủ có liên kết tới sản phẩm ẩn.
+
+ProductService kiểm tra quyền, version và khóa dùng chung CommerceLocks. Ẩn/hiện là POST CSRF; dưới khóa, cùng trạng thái trả thành công dù version cũ và không ghi/tăng version, chỉ khác trạng thái mới kiểm tra version và trả 409 qua GlobalExceptionHandler nếu cũ. Sửa/xóa vẫn kiểm tra version như trước. Xóa dùng GET xác nhận và POST `/admin/products/{id}/delete`, chỉ ADMIN; kiểm tra và xóa/flush cùng transaction. Chỉ ghi INFO sau commit, định danh đăng nhập + ID + Instant từ Clock. DataIntegrityViolation khi xóa chuyển thành từ chối tiếng Việt và rollback. Khóa ở lưu quiz và cấu hình dịch vụ gói bảo vệ các đường tạo tham chiếu cạnh tranh với xóa.
+
+Sau review: `/quiz/results` lọc bản hiển thị từ session bằng một truy vấn gộp ID của Pet active/AVAILABLE, giữ điểm và thứ tự tương đối, không chấm lại. Lịch sử giữ nguyên bản chụp, dùng trạng thái hiện tại cho nhãn Không còn bán và bỏ liên kết chi tiết. Policy mua hàng chỉ báo Sản phẩm không còn bán; riêng checkout thêm hướng dẫn gỡ giỏ, xác nhận đơn/gia hạn không nhắc giỏ.
+
+ProductDeletionPolicy kiểm tra OrderItem.product, CartItem.product, MonthlyCarePackage.coveredServices (dịch vụ bị tham chiếu), OrderItem.snapshotPackage, OrderItem.snapshotServices, Subscription.carePackage, Subscription.coveredServices, Appointment.service, QuizResult.matches[].petId (scalar không FK), và Pet RESERVED/SOLD qua đa hình. Không có entity giao dịch kho riêng; OrderItem bảo vệ lịch sử tiêu/hoàn kho. PetProfile, bảng kế thừa JOINED và dòng dịch vụ do gói sở hữu được xóa cùng chủ; không xóa dịch vụ của gói. OwnedPet không lưu Product/Pet ID; hồ sơ sức khỏe/tiêm tham chiếu OwnedPet độc lập. Danh sách đầy đủ bảng/cột và quyết định: [product-lifecycle.md](../product-lifecycle.md).
+
+Giỏ hiển thị “không còn bán”, checkout từ chối không tạo đơn/trừ kho; POST xác nhận gỡ chỉ xóa dòng vẫn ẩn sau khi khóa/đọc lại. Giữ chi tiết/lịch sử đơn và đơn giá đã chụp. Dịch vụ ẩn không nhận lịch mới; gói ẩn không mua/gia hạn mới, Subscription đã cấp vẫn dùng dịch vụ còn bán. Không thay cách tính tiền hoặc Order State. Không thêm cột/thư viện; nationalized nvarchar giữ nguyên. Seed trên DB trống tăng từ 27 lên 31 sản phẩm (3 ẩn, 1 thử xóa); Phụ kiện 1 đã có OrderItem là mẫu từ chối.
+
+Kiểm thử mới: ProductLifecycleIntegrationTest và ProductLifecycleWebTest; lý do từng test cũ thay đổi nằm trong [product-lifecycle.md](../product-lifecycle.md). SQL Server thực cần người dùng xác minh nvarchar, dữ liệu có dấu và khóa đồng thời theo tài liệu đó; H2 không thay thế kiểm chứng này.
+
+Kết quả sau sửa review ngày 02/12/2026: `mvn -B -ntp clean test`, Java 21.0.12.1: **693 test / 52 lớp, 0 thất bại, 0 lỗi, 0 bỏ qua; BUILD SUCCESS** (thêm 18 ca so với 675 trước review). `git diff --check` sạch. Lần kiểm tra browser trước đó bị timeout, chưa xác nhận trực quan responsive; vòng sửa này kiểm chứng nội dung/trạng thái/liên kết qua MockMvc, chưa chạy SQL Server thật.
 
 ### Bổ sung ngày 01/12/2026: số điện thoại khi đặt hàng
 

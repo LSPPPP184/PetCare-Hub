@@ -25,6 +25,7 @@ public class DemoDataRunner implements CommandLineRunner {
     private final LoyaltyDemoSeeder loyaltySeeder;
     private final SubscriptionDemoSeeder subscriptionSeeder;
     private final OrderDemoSeeder orderSeeder;
+    private final ProductLifecycleDemoSeeder lifecycleSeeder;
 
     @Override @Transactional
     public void run(String... args) {
@@ -38,5 +39,6 @@ public class DemoDataRunner implements CommandLineRunner {
         loyaltySeeder.seed();
         subscriptionSeeder.seed();
         orderSeeder.seed();
+        lifecycleSeeder.seed();
     }
 }

@@ -38,7 +38,7 @@ public class MatchingController {
     }
 
     @GetMapping("/results") String results(HttpSession session, Model model) {
-        model.addAttribute("report", session.getAttribute("latestQuiz"));
+        model.addAttribute("report", service.currentResults((QuizReport) session.getAttribute("latestQuiz")));
         return "matching/results";
     }
 
@@ -48,7 +48,9 @@ public class MatchingController {
     }
 
     @GetMapping("/history/{id}") String detail(@PathVariable Long id, Principal principal, Model model) {
-        model.addAttribute("report", service.detail(id, principal.getName()));
+        var report = service.detail(id, principal.getName());
+        model.addAttribute("report", report);
+        model.addAttribute("availablePetIds", service.availablePetIds(report));
         return "matching/results";
     }
 }

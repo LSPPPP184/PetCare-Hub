@@ -51,6 +51,18 @@ mvn spring-boot:run '-Dspring-boot.run.profiles=demo'
 - Phím/nút POST phải thao tác qua form để giữ CSRF. Không mở đường dẫn POST bằng thanh địa chỉ. STAFF chỉ thao tác lịch được giao; ADMIN có thể xử lý tất cả nếu chọn nhầm nhân viên.
 - Không có reset demo bằng giao diện; MutableClock nằm trong bộ nhớ nhưng trạng thái tiêm đã cập nhật nằm trong DB. Khởi động lại không phục hồi dữ liệu demo ban đầu. Nếu cần trình diễn lặp, chuẩn bị database demo riêng trước buổi, không sửa dữ liệu trực tiếp lúc trình bày.
 
+## Vòng đời sản phẩm: ẩn, hiện lại và thử xóa
+
+1. STAFF → menu **Sản phẩm đã ẩn**: thấy Mèo Mướp tạm ẩn, Vòng cổ tạm ẩn, Tắm thảo dược tạm ẩn. Mở chi tiết từ quản lý, bấm **Hiển thị lại**, kiểm tra danh mục công khai rồi **Ẩn** lại. Giữ nguyên tồn kho 7 của Vòng cổ. Thử Đang bán/Đã ẩn/Tất cả, tìm tên và chuyển trang.
+2. ADMIN → **Quản lý sản phẩm** → **Tất cả**: chọn **Phụ kiện 1** → **Xóa vĩnh viễn** → trang cảnh báo không thể khôi phục → xác nhận. Có thông báo từ chối vì đã có đơn, lịch sử đơn vẫn xem được.
+3. Chọn **Đồ chơi mẫu để thử xóa** → trang xác nhận → **Hủy** để kiểm tra còn nguyên; vào lại và xác nhận xóa. Khởi động lại không tái tạo mẫu đã xóa. STAFF không có nút xóa và gọi trực tiếp đường dẫn ADMIN nhận 403.
+4. CUSTOMER thêm phụ kiện vào giỏ; STAFF ẩn; CUSTOMER thấy **không còn bán**, checkout bị chặn. Bấm **Xác nhận gỡ sản phẩm không còn bán**; chỉ dòng ẩn bị gỡ, không tạo đơn/trừ kho.
+5. Mở hai tab quản lý cùng version, cùng gửi Ẩn/Hiển thị lại: một thao tác thay đổi, thao tác còn lại thành công và báo trạng thái hiện tại, version chỉ tăng một lần. Nếu tab A sửa tên rồi tab B gửi Ẩn khi sản phẩm vẫn đang bán thì nhận 409 với thông báo tải lại. Sửa/xóa vẫn từ chối version cũ. Ẩn dịch vụ/gói để kiểm tra chặn lịch/mua/gia hạn mới; lịch cũ, đơn cũ và quyền lợi đã cấp vẫn còn.
+6. Làm quiz ở phiên khách và CUSTOMER, STAFF ẩn thú cưng trong kết quả rồi tải lại cùng session: mục ẩn biến mất, điểm/thứ tự tương đối giữ nguyên. Ẩn hết thì có thông báo và liên kết Làm lại quiz. Hiện lại rồi làm quiz mới; mở lịch sử cũ thấy tên/điểm được giữ, mục không còn bán có nhãn và không có liên kết chi tiết.
+7. Checkout có sản phẩm ẩn hướng dẫn gỡ khỏi giỏ; xác nhận đơn PENDING và gia hạn gói ẩn chỉ báo Sản phẩm không còn bán, không nhắc giỏ. Xem thêm các bước trong [Vòng đời sản phẩm](product-lifecycle.md).
+
+Seed vòng đời dùng khóa `DEMO:LIFECYCLE:*`; database trống có 31 sản phẩm. Database đã dùng cần **database demo riêng mới** nếu muốn bốn mẫu mới (không cần tạo lại để dùng chức năng). Chạy `mvn spring-boot:run '-Dspring-boot.run.profiles=demo'` sau khi cấu hình DB_URL, DB_USERNAME, DB_PASSWORD. Quy tắc/nguồn tham chiếu và kịch bản SQL Server chi tiết ở [Vòng đời sản phẩm](product-lifecycle.md).
+
 ## SQL Server: các bước người dùng tự xác minh
 
 1. Chạy bằng lệnh profile demo ở trên với biến môi trường đã cấu hình; xác nhận log kết nối SQL Server, không chạy H2/profile test để thay cho dev/demo.

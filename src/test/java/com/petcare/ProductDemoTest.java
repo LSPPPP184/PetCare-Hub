@@ -15,17 +15,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ProductDemoTest {
     @Autowired ProductRepository repository;
     @Autowired ProductDemoSeeder seeder;
+    @Autowired com.petcare.config.ProductLifecycleDemoSeeder lifecycleSeeder;
 
     @Test void seedsExpectedCountsAndDoesNotDuplicate() {
         var products = repository.findAll();
-        // GĐ6 bổ sung 8 thú cưng có khóa seed ổn định, giữ nguyên 19 sản phẩm GĐ2.
-        assertThat(products).hasSize(27);
-        assertThat(products).filteredOn(p -> p.getType() == ProductType.PET).hasSize(14);
-        assertThat(products).filteredOn(p -> p.getType() == ProductType.ACCESSORY).hasSize(8);
-        assertThat(products).filteredOn(p -> p.getType() == ProductType.GROOMING).hasSize(2);
+        // Vòng đời bổ sung 3 sản phẩm ẩn và 1 mẫu xóa, giữ nguyên 27 sản phẩm trước đó.
+        assertThat(products).hasSize(31);
+        assertThat(products).filteredOn(p -> p.getType() == ProductType.PET).hasSize(15);
+        assertThat(products).filteredOn(p -> p.getType() == ProductType.ACCESSORY).hasSize(10);
+        assertThat(products).filteredOn(p -> p.getType() == ProductType.GROOMING).hasSize(3);
         assertThat(products).filteredOn(p -> p.getType() == ProductType.VET).hasSize(2);
         assertThat(products).filteredOn(p -> p.getType() == ProductType.MONTHLY).hasSize(1);
         seeder.run();
+        lifecycleSeeder.seed(); lifecycleSeeder.seed();
+        assertThat(products).filteredOn(p -> !p.isActive()).extracting(Product::getName)
+            .contains("Mèo Mướp tạm ẩn", "Vòng cổ tạm ẩn", "Tắm thảo dược tạm ẩn");
         assertThat(repository.findAll()).extracting(Product::getId)
             .containsExactlyInAnyOrderElementsOf(products.stream().map(Product::getId).toList());
     }

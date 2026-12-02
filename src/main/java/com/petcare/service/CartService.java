@@ -35,4 +35,12 @@ public class CartService {
         cart.remove(productId);
         return cart;
     }
+    /** Chỉ gỡ sau POST xác nhận; đọc lại dưới khóa để không gỡ sản phẩm vừa được hiện lại. */
+    public void removeHiddenItems(Long customerId) {
+        var cart = cart(customerId);
+        locks.products(cart.getItems().stream().map(i -> i.getProduct().getId()).toList());
+        var ids = cart.getItems().stream().filter(i -> !i.getProduct().isActive())
+            .map(i -> i.getProduct().getId()).toList();
+        ids.forEach(cart::remove);
+    }
 }

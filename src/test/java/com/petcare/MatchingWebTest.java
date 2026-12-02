@@ -7,9 +7,14 @@ import com.petcare.service.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Import;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -17,6 +22,9 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import static org.assertj.core.api.Assertions.*;
@@ -25,8 +33,13 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:matching_web;MODE=MSSQLServer;DB_CLOSE_DELAY=-1")
-@AutoConfigureMockMvc @ActiveProfiles("test")
+@AutoConfigureMockMvc @ActiveProfiles("test") @Import(MatchingWebTest.FixedTime.class)
 class MatchingWebTest {
+    @TestConfiguration static class FixedTime {
+        @Bean @Primary Clock matchingClock() {
+            return Clock.fixed(Instant.parse("2026-12-02T01:00:00Z"), ZoneId.of("Asia/Ho_Chi_Minh"));
+        }
+    }
     @Autowired MockMvc mvc;
     @Autowired MatchingPetRepository pets;
     @Autowired QuizResultRepository history;
@@ -47,6 +60,81 @@ class MatchingWebTest {
         return post("/quiz").with(csrf()).param("homeSize", "LARGE").param("hasChildren", "true")
             .param("activityLevel", "3").param("freeHoursPerDay", "2").param("budgetLevel", "3")
             .param("furAllergy", "false").param("experienceLevel", "3");
+    }
+
+    private MockHttpServletRequestBuilder viewer(MockHttpServletRequestBuilder request, String role) {
+        return role.equals("GUEST") ? request : request.with(user("customer@petcare.vn").roles(role));
+    }
+    private void visibility(Long id, String action) throws Exception {
+        mvc.perform(post("/staff/products/{id}/" + action, id).with(user("staff@petcare.vn").roles("STAFF"))
+                .with(csrf()).param("version", Long.toString(pets.findById(id).orElseThrow().getVersion())))
+            .andExpect(status().is3xxRedirection());
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"GUEST", "CUSTOMER"})
+    void sameSessionDropsHiddenSuggestionsWithoutRescoringAndNewQuizIncludesRestoredPet(String role) throws Exception {
+        var response = mvc.perform(viewer(quiz(), role)).andExpect(redirectedUrl("/quiz/results")).andReturn();
+        var session = (MockHttpSession) response.getRequest().getSession();
+        var snapshot = (QuizReport) session.getAttribute("latestQuiz");
+        var hidden = snapshot.matches().getFirst();
+        visibility(hidden.petId(), "hide");
+        var result = mvc.perform(viewer(get("/quiz/results").session(session), role)).andExpect(status().isOk()).andReturn();
+        var current = (QuizReport) result.getModelAndView().getModel().get("report");
+        assertThat(current.matches()).containsExactlyElementsOf(snapshot.matches().subList(1, 3));
+        var html = result.getResponse().getContentAsString();
+        assertThat(html).doesNotContain(hidden.petName(), "href=\"/products/" + hidden.petId() + "\"");
+        assertThat(html).contains("1. " + current.matches().get(0).petName(), "2. " + current.matches().get(1).petName());
+        assertThat(session.getAttribute("latestQuiz")).isEqualTo(snapshot);
+        if (!role.equals("GUEST")) assertThat(matching.detail(snapshot.id(), "customer@petcare.vn")).usingRecursiveComparison().isEqualTo(snapshot);
+        visibility(hidden.petId(), "show");
+        mvc.perform(viewer(quiz().session(session), role)).andExpect(redirectedUrl("/quiz/results"));
+        var refreshed = (QuizReport) session.getAttribute("latestQuiz");
+        assertThat(refreshed.matches()).anyMatch(match -> match.petId().equals(hidden.petId()));
+        mvc.perform(viewer(get("/quiz/results").session(session), role)).andExpect(status().isOk())
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("href=\"/products/" + hidden.petId() + "\"")));
+    }
+
+    @ParameterizedTest @EnumSource(value = PetStatus.class, names = {"RESERVED", "SOLD"})
+    void currentResultsAlsoDropPetsNoLongerAvailable(PetStatus status) throws Exception {
+        var response = mvc.perform(quiz()).andReturn();
+        var session = (MockHttpSession) response.getRequest().getSession();
+        var snapshot = (QuizReport) session.getAttribute("latestQuiz");
+        var unavailable = snapshot.matches().getFirst();
+        db(() -> { ReflectionTestUtils.setField(pets.findById(unavailable.petId()).orElseThrow(), "status", status); return null; });
+        var result = mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk()).andReturn();
+        var current = (QuizReport) result.getModelAndView().getModel().get("report");
+        assertThat(current.matches()).containsExactlyElementsOf(snapshot.matches().subList(1, 3));
+        assertThat(result.getResponse().getContentAsString()).doesNotContain(unavailable.petName(), "href=\"/products/" + unavailable.petId() + "\"");
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"GUEST", "CUSTOMER"})
+    void allSuggestionsHiddenAfterQuizShowsEmptyMessageAndRetryLink(String role) throws Exception {
+        var response = mvc.perform(viewer(quiz(), role)).andReturn();
+        var session = (MockHttpSession) response.getRequest().getSession();
+        var snapshot = (QuizReport) session.getAttribute("latestQuiz");
+        for (var match : snapshot.matches()) visibility(match.petId(), "hide");
+        var result = mvc.perform(viewer(get("/quiz/results").session(session), role)).andExpect(status().isOk()).andReturn();
+        assertThat(((QuizReport) result.getModelAndView().getModel().get("report")).matches()).isEmpty();
+        assertThat(result.getResponse().getContentAsString()).contains("Hiện không còn thú cưng phù hợp đang bán", "href=\"/quiz\"", "Làm lại quiz");
+        for (var match : snapshot.matches()) assertThat(result.getResponse().getContentAsString()).doesNotContain(match.petName());
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"HIDDEN", "RESERVED", "SOLD"})
+    void historyPreservesSnapshotButUnavailablePetsHaveBadgeAndNoDetailLink(String availability) throws Exception {
+        var response = mvc.perform(quiz().with(user("customer@petcare.vn").roles("CUSTOMER"))).andReturn();
+        var snapshot = (QuizReport) response.getRequest().getSession().getAttribute("latestQuiz");
+        var unavailable = snapshot.matches().getFirst();
+        var form = products.get(unavailable.petId()).toForm(); form.setName("Tên hiện tại đã đổi");
+        products.save(unavailable.petId(), form);
+        if (availability.equals("HIDDEN")) visibility(unavailable.petId(), "hide");
+        else db(() -> { ReflectionTestUtils.setField(pets.findById(unavailable.petId()).orElseThrow(), "status", PetStatus.valueOf(availability)); return null; });
+        var result = mvc.perform(get("/quiz/history/{id}", snapshot.id()).with(user("customer@petcare.vn").roles("CUSTOMER")))
+            .andExpect(status().isOk()).andReturn();
+        assertThat(result.getModelAndView().getModel().get("report")).usingRecursiveComparison().isEqualTo(snapshot);
+        var html = result.getResponse().getContentAsString();
+        assertThat(html).contains(unavailable.petName(), "Không còn bán").doesNotContain("Tên hiện tại đã đổi", "href=\"/products/" + unavailable.petId() + "\"");
+        for (var match : snapshot.matches().subList(1, 3)) assertThat(html).contains("href=\"/products/" + match.petId() + "\"");
+        assertThat(matching.detail(snapshot.id(), "customer@petcare.vn")).usingRecursiveComparison().isEqualTo(snapshot);
     }
 
     @Test void guestCompletesQuizGetsTopThreeLinksAndFormulaWithoutDatabaseHistory() throws Exception {
@@ -105,7 +193,8 @@ class MatchingWebTest {
         var response = mvc.perform(quiz()).andExpect(redirectedUrl("/quiz/results")).andReturn();
         var session = (MockHttpSession) response.getRequest().getSession();
         mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk())
-            .andExpect(content().string(org.hamcrest.Matchers.containsString("Không có thú cưng đáp ứng")));
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Hiện không còn thú cưng phù hợp đang bán")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Làm lại quiz")));
     }
 
     @ParameterizedTest @ValueSource(strings = {"GUEST", "CUSTOMER", "STAFF", "ADMIN"})

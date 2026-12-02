@@ -52,6 +52,7 @@ public class SubscriptionService {
         if (firstGranted != null) grants.saveAndFlush(new SubscriptionGrant(order, firstGranted));
     }
 
+    /** Gói đã cấp giữ quyền lợi dù sản phẩm gói bị ẩn; dịch vụ phải còn bán ở bước đặt lịch. */
     @Transactional(propagation = Propagation.MANDATORY)
     public Optional<Subscription> useOnce(User customer, ServiceItem service, LocalDate appointmentDate) {
         locks.lock(User.class, customer.getId());
