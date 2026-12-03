@@ -12,7 +12,7 @@ mvn spring-boot:run '-Dspring-boot.run.profiles=demo'
 ```
 
 3. Mở `http://localhost:8080/`; vào `/login`. Chuẩn bị ba phiên trình duyệt tách cookie cho CUSTOMER, STAFF, ADMIN để chuyển nhanh. Mỗi ID trong `{id}` phải lấy bằng bấm liên kết của dữ liệu thật, không giả định ID cố định.
-4. Giao diện đang dùng hướng A “Nhà của những người bạn”: xanh trầm `#285444`, nền ấm `#FAF6EE`, header phân quyền, menu trên màn hình nhỏ, thẻ và bảng theo template Thymeleaf. Bản preview tĩnh có dữ liệu khác nên không dùng trong demo nghiệp vụ.
+4. Giao diện đang dùng hướng A “Nhà của những người bạn”: xanh trầm `#285444`, nền ấm `#FAF6EE`, header phân quyền, thẻ và bảng theo template Thymeleaf. CUSTOMER có Menu chứa chín mục phụ cả trên desktop; dưới 1280px, cùng nút Menu mở toàn bộ điều hướng. STAFF/ADMIN/khách giữ menu cũ. Bản preview tĩnh có dữ liệu khác nên không dùng trong demo nghiệp vụ.
 5. Kiểm tra trước phụ kiện còn hàng, dịch vụ còn hoạt động, ngày làm việc tương lai và gói chưa bị dùng/hủy. Seed chạy lại giữ nguyên dữ liệu đã thao tác. Ngày T là ngày thực lúc seed; ngày H là ngày healthClock hiện trên trang giả lập.
 
 ## Thử riêng luồng mua thú cưng
@@ -127,3 +127,18 @@ Làm theo [CHECKOUT-PHONE.md](CHECKOUT-PHONE.md): thử số thiếu/sai và gi�
 6. Cả ba vai trò không còn mục chữ **Tài khoản của tôi** riêng ở đầu header. Ô tên/email giữ nguyên tên đăng nhập, có nhãn truy cập **Tài khoản của tôi: [tên đăng nhập]** và tooltip đầy đủ; ở `/account` được đánh dấu đang mở, chuyển sang Danh mục thì hết đánh dấu. Dùng Tab/Enter kiểm tra viền focus và mở tài khoản. Thu cửa sổ xuống 320px, mở **Menu**, kiểm tra ô tên vẫn bấm được gần **Đăng xuất**, tên dài có dấu ba chấm và không tràn ngang. Khách không thấy ô này. Liên kết tài khoản trong nội dung trang chủ giữ nguyên.
 
 `AccountDemoSeeder` bổ sung hồ sơ cho các email mẫu còn nguyên gốc sau runner demo, không sửa seeder cũ. Customer/staff/admin và khách Đồng/Bạc có địa chỉ; khách Vàng/Kim cương có trường chưa cập nhật. Nâng cấp không cần tạo lại DB. Muốn đầy đủ bộ mẫu khi DB cũ thiếu dữ liệu, dùng database demo riêng mới, cấu hình biến môi trường rồi chạy `mvn spring-boot:run '-Dspring-boot.run.profiles=demo'`. Chi tiết kiểm chứng schema SQL Server và responsive: [ACCOUNT.md](ACCOUNT.md).
+
+## Tự kiểm tra header CUSTOMER — 03/12/2026
+
+Dùng Java 21 và SQL Server demo của bạn; khai báo `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` trong môi trường rồi chạy từ thư mục gốc:
+
+```powershell
+mvn spring-boot:run '-Dspring-boot.run.profiles=demo'
+```
+
+1. Đăng nhập `customer@petcare.vn`, mở Danh mục. Từ 1280px, kiểm tra một hàng theo thứ tự: logo, **Danh mục**, **Quiz chọn thú cưng**, **Đặt lịch dịch vụ**, **Giỏ hàng**, **Menu**, tên tài khoản, **Đăng xuất**.
+2. Mở **Menu**: đúng chín mục theo [bảng điều hướng](NAVIGATION-AUDIT.md#gom-menu-customer--03122026); thử **Đơn hàng của tôi**. Link này và nút Menu nổi bật; chỉ link có `aria-current="page"`. Trở về Danh mục: nút Menu hết nổi bật. Thử các trang con, đường dẫn giữ nguyên.
+3. Thử Tab/Shift+Tab và Enter/Space để mở/đóng Menu; viền focus rõ, mũi tên đổi trạng thái, mỗi link bấm được. Menu đóng khi bấm lại hoặc chuyển trang; không yêu cầu tự đóng bằng Esc/bấm bên ngoài.
+4. Thu xuống 1024, 768, 360 và 320px: chỉ một Menu; đóng thì ẩn toàn bộ điều hướng ngoài logo; mở thấy đủ bốn mục chính, chín mục phụ, tên tài khoản và Đăng xuất. Không có menu lồng hoặc tràn ngang. Tắt JavaScript và làm lại. Tên tài khoản dài vẫn có tooltip và ellipsis.
+5. Bấm tên để mở `/account`, kiểm tra active chỉ ở ô tên; thử Đăng xuất (POST có CSRF). Kiểm tra chữ tiếng Việt đủ dấu trong cả header và dữ liệu seed trên SQL Server thật.
+6. Đăng nhập STAFF, ADMIN và thử khách: đối chiếu menu cũ, nguyên thứ tự và số hàng; không có Menu mới của CUSTOMER. Nội dung trang và liên kết trang chủ giữ nguyên.

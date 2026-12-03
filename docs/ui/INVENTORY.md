@@ -87,7 +87,7 @@ Ngoài trang công khai, các màn hình sau dành cho khách hàng. Hồ sơ, �
 
 | Thành phần | Nguồn | Hiện trạng / lưu ý cho thiết kế |
 | --- | --- | --- |
-| Head, menu, footer, flash | `fragments/layout.html` | Bootstrap CDN; menu dài, wrap; flash thành công/lỗi có role thông báo |
+| Head, menu, footer, flash | `fragments/layout.html` | Bootstrap CDN; CUSTOMER từ 1280px có một hàng với bốn mục chính, Menu chín mục phụ, tài khoản và Đăng xuất; dưới 1280px cùng một Menu thu gọn tất cả. STAFF/ADMIN/khách giữ nguyên wrap và breakpoint 960px. Flash thành công/lỗi có role thông báo |
 | Điều hướng theo tính năng | `health/navigation.html`, `matching/navigation.html`, `loyalty/navigation.html`, `subscriptions/navigation.html` | Dùng trong header và trang chủ, kiểm tra vai trò và profile demo |
 | Phân trang | `fragments/pagination.html` | Dùng nhiều danh sách; danh mục có phân trang riêng |
 | Thẻ sản phẩm | `products/list.html` | Ảnh + tên + giá + mua + thao tác nhân viên; chưa tách thành fragment toàn thẻ |

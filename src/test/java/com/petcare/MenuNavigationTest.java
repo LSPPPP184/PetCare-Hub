@@ -31,6 +31,32 @@ class MenuNavigationTest {
     @Autowired MockMvc mvc;
     @Autowired ProductRepository products;
 
+    private static final List<String> CUSTOMER_MENU = List.of(
+        "/quiz/results|Kết quả quiz gần nhất", "/quiz/history|Lịch sử quiz của tôi",
+        "/my-pets|Thú cưng của tôi", "/my-pets/new|Thêm thú cưng", "/appointments|Lịch hẹn của tôi",
+        "/checkout|Đặt hàng", "/orders|Đơn hàng của tôi", "/membership|Thẻ thành viên", "/subscriptions|Gói của tôi");
+
+    private String section(String html, String tag) {
+        var matcher = Pattern.compile("<" + tag + "\\b[^>]*>.*?</" + tag + ">", Pattern.DOTALL).matcher(html);
+        assertThat(matcher.find()).as("Có phần tử %s", tag).isTrue();
+        String result = matcher.group();
+        assertThat(matcher.find()).as("Chỉ một phần tử %s", tag).isFalse();
+        return result;
+    }
+
+    private List<String> destinations(String html) {
+        var links = new ArrayList<String>();
+        var anchors = Pattern.compile("<a\\b[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", Pattern.DOTALL).matcher(html);
+        while (anchors.find()) links.add(anchors.group(1) + "|" + anchors.group(2).replaceAll("<[^>]*>", "").strip());
+        return links;
+    }
+
+    private void customerMenuCurrent(String html, boolean expected) {
+        String summary = section(section(html, "header"), "summary");
+        assertThat(summary).contains("aria-label=\"Menu tài khoản\"").doesNotContain("aria-current", "tabindex=\"-1\"");
+        assertThat(summary.contains("pc-customer-menu-current")).isEqualTo(expected);
+    }
+
     // HTML5 có thẻ void, không dùng bộ phân tích XML/XPath cho phản hồi Thymeleaf.
     private List<Map<String, String>> menuLinks(String html) {
         var header = Pattern.compile("<header\\b[^>]*>(.*?)</header>", Pattern.DOTALL).matcher(html);
@@ -47,7 +73,7 @@ class MenuNavigationTest {
         return links;
     }
 
-    private void current(MockHttpServletRequestBuilder request, String... hrefs) throws Exception {
+    private String current(MockHttpServletRequestBuilder request, String... hrefs) throws Exception {
         var html = mvc.perform(request).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         var links = menuLinks(html);
         assertThat(links.stream().filter(a -> a.containsKey("aria-current")).map(a -> a.get("href")))
@@ -56,6 +82,7 @@ class MenuNavigationTest {
             .map(a -> a.get("href"))).containsExactlyInAnyOrder(hrefs);
         links.stream().filter(a -> a.containsKey("aria-current"))
             .forEach(a -> assertThat(a.get("aria-current")).isEqualTo("page"));
+        return html;
     }
 
     @ParameterizedTest
@@ -69,9 +96,88 @@ class MenuNavigationTest {
     @CsvSource({"/account, /account", "/cart, /cart", "/checkout, /checkout", "/orders, /orders",
         "/appointments, /appointments", "/my-pets, /my-pets", "/my-pets/new, /my-pets/new",
         "/membership, /membership", "/subscriptions, /subscriptions", "/quiz/history, /quiz/history",
-        "/appointments/services, /appointments/services"})
+        "/appointments/services, /appointments/services", "/products, /products", "/quiz, /quiz",
+        "/quiz/results, /quiz/results", "/, /"})
     void customerCurrentPageAndOtherLinksRemainInactive(String path, String href) throws Exception {
-        current(get(path).with(user("customer@petcare.vn").roles("CUSTOMER")), href);
+        String html = current(get(path).with(user("customer@petcare.vn").roles("CUSTOMER")), href);
+        customerMenuCurrent(html, CUSTOMER_MENU.stream().anyMatch(entry -> entry.startsWith(href + "|")));
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"", "/petcare"})
+    void customerHeaderSeparatesExactlyNineMenuItemsFromPrimaryAndAccount(String contextPath) throws Exception {
+        String html = mvc.perform(get(contextPath + "/").contextPath(contextPath)
+                .with(user("customer@petcare.vn").roles("CUSTOMER")))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String header = section(html, "header");
+        String nav = section(header, "nav");
+        String details = section(nav, "details");
+        assertThat(Pattern.compile("<details\\b").matcher(header).results().count()).isEqualTo(1);
+        assertThat(section(header, "summary")).contains(">Menu</summary>");
+        assertThat(details).contains("class=\"pc-menu pc-customer-menu\"")
+            .doesNotContain("href=\"" + contextPath + "/account\"", "<form", "<script");
+        assertThat(destinations(details)).containsExactlyElementsOf(CUSTOMER_MENU.stream().map(entry -> contextPath + entry).toList());
+        assertThat(Pattern.compile("<li>").matcher(section(details, "ul")).results().count()).isEqualTo(9);
+        String outside = nav.replace(details, "");
+        assertThat(destinations(outside)).containsExactly(
+            contextPath + "/|PetCare Hub", contextPath + "/products|Danh mục", contextPath + "/quiz|Quiz chọn thú cưng",
+            contextPath + "/appointments/services|Đặt lịch dịch vụ", contextPath + "/cart|Giỏ hàng",
+            contextPath + "/account|customer@petcare.vn");
+        assertThat(Pattern.compile("<li>").matcher(section(outside, "ul")).results().count()).isEqualTo(4);
+        assertThat(nav.indexOf("href=\"" + contextPath + "/cart\"")).isLessThan(nav.indexOf("<details"));
+        assertThat(nav.indexOf("</details>")).isLessThan(nav.indexOf("href=\"" + contextPath + "/account\""));
+        assertThat(section(outside, "form")).contains("action=\"" + contextPath + "/logout\"", "method=\"post\"", ">Đăng xuất</button>")
+            .containsPattern("name=\"_csrf\"[^>]*value=\"[^\"]+\"");
+        assertThat(header).doesNotContain("<script", "style=", "onclick=");
+        customerMenuCurrent(html, false);
+    }
+
+    @ParameterizedTest @CsvSource({"/orders/999999, /orders", "/quiz/history/999999, /quiz/history",
+        "/my-pets/missing/profile, /my-pets", "/subscriptions/missing, /subscriptions"})
+    void customerMenuChildrenStayCurrentWithContextPath(String path, String href) throws Exception {
+        // Dùng header lỗi thật để kiểm tra đường dẫn con, không thêm route hoặc dữ liệu nghiệp vụ.
+        String html = mvc.perform(get("/petcare" + path).contextPath("/petcare")
+                .with(user("customer@petcare.vn").roles("CUSTOMER")))
+            .andExpect(status().isNotFound()).andReturn().getResponse().getContentAsString();
+        assertThat(menuLinks(html).stream().filter(a -> a.containsKey("aria-current")).map(a -> a.get("href")))
+            .containsExactly("/petcare" + href);
+        customerMenuCurrent(html, true);
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"/orders-extra", "/quiz/history-extra", "/my-pets-extra", "/subscriptions-extra"})
+    void customerMenuDoesNotMatchSimilarPrefixes(String path) throws Exception {
+        String html = mvc.perform(get(path).with(user("customer@petcare.vn").roles("CUSTOMER")))
+            .andExpect(status().isNotFound()).andReturn().getResponse().getContentAsString();
+        assertThat(menuLinks(html)).noneMatch(a -> a.containsKey("aria-current"));
+        customerMenuCurrent(html, false);
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"GUEST", "STAFF", "ADMIN"})
+    void otherRolesKeepOriginalHeaderDestinationsAndOrder(String role) throws Exception {
+        var request = get("/");
+        if (!role.equals("GUEST")) request.with(user(role.toLowerCase() + "@petcare.vn").roles(role));
+        String header = section(mvc.perform(request).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(), "header");
+        String nav = section(header, "nav");
+        String details = section(nav, "details");
+        var expected = new ArrayList<String>();
+        if (!role.equals("GUEST")) expected.add("/staff/customers|Khách hàng");
+        expected.addAll(List.of("/products|Danh mục", "/quiz|Quiz chọn thú cưng", "/quiz/results|Kết quả quiz gần nhất"));
+        if (!role.equals("GUEST")) expected.add("/quiz/history|Lịch sử quiz của tôi");
+        expected.add("/appointments/services|Đặt lịch dịch vụ");
+        if (role.equals("GUEST")) expected.addAll(List.of("/register|Đăng ký", "/login|Đăng nhập"));
+        else {
+            expected.addAll(List.of("/staff/health|Theo dõi tiêm phòng", "/staff/health?status=DUE_SOON|Sắp đến hạn tiêm",
+                "/staff/health?status=OVERDUE|Quá hạn tiêm", "/staff/health/pets|Hồ sơ sức khỏe cửa hàng",
+                "/staff/appointments|Lịch làm việc", "/staff/products|Quản lý sản phẩm", "/staff/orders|Quản lý đơn hàng"));
+            if (role.equals("ADMIN")) expected.add("/admin|Quản trị");
+            expected.add("/staff|Nhân viên");
+            if (role.equals("ADMIN")) expected.addAll(List.of("/admin/members|Quản lý thành viên", "/admin/subscriptions|Gói đang hoạt động"));
+            expected.add("/account|" + role.toLowerCase() + "@petcare.vn");
+        }
+        assertThat(destinations(details)).containsExactlyElementsOf(expected);
+        assertThat(destinations(nav.replace(details, ""))).containsExactly("/|PetCare Hub");
+        assertThat(nav).contains("class=\"container py-3 d-flex flex-wrap gap-3 align-items-center\"");
+        assertThat(details).startsWith("<details class=\"pc-menu\"><summary>Menu</summary><div class=\"pc-menu-links\">");
+        assertThat(header).doesNotContain("pc-customer-", "Menu tài khoản");
     }
 
     @ParameterizedTest
