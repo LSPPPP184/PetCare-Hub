@@ -75,10 +75,14 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-menu summary { width: fit-content; margin-left: auto; padding: 10px 20px; border: 1px solid var(--pc-primary); border-radius: var(--pc-button-radius); color: var(--pc-primary); font-weight: 600; cursor: pointer; min-height: 44px; }
 .pc-menu-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .pc-menu-links > a { padding-block: 8px; font-size: .875rem; font-weight: 600; text-decoration: none; min-height: 44px; }
-.pc-menu-links > a.pc-account-link { display: block; min-width: 0; max-width: min(100%, 18rem); padding-inline: var(--pc-space-2); border-radius: var(--pc-button-radius); background: var(--pc-tint); color: var(--pc-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.pc-menu-links > a.pc-account-link,
+.pc-customer-nav > a.pc-account-link { display: block; min-width: 0; max-width: min(100%, 18rem); padding-inline: var(--pc-space-2); border-radius: var(--pc-button-radius); background: var(--pc-tint); color: var(--pc-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .pc-menu-links > a.pc-account-link:hover,
-.pc-menu-links > a.pc-account-link:focus-visible { background: var(--pc-primary); color: var(--pc-surface); }
-.pc-menu-links > a.pc-account-link.pc-nav-current { box-shadow: inset 0 -3px 0 var(--pc-primary); border: 1px solid var(--pc-primary); font-weight: 700; }
+.pc-menu-links > a.pc-account-link:focus-visible,
+.pc-customer-nav > a.pc-account-link:hover,
+.pc-customer-nav > a.pc-account-link:focus-visible { background: var(--pc-primary); color: var(--pc-surface); }
+.pc-menu-links > a.pc-account-link.pc-nav-current,
+.pc-customer-nav > a.pc-account-link.pc-nav-current { box-shadow: inset 0 -3px 0 var(--pc-primary); border: 1px solid var(--pc-primary); font-weight: 700; }
 .pc-menu-links form { margin: 0; }
 .pc-nav-current { background: var(--pc-surface); color: var(--pc-ink); border-radius: var(--pc-input-radius); box-shadow: inset 0 -3px 0 var(--pc-primary); }
 .pc-menu-links > a.pc-nav-current { padding-inline: 12px; font-weight: 700; }
@@ -416,6 +420,67 @@ small, .text-muted { color: var(--pc-muted) !important; }
   .pc-pet-form.col-lg-7 { width: 100%; }
   .pc-quiz-form > .btn { width: 100%; }
   .pc-customer .pc-empty { padding: 24px 20px; }
+}
+
+/* CUSTOMER: một nút details cho cả danh sách phụ và điều hướng thu gọn. */
+.pc-header .pc-customer-nav { display: flex; align-items: center; gap: var(--pc-space-1); }
+.pc-customer-nav ul { list-style: none; margin: 0; padding: 0; }
+.pc-customer-nav li { min-width: 0; }
+.pc-customer-primary { display: flex; align-items: center; gap: var(--pc-space-1); }
+.pc-customer-nav li > a,
+.pc-customer-nav > .pc-account-link { display: block; padding: var(--pc-space-1); min-height: 44px; font-size: .875rem; font-weight: 600; text-decoration: none; }
+.pc-customer-nav li > a { border-radius: var(--pc-input-radius); }
+.pc-customer-nav li > a:hover,
+.pc-customer-nav li > a:focus-visible { background: var(--pc-tint); color: var(--pc-primary); }
+.pc-customer-nav li > a.pc-nav-current { font-weight: 700; }
+.pc-customer-nav > .pc-brand,
+.pc-customer-primary,
+.pc-customer-nav > form { flex-shrink: 0; }
+.pc-customer-nav > .pc-account-link { flex: 0 1 18rem; }
+.pc-customer-nav > form { margin: 0; }
+.pc-customer-menu { position: relative; flex: 0 0 auto; }
+.pc-customer-menu > summary { display: list-item; margin: 0; white-space: nowrap; }
+.pc-customer-menu > summary:hover,
+.pc-customer-menu > summary:focus-visible,
+.pc-customer-menu > .pc-customer-menu-current { background: var(--pc-tint); }
+.pc-customer-menu > .pc-customer-menu-current { box-shadow: inset 0 -3px 0 var(--pc-primary); }
+.pc-customer-menu::details-content { content-visibility: visible; }
+.pc-customer-menu:not([open]) > .pc-customer-secondary { display: none; }
+.pc-customer-menu > .pc-customer-secondary { position: absolute; top: calc(100% + var(--pc-space-1)); left: 0; z-index: 50; width: max-content; max-width: calc(100vw - var(--pc-space-4)); padding: var(--pc-space-1); background: var(--pc-surface); border: 1px solid var(--pc-border); border-radius: var(--pc-input-radius); box-shadow: var(--pc-shadow); }
+.pc-customer-secondary li > a { padding-inline: var(--pc-space-2); }
+
+@media (min-width: 1280px) {
+  .pc-customer-primary a,
+  .pc-customer-nav > .pc-brand,
+  .pc-customer-nav > form { white-space: nowrap; }
+}
+/* Khi nút ở gần mép phải, danh sách mở về phía trái của nút. */
+@media (min-width: 1280px) and (max-width: 1399.98px) {
+  .pc-customer-menu > .pc-customer-secondary { left: auto; right: 0; }
+}
+@media (max-width: 1279.98px) {
+  .pc-header .pc-customer-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center !important; reading-flow: grid-rows; }
+  .pc-customer-nav > .pc-brand { grid-column: 1; grid-row: 1; margin: 0; width: fit-content; }
+  .pc-customer-menu { display: contents; }
+  .pc-customer-menu::details-content { display: contents; }
+  .pc-customer-menu > summary { grid-column: 2; grid-row: 1; }
+  .pc-customer-primary { grid-column: 1 / -1; grid-row: 3; display: grid; gap: var(--pc-space-1); }
+  .pc-customer-menu > .pc-customer-secondary { grid-column: 1 / -1; grid-row: 2; position: static; width: 100%; max-width: 100%; }
+  .pc-customer-nav > .pc-account-link { grid-column: 1 / -1; grid-row: 4; max-width: 100%; }
+  .pc-customer-nav > form { grid-column: 1 / -1; grid-row: 5; }
+  .pc-customer-nav:not(:has(.pc-customer-menu[open])) > .pc-customer-primary,
+  .pc-customer-nav:not(:has(.pc-customer-menu[open])) > .pc-account-link,
+  .pc-customer-nav:not(:has(.pc-customer-menu[open])) > form { display: none; }
+}
+/* Fallback: giữ thứ tự nhìn và Tab trùng DOM khi chưa có reading-flow. */
+@supports not (reading-flow: grid-rows) {
+  @media (max-width: 1279.98px) {
+    .pc-customer-primary { grid-row: 2; }
+    .pc-customer-menu[open] > summary { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+    .pc-customer-menu > .pc-customer-secondary { grid-row: 4; }
+    .pc-customer-nav > .pc-account-link { grid-row: 5; }
+    .pc-customer-nav > form { grid-row: 6; }
+  }
 }
 
 /* Không gian STAFF / ADMIN: số liệu và thao tác dùng cùng ngôn ngữ thị giác. */

@@ -312,14 +312,18 @@ class AccountWebTest {
         if (!role.equals("GUEST")) {
             String name = role.toLowerCase() + "@petcare.vn";
             accountLink(menu, "", name, false);
-            // Ô tên phải ở trong menu thu gọn, ngay sau mục cuối và ngay trước form đăng xuất có CSRF.
-            String lastHref = Map.of("CUSTOMER", "/subscriptions", "STAFF", "/staff", "ADMIN", "/admin/subscriptions").get(role);
-            assertThat(menu).containsPattern("(?s)<details\\b[^>]*class=\"pc-menu\"[^>]*>.*<div class=\"pc-menu-links\">.*"
-                + "<a[^>]*href=\"" + Pattern.quote(lastHref) + "\"[^>]*>[^<]+</a>\\s*"
+            // CUSTOMER: ô tên ngoài details, sau Menu; STAFF/ADMIN giữ cấu trúc thu gọn cũ.
+            String beforeAccount = role.equals("CUSTOMER")
+                ? "<a[^>]*href=\"/subscriptions\"[^>]*>Gói của tôi</a></li>\\s*</ul>\\s*</details>\\s*"
+                : "<details\\b[^>]*class=\"pc-menu\"[^>]*>.*<div class=\"pc-menu-links\">.*"
+                    + "<a[^>]*href=\"" + Pattern.quote(Map.of("STAFF", "/staff", "ADMIN", "/admin/subscriptions").get(role))
+                    + "\"[^>]*>[^<]+</a>\\s*";
+            String afterLogout = role.equals("CUSTOMER") ? "\\s*</nav>" : "\\s*</div></details>";
+            assertThat(menu).containsPattern("(?s)" + beforeAccount
                 + "<a[^>]*class=\"pc-account-link\"[^>]*href=\"/account\"[^>]*>" + Pattern.quote(name) + "</a>\\s*"
                 + "<form[^>]*action=\"/logout\"[^>]*method=\"post\"[^>]*>\\s*"
                 + "<input[^>]*name=\"_csrf\"[^>]*value=\"[^\"]+\"[^>]*\\s*/?>\\s*"
-                + "<button[^>]*>Đăng xuất</button></form>\\s*</div></details>");
+                + "<button[^>]*>Đăng xuất</button></form>" + afterLogout);
             String profile = html(get("/account").with(user(role.toLowerCase() + "@petcare.vn").roles(role)));
             assertThat(profile).containsPattern("<a[^>]*href=\"/account\"[^>]*aria-current=\"page\"");
             accountLink(header(profile), "", name, true);

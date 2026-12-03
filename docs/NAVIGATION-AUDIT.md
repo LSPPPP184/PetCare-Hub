@@ -124,7 +124,7 @@ Kết quả `mvn -B -ntp clean test` trên Java 21.0.12.1: **852 test / 58 lớp
 Phần dưới bổ sung cho bản rà soát GĐ9 ở trên, không thay đổi đường dẫn hay quyền truy cập:
 
 - Bỏ mục chữ **Tài khoản của tôi** đầu header; ô tên/email cuối menu trở thành liên kết `/account`, giữ nguyên tên đăng nhập hiện có. Liên kết trong nội dung trang chủ giữ nguyên.
-- CUSTOMER: **Gói của tôi → ô tên/email → Đăng xuất**. STAFF: **Nhân viên → ô tên/email → Đăng xuất**. ADMIN: **Gói đang hoạt động → ô tên/email → Đăng xuất**. Khách không thấy liên kết tài khoản trong header.
+- CUSTOMER hiện dùng **Menu → ô tên/email → Đăng xuất** trên màn hình rộng (cập nhật bên dưới); trong Menu, mục cuối vẫn là **Gói của tôi**. STAFF: **Nhân viên → ô tên/email → Đăng xuất**. ADMIN: **Gói đang hoạt động → ô tên/email → Đăng xuất**. Khách không thấy liên kết tài khoản trong header.
 - Liên kết có `aria-label="Tài khoản của tôi: [tên đăng nhập]"`, `title` đầy đủ, hover/focus và ellipsis. `/account` cùng `/account/**` có `aria-current="page"` và `pc-nav-current`; các trang khác không có. Giữ nguyên form POST đăng xuất và CSRF.
 - Menu điện thoại vẫn dùng `details/summary`; mở **Menu** để thấy ô tài khoản ngay trước **Đăng xuất**, không thêm JavaScript hay thư viện.
 
@@ -141,3 +141,42 @@ Kiểm thử điều hướng được cập nhật và bổ sung:
 Không xóa, `@Disabled` hay nới lỏng assertion cũ. `mvn -B -ntp clean test` trên Java 21: **835 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS**.
 
 Đã kiểm tra Edge headless trên ứng dụng thật với profile `test`/H2, tắt JavaScript và bật giảm chuyển động để đo ổn định: **24 tổ hợp** (CUSTOMER/STAFF/ADMIN × 320, 375, 640, 768, 959, 960, 1024, 1440px) đều đạt. Có kiểm tra mở liên kết `/account`, menu thu gọn, Tab/focus 3px, hover/con trỏ, ellipsis, title đầy đủ và không tràn ngang. Tên dài được thay trong DOM kiểm tra, không ghi DB; MockMvc riêng đã xác minh giữ/escape tên principal dài. Kết quả nằm trong `target/menu-browser-results.json`, ảnh trong `target/menu-*-desktop.png` và `target/menu-*-mobile-long.png`; đây là tệp kiểm chứng tạm, có thể bị xóa khi chạy `clean`. Chưa kiểm tra SQL Server thật; các bước tự xem ở [kịch bản demo](demo-script.md) và [ACCOUNT.md](ACCOUNT.md).
+
+## Gom menu CUSTOMER — 03/12/2026
+
+Chỉ đổi header CUSTOMER trong `fragments/layout.html` và CSS header. Nhánh header cũ của khách, STAFF, ADMIN cùng các fragment dùng ở trang chủ giữ nguyên. Không đổi controller, nghiệp vụ, quyền, URL, CSRF hoặc nội dung trang.
+
+- Từ 1280px: một hàng **logo → Danh mục → Quiz chọn thú cưng → Đặt lịch dịch vụ → Giỏ hàng → Menu → ô tên/email → Đăng xuất**. Ô tài khoản vẫn dẫn `/account`, tên dài có ellipsis và title đầy đủ.
+- Dưới 1280px: chỉ logo và một nút **Menu** khi đóng; mở nút này hiện chín mục phụ, bốn liên kết chính, tài khoản và Đăng xuất. Nhóm chín mục nằm liền sau summary để thứ tự Tab khớp vị trí hiển thị trên mobile. Không nhân đôi liên kết hoặc lồng nút Menu. Bốn liên kết chính và tài khoản/form là anh em của `details` trong DOM; CSS `:has(details[open])` điều khiển cùng vùng thu gọn trên màn hình hẹp.
+- `details/summary` dùng lại viền tròn và mũi tên native; Enter/Space mở/đóng, không JavaScript. `nav`, `ul/li`, nhãn **Menu tài khoản**, `aria-controls`, vùng bấm ít nhất 44px, hover/focus dùng token hướng A. Trình duyệt hỗ trợ `reading-flow: grid-rows` đọc/Tab theo bố cục mobile; fallback CSS cho trình duyệt chưa hỗ trợ giữ bố cục theo thứ tự DOM (bốn mục chính trước summary khi mở), vẫn truy cập đủ liên kết bằng Tab/Shift+Tab.
+- Dropdown nền trắng, viền, bóng và bo góc từ token sẵn có, ngay dưới nút; căn trái, chuyển căn phải ở khoảng desktop 1280–1399px để chừa mép màn hình. Mobile dùng khối trong luồng trang.
+- Link hiện tại giữ `aria-current="page"`/`pc-nav-current`. Khi thuộc một trong chín mục, summary có `pc-customer-menu-current`; summary không có `aria-current`. Danh mục, Quiz, đặt dịch vụ, Giỏ hàng, Tài khoản và trang chủ không làm nổi bật nhóm phụ.
+
+Đúng chín mục trong `details`, theo thứ tự:
+
+| Mục | URL giữ nguyên |
+| --- | --- |
+| Kết quả quiz gần nhất | `/quiz/results` |
+| Lịch sử quiz của tôi | `/quiz/history` |
+| Thú cưng của tôi | `/my-pets` |
+| Thêm thú cưng | `/my-pets/new` |
+| Lịch hẹn của tôi | `/appointments` |
+| Đặt hàng | `/checkout` |
+| Đơn hàng của tôi | `/orders` |
+| Thẻ thành viên | `/membership` |
+| Gói của tôi | `/subscriptions` |
+
+| Test | Thay đổi và lý do |
+| --- | --- |
+| `AccountWebTest.navigationVisibilityAndCurrentPageFollowRole` (sửa) | CUSTOMER: đổi vị trí ô tên thành ngay sau `</details>`, trước form POST logout có CSRF. STAFF/ADMIN giữ nguyên assertion cấu trúc cũ; giữ mọi kiểm tra quyền, tên, nhãn, active và trang chủ. Lý do: tài khoản nằm ngoài dropdown desktop, cùng vùng thu gọn bằng CSS mobile. |
+| `MenuNavigationTest.customerCurrentPageAndOtherLinksRemainInactive` (sửa) | Giữ mọi ca/assertion cũ; thêm trang chủ, Danh mục, Quiz, kết quả quiz và kiểm tra lớp summary trên tất cả ca. Lý do: summary biểu thị nhóm hiện tại nhưng không có `aria-current`. Helper `current` chỉ trả thêm HTML đã kiểm tra, không bớt assertion. |
+| `customerHeaderSeparatesExactlyNineMenuItemsFromPrimaryAndAccount` (mới) | Chính xác tên/URL/thứ tự chín mục trong Menu, logo/bốn mục/tài khoản ngoài Menu, semantic list, một details/summary, logout/CSRF, không script/inline style; cả context gốc và `/petcare`. |
+| `customerMenuChildrenStayCurrentWithContextPath` (mới) | Trang con đơn, lịch sử quiz, hồ sơ thú và gói giữ active đúng nhóm với `/petcare`; dùng header lỗi thật, không thêm route nghiệp vụ. |
+| `customerMenuDoesNotMatchSimilarPrefixes` (mới) | Tiền tố gần giống không đánh dấu nhầm link hoặc nút Menu. |
+| `otherRolesKeepOriginalHeaderDestinationsAndOrder` (mới) | Đối chiếu đầy đủ nhãn/URL/thứ tự khách, STAFF, ADMIN với bản trước; giữ class bố cục cũ, logo ngoài details, không có nhánh CUSTOMER. Các test demo sẵn có tiếp tục kiểm tra mục giả lập riêng ADMIN/demo. |
+
+Không xóa test, không `@Disabled`, không nới lỏng assertion. Lần này chạy `mvn -B -ntp clean test` trên Java 21.0.12.1: **869 test / 58 lớp, 0 thất bại, 0 lỗi, 0 bỏ qua; BUILD SUCCESS** (thêm 17 ca). `MenuNavigationTest`: 63 ca; `AccountWebTest`: 74 ca. Hoàn tất ngày 03/12/2026, thời gian Maven 2 phút 48 giây. Log cục bộ: `logs/customer-header/clean-test.log`. Các số đếm phía trên là lịch sử của từng lần sửa.
+
+Kiểm chứng trình duyệt lần này: Edge 158 chạy ẩn trên ứng dụng thật với profile `test`/H2, **tắt JavaScript**, đạt **21 tổ hợp vai trò/viewport**: CUSTOMER ở 320, 360, 768, 1024, 1279, 1280, 1366, 1440, 1920px; STAFF/ADMIN/khách ở 360, 768, 960, 1440px. Kiểm tra mở/đóng bằng Enter/Space, Tab qua đủ link theo vị trí hiển thị, focus 3px, dropdown không làm tăng chiều cao header desktop, giới hạn mép màn hình, tên tài khoản dài, active và đăng xuất thật. Không tràn ngang; header desktop CUSTOMER cao 88px. Các cặp màu chữ/nền của menu đạt tương phản ít nhất **7,19:1**. Đã xem ảnh desktop/mobile. Kết quả tạm: `logs/customer-header/browser-results.json`; ảnh `logs/customer-header/customer-{360,1280,1440}-open.png` (không đưa vào Git).
+
+Đối chiếu nguồn xác nhận markup menu cũ của khách/STAFF/ADMIN nguyên vẹn và mọi nội dung ngoài header trong `layout.html` giữ nguyên. Chưa kiểm tra SQL Server thật; các bước tự xem có trong [demo-script.md](demo-script.md#tự-kiểm-tra-header-customer--03122026).
