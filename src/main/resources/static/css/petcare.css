@@ -84,7 +84,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-menu-links > a.pc-nav-current { padding-inline: 12px; font-weight: 700; }
 .pc-brand.pc-nav-current { padding-block: 8px; }
 .pc-quiz-page { max-width: 850px; }
-.pc-preserve-lines { white-space: pre-line; }
 .pc-tier { color: var(--pc-primary); background: var(--pc-tint); }
 .pc-tier[data-tier='SILVER'] { color: var(--pc-neutral); background: var(--pc-neutral-bg); }
 .pc-tier[data-tier='GOLD'] { color: var(--pc-warning); background: var(--pc-warning-bg); }
@@ -363,14 +362,10 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-quiz-step legend { float: none; width: auto; max-width: 100%; padding: 8px 12px; border-radius: 12px; background: var(--pc-tint); color: var(--pc-primary); font: 600 1.125rem/1.5 var(--pc-font); }
 .pc-quiz-step label { margin-bottom: 8px; }
 .pc-quiz-form > .btn { margin-top: 8px; }
-.pc-match-overview { margin-bottom: 32px; }
-.pc-match-overview h2 { font-size: 1.625rem; }
-.pc-formula { padding: 16px 20px; background: var(--pc-tint); border-radius: 12px; font-weight: 600; }
 .pc-match-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .pc-match-card { margin-bottom: 0 !important; border-top: 5px solid var(--pc-primary); }
 .pc-match-card:first-child { border-top-color: var(--pc-secondary); }
 .pc-match-card h2 { font-size: 1.625rem; }
-.pc-match-card h3 { font: 600 1rem/1.5 var(--pc-font); }
 .pc-match-card > .fs-3 { font-variant-numeric: tabular-nums; font-weight: 700; margin-bottom: 12px; }
 .pc-score { display: block; width: 100%; height: 14px; appearance: none; border: none; border-radius: 999px; background: var(--pc-tint); accent-color: var(--pc-primary); margin-bottom: 24px; overflow: hidden; }
 .pc-score::-webkit-progress-bar { background: var(--pc-tint); border-radius: 999px; }
@@ -378,9 +373,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-score::-moz-progress-bar { background: var(--pc-primary); border-radius: 999px; }
 .pc-match-reasons { padding-left: 20px; }
 .pc-match-reasons li { margin-bottom: 12px; }
-.pc-explanation { margin: 0 0 20px; border-block: 1px solid var(--pc-border); }
-.pc-explanation summary { min-height: 44px; padding-block: 12px; color: var(--pc-primary); cursor: pointer; font-size: .875rem; font-weight: 600; }
-.pc-explanation .bg-light { background: var(--pc-tint) !important; border-radius: 12px; font-size: .875rem; margin-top: 8px; }
 .pc-membership-card.card-body { display: grid; grid-template-columns: 1fr 1fr; padding: 0; overflow: hidden; }
 .pc-member-face { padding: 32px; background: var(--pc-primary); color: var(--pc-surface); }
 .pc-member-brand { font-size: .875rem; letter-spacing: .04em; margin-bottom: 32px; }

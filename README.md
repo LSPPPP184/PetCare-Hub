@@ -72,6 +72,8 @@ Chi tiết nguyên nhân, danh sách đầy đủ tham chiếu, đồng thời v
 - STAFF: quản lý sản phẩm/đơn/sức khỏe và lịch được giao.
 - ADMIN: các trang STAFF, toàn bộ lịch hẹn, dashboard, quản lý thành viên và gói đang hoạt động; trong demo có giả lập ngày tiêm phòng.
 
+Kết quả quiz (`/quiz/results`, cả lối vào **Kết quả quiz gần nhất**, và chi tiết `/quiz/history/{id}`) chỉ hiển thị các thẻ gợi ý với thứ tự, phần trăm, thanh tiến độ, danh sách lý do và liên kết còn hợp lệ. Không hiển thị thẻ đáp án/cách tính điểm, tiêu đề “Vì sao được điểm này?” hay mục xổ xuống công thức. Công thức vẫn nằm trong [docs/matching-algorithm.md](docs/matching-algorithm.md), được kiểm chứng trong `MatchingStrategyTest`; thuật toán, lọc sản phẩm không còn bán, thứ hạng và dữ liệu bản chụp/lịch sử giữ nguyên. Xem [các bước kiểm tra giao diện quiz](docs/demo-script.md#kiểm-tra-giao-diện-kết-quả-quiz--03122026).
+
 Dashboard có bảng HTML doanh thu 12 tháng gần nhất, lịch hẹn hôm nay (trừ lịch hủy), số thú sắp đến hạn/quá hạn tiêm, top 5 sản phẩm và số thẻ theo hạng. Quy ước: doanh thu là `finalAmount` sau giảm giá của **đơn đã hoàn tất**, nhóm theo **tháng tạo đơn**, chưa tính thu từ lịch hẹn. Top 5 theo số lượng trong đơn hoàn tất toàn thời gian; khi bằng nhau xếp theo ID sản phẩm. Mỗi nhóm cảnh báo đếm thú riêng biệt; một thú có thể có cả mũi sắp đến hạn và quá hạn. Số thẻ theo ngưỡng tổng điểm hiện hành, không tính khách chưa mở thẻ.
 
 
