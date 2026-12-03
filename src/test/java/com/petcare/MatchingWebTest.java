@@ -22,9 +22,13 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.util.HtmlUtils;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import static org.assertj.core.api.Assertions.*;
@@ -71,6 +75,45 @@ class MatchingWebTest {
             .andExpect(status().is3xxRedirection());
     }
 
+    private void assertNoScoreExplanation(String html) {
+        assertThat(html).doesNotContain("Đáp án và cách tính điểm", "Vì sao được điểm này?",
+            "Xem công thức và điểm thành phần", "Lọc trước khi chấm", "Điểm = tổng",
+            "Điểm = 100", "Cộng điểm thành phần", "Đáp án: nhà", "Đây là gợi ý theo hồ sơ",
+            "pc-match-overview", "pc-formula", "pc-explanation");
+        // Menu chung vẫn dùng details/summary; chỉ phần nội dung kết quả không còn mục công thức.
+        var main = Pattern.compile("<main\\b[^>]*>(.*?)</main>", Pattern.DOTALL).matcher(html);
+        assertThat(main.find()).isTrue();
+        assertThat(main.group(1)).doesNotContain("<details", "<summary");
+    }
+
+    private void assertResultCards(String html, List<QuizReport.Entry> matches, Long unavailablePetId) {
+        assertNoScoreExplanation(html);
+        assertThat(html).containsPattern("<h1>Kết quả ghép đôi thú cưng</h1>\\s*<div class=\"pc-match-grid\">");
+        var cards = Pattern.compile("<article\\b[^>]*\\bpc-match-card\\b[^>]*>(.*?)</article>", Pattern.DOTALL)
+            .matcher(html).results().map(m -> m.group(1)).toList();
+        assertThat(cards).hasSize(matches.size());
+        for (int i = 0; i < matches.size(); i++) {
+            var match = matches.get(i);
+            var card = cards.get(i);
+            var displayedScore = BigDecimal.valueOf(match.scorePercent()).setScale(2, RoundingMode.HALF_UP);
+            assertThat(card).contains("<h2 class=\"h4\">" + (i + 1) + ". " + HtmlUtils.htmlEscape(match.petName(), "UTF-8") + "</h2>",
+                "<span>" + displayedScore + "</span>% phù hợp",
+                "<progress class=\"pc-score\" max=\"100\" value=\"" + match.scorePercent() + "\"",
+                "aria-label=\"Mức phù hợp của " + HtmlUtils.htmlEscape(match.petName(), "UTF-8") + "\"");
+            var reasons = Pattern.compile("<ul class=\"pc-match-reasons\">(.*?)</ul>", Pattern.DOTALL).matcher(card);
+            assertThat(reasons.find()).isTrue();
+            assertThat(Pattern.compile("<li>(.*?)</li>", Pattern.DOTALL).matcher(reasons.group(1))
+                .results().map(m -> m.group(1)).toList())
+                .isNotEmpty().containsExactlyElementsOf(match.reasons().stream().map(reason -> HtmlUtils.htmlEscape(reason, "UTF-8")).toList());
+            if (match.petId().equals(unavailablePetId)) {
+                assertThat(card).contains("Không còn bán").doesNotContain("Xem thông tin thú cưng", "href=\"/products/");
+            } else {
+                assertThat(card).contains("href=\"/products/" + match.petId() + "\">Xem thông tin thú cưng</a>")
+                    .doesNotContain("Không còn bán");
+            }
+        }
+    }
+
     @ParameterizedTest @ValueSource(strings = {"GUEST", "CUSTOMER"})
     void sameSessionDropsHiddenSuggestionsWithoutRescoringAndNewQuizIncludesRestoredPet(String role) throws Exception {
         var response = mvc.perform(viewer(quiz(), role)).andExpect(redirectedUrl("/quiz/results")).andReturn();
@@ -84,6 +127,7 @@ class MatchingWebTest {
         var html = result.getResponse().getContentAsString();
         assertThat(html).doesNotContain(hidden.petName(), "href=\"/products/" + hidden.petId() + "\"");
         assertThat(html).contains("1. " + current.matches().get(0).petName(), "2. " + current.matches().get(1).petName());
+        assertResultCards(html, current.matches(), null);
         assertThat(session.getAttribute("latestQuiz")).isEqualTo(snapshot);
         if (!role.equals("GUEST")) assertThat(matching.detail(snapshot.id(), "customer@petcare.vn")).usingRecursiveComparison().isEqualTo(snapshot);
         visibility(hidden.petId(), "show");
@@ -134,10 +178,11 @@ class MatchingWebTest {
         var html = result.getResponse().getContentAsString();
         assertThat(html).contains(unavailable.petName(), "Không còn bán").doesNotContain("Tên hiện tại đã đổi", "href=\"/products/" + unavailable.petId() + "\"");
         for (var match : snapshot.matches().subList(1, 3)) assertThat(html).contains("href=\"/products/" + match.petId() + "\"");
+        assertResultCards(html, snapshot.matches(), unavailable.petId());
         assertThat(matching.detail(snapshot.id(), "customer@petcare.vn")).usingRecursiveComparison().isEqualTo(snapshot);
     }
 
-    @Test void guestCompletesQuizGetsTopThreeLinksAndFormulaWithoutDatabaseHistory() throws Exception {
+    @Test void guestCompletesQuizGetsTopThreeCardsWithoutFormulaOrDatabaseHistory() throws Exception {
         mvc.perform(get("/quiz")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Bước 3")));
         var response = mvc.perform(quiz()).andExpect(redirectedUrl("/quiz/results")).andReturn();
         var session = (MockHttpSession) response.getRequest().getSession();
@@ -146,28 +191,44 @@ class MatchingWebTest {
         assertThat(report.matches().getFirst().scorePercent()).isEqualTo(100);
         assertThat(history.count()).isZero();
         var html = mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        assertThat(html).contains("Vì sao được điểm này?", "Điểm = 100", "Ngân sách", "độ khớp", "100.00%");
+        assertResultCards(html, report.matches(), null);
+        assertThat(report.matches()).extracting(QuizReport.Entry::petName)
+            .containsExactly("Thú cưng 3", "Thú cưng 2", "Thú cưng 4");
+        assertThat(report.matches()).extracting(QuizReport.Entry::scorePercent).containsExactly(100.0, 95.0, 95.0);
+        assertThat(report.matches().getFirst().explanation()).contains("Điểm = 100", "Ngân sách", "độ khớp", "100.00%");
         for (var match : report.matches()) assertThat(html).contains("href=\"/products/" + match.petId() + "\"");
-        mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk());
+        var latest = mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertResultCards(latest, report.matches(), null);
         assertThat(history.count()).isZero();
     }
 
     @ParameterizedTest @ValueSource(strings = {"CUSTOMER", "STAFF", "ADMIN"})
     void authenticatedRolesSaveHistoryAndViewTheirOwnSnapshot(String role) throws Exception {
         String email = role.toLowerCase() + "@petcare.vn";
-        mvc.perform(quiz().with(user(email).roles(role)).param("strategy", "budget-first"))
-            .andExpect(redirectedUrl("/quiz/results"));
+        var response = mvc.perform(quiz().with(user(email).roles(role)).param("strategy", "budget-first"))
+            .andExpect(redirectedUrl("/quiz/results")).andReturn();
+        var session = (MockHttpSession) response.getRequest().getSession();
         var reports = matching.history(email);
         assertThat(reports).hasSize(1);
         var report = matching.detail(reports.getFirst().id(), email);
         assertThat(report.strategyLabel()).isEqualTo("Ưu tiên ngân sách");
+        assertThat(report).usingRecursiveComparison().isEqualTo(session.getAttribute("latestQuiz"));
+        assertThat(report.matches()).allSatisfy(match -> assertThat(match.explanation())
+            .contains("Điểm = 100", "Cộng điểm thành phần", "trọng số chuẩn hóa"));
+        var current = mvc.perform(get("/quiz/results").session(session).with(user(email).roles(role)))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertResultCards(current, report.matches(), null);
         var petId = report.matches().getFirst().petId();
         var edit = products.get(petId).toForm(); edit.setName("Tên đã sửa sau quiz"); edit.getProfile().setEnergyLevel(5);
         products.save(petId, edit);
         assertThat(matching.detail(report.id(), email).matches()).isEqualTo(report.matches());
         var html = mvc.perform(get("/quiz/history").with(user(email).roles(role))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(html).contains("/quiz/history/" + report.id());
-        mvc.perform(get("/quiz/history/" + report.id()).with(user(email).roles(role))).andExpect(status().isOk());
+        assertNoScoreExplanation(html);
+        var detail = mvc.perform(get("/quiz/history/" + report.id()).with(user(email).roles(role))).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertResultCards(detail, report.matches(), null);
         mvc.perform(get("/quiz/history/" + report.id()).with(user("another@petcare.vn").roles(role))).andExpect(status().isNotFound());
     }
 
@@ -188,13 +249,20 @@ class MatchingWebTest {
     }
 
     @Test void emptyResultsAndMissingSessionAreNavigable() throws Exception {
-        mvc.perform(get("/quiz/results")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Bạn chưa có kết quả")));
+        var missing = mvc.perform(get("/quiz/results")).andExpect(status().isOk())
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Bạn chưa có kết quả")))
+            .andReturn().getResponse().getContentAsString();
+        assertNoScoreExplanation(missing);
+        assertThat(missing).contains("href=\"/quiz\"", "Làm lại quiz").doesNotContain("pc-match-card");
         db(() -> { pets.findAll().forEach(Pet::hide); return null; });
         var response = mvc.perform(quiz()).andExpect(redirectedUrl("/quiz/results")).andReturn();
         var session = (MockHttpSession) response.getRequest().getSession();
-        mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk())
+        var empty = mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("Hiện không còn thú cưng phù hợp đang bán")))
-            .andExpect(content().string(org.hamcrest.Matchers.containsString("Làm lại quiz")));
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Làm lại quiz")))
+            .andReturn().getResponse().getContentAsString();
+        assertNoScoreExplanation(empty);
+        assertThat(empty).contains("href=\"/quiz\"").doesNotContain("pc-match-card");
     }
 
     @ParameterizedTest @ValueSource(strings = {"GUEST", "CUSTOMER", "STAFF", "ADMIN"})
@@ -260,7 +328,7 @@ class MatchingWebTest {
         assertThat(saved.getProfile().getVersion()).isEqualTo(current.getProfile().getVersion());
     }
 
-    @Test void resultCardAndExplanationUseTheSameRoundingAtHalfCent() throws Exception {
+    @Test void resultCardKeepsHalfCentRoundingAndExplanationRemainsInSnapshotOnly() throws Exception {
         var pet = pets.findAll().getFirst();
         var result = new MatchResult(pet, 2.675, java.util.List.of("Kiểm tra làm tròn"),
             java.util.List.of(new MatchComponent("Thời gian", 0.02675, 1, 2.675)));
@@ -270,6 +338,9 @@ class MatchingWebTest {
         var session = new MockHttpSession(); session.setAttribute("latestQuiz", report);
         String html = mvc.perform(get("/quiz/results").session(session)).andExpect(status().isOk())
             .andReturn().getResponse().getContentAsString();
-        assertThat(html).contains("<span>2.68</span>% phù hợp", "= 2.68%.", "2.68 điểm %.");
+        assertThat(html).contains("<span>2.68</span>% phù hợp");
+        assertThat(report.matches().getFirst().explanation()).contains("= 2.68%.", "2.68 điểm %.");
+        assertResultCards(html, report.matches(), null);
+        assertThat(session.getAttribute("latestQuiz")).isEqualTo(report);
     }
 }
