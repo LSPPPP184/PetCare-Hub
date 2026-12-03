@@ -3,7 +3,7 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 <main class="container pc-customer">
     <div th:replace="~{fragments/layout :: flash}"></div>
-    <p class="pc-eyebrow">Sổ hẹn chăm sóc</p><h1 th:text="${staff ? 'Lịch làm việc' : 'Lịch hẹn của tôi'}"></h1><p>Tất cả thời gian theo giờ Việt Nam.</p>
+    <p class="pc-eyebrow">Sổ hẹn chăm sóc</p><h1 th:text="${staff ? 'Lịch làm việc' : 'Lịch hẹn của tôi'}"></h1><p></p>
     <p class="pc-page-links" th:unless="${staff}"><a class="btn btn-primary" th:href="@{/appointments/services}">Đặt lịch mới</a></p>
     <form th:if="${staff}" th:action="@{/staff/appointments}" method="get" class="d-flex gap-2 align-items-end mb-3 pc-toolbar pc-panel pc-work-filter">
         <label>Ngày <input class="form-control" type="date" name="date" th:value="${date}" required></label><button class="btn btn-outline-primary">Xem lịch</button>

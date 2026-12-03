@@ -15,7 +15,7 @@
         </li></ul>
         <p class="fw-bold"><th:block th:text="${'Tạm tính: '}"></th:block><span class="money" th:text="${@money.format(cart.total)}"></span></p>
         <div th:replace="~{loyalty/fragments :: quote}"></div>
-        <p class="text-muted">Giá được chốt khi đặt hàng. Tồn kho được kiểm tra lại khi cửa hàng xác nhận đơn.</p>
+        <p class="text-muted"></p>
         </section><form class="pc-panel pc-checkout-form" th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
             <h2>Gửi đến người bạn nhỏ</h2><p class="text-muted">Nhập đầy đủ địa chỉ và số điện thoại để cửa hàng giao đúng nơi.</p>
             <label class="form-label" for="recipientPhone">Số điện thoại người nhận</label>

@@ -7,7 +7,7 @@
     <div th:replace="~{fragments/layout :: flash}"></div>
     <p class="pc-eyebrow">Những điều nhỏ, niềm vui lớn</p>
     <h1 th:text="${staff == true ? 'Quản lý sản phẩm' : 'Sản phẩm'}">Sản phẩm</h1>
-    <p class="pc-lead" th:if="${staff == true}">Theo dõi sản phẩm đang bán, hiển thị lại sản phẩm đã ẩn và quản lý thông tin sản phẩm.</p>
+    <p class="pc-lead" th:if="${staff == true}"></p>
     <p class="pc-lead" th:unless="${staff == true}">Tìm một người bạn, một món đồ yêu thích hay một dịch vụ chăm sóc thật phù hợp.</p>
     <a class="btn btn-outline-primary mb-4" th:if="${staff == true}" th:href="@{/staff/products/new}">Thêm sản phẩm</a>
     <nav th:if="${staff == true}" class="pc-visibility-tabs" aria-label="Trạng thái sản phẩm">
