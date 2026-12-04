@@ -3,7 +3,6 @@ package com.petcare.domain.purchase;
 import com.petcare.domain.Product;
 import org.hibernate.Hibernate;
 
-/** Sản phẩm ẩn không nhận lượt mua mới; luồng gọi bổ sung hướng dẫn phù hợp với ngữ cảnh. */
 public abstract class TypedPurchasePolicy<T extends Product> implements ProductPurchasePolicy {
     private final Class<T> type;
     protected TypedPurchasePolicy(Class<T> type) { this.type = type; }

@@ -46,8 +46,7 @@ public class User {
     @Column(length = 100)
     private String city;
 
-    /** Phiên bản riêng của hồ sơ, nullable để nâng cấp bảng cũ mà không đổi khóa nghiệp vụ. */
-    private Long profileRevision;
+        private Long profileRevision;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

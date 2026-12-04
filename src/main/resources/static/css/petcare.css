@@ -1,4 +1,3 @@
-/* Hướng A - Nhà của những người bạn. Phông hệ thống hỗ trợ tiếng Việt. */
 :root {
   --pc-primary: #285444;
   --pc-secondary: #A3472C;
@@ -66,7 +65,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-skip:focus { top: 12px; }
 .pc-skip-target { display: block; scroll-margin-top: 16px; }
 
-/* Menu details/summary thu gọn trên điện thoại, hoạt động không cần JavaScript. */
 .pc-header.bg-light { background: var(--pc-bg) !important; }
 .pc-header nav { min-height: 88px; }
 .pc-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--pc-ink); font-size: 1.375rem; text-decoration: none; }
@@ -113,7 +111,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-home-links nav { margin-block: 16px !important; }
 .pc-home-links nav:not(:has(a)) { display: none !important; }
 
-/* Các nút Bootstrap giữ nguyên class và hành vi hiện có. */
 .btn, .pc-filter button { min-height: 44px; padding: 10px 22px; border-radius: var(--pc-button-radius); font: 600 1rem/1.4 var(--pc-font); }
 .btn-primary, .pc-filter button {
   --bs-btn-bg: var(--pc-primary); --bs-btn-border-color: var(--pc-primary);
@@ -186,7 +183,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
 .pc-error .display-4 { color: var(--pc-secondary); font: 700 clamp(4rem, 12vw, 7rem)/1 var(--pc-heading); margin-bottom: 24px; }
 .pc-error .btn { margin-top: 16px; }
 
-/* Màu ngữ nghĩa thống nhất; class DTO gốc vẫn được giữ nguyên. */
 .badge { font: 600 .875rem/1.5 var(--pc-font); white-space: normal; text-align: start; border: 1px solid currentColor; border-radius: 999px; padding: 4px 10px; }
 .badge-order, .badge-appointment, .badge-vaccination, .badge-subscription { color: var(--status-ink, var(--pc-neutral)) !important; background: var(--status-bg, var(--pc-neutral-bg)) !important; }
 :is(.badge-order, .badge-appointment, .badge-vaccination, .badge-subscription)::before { content: var(--status-symbol, '×') ' '; }
@@ -273,7 +269,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 
-/* Không gian CUSTOMER: dùng chung token hướng A, giữ nguyên form và dữ liệu nghiệp vụ. */
 .pc-customer { padding-bottom: var(--pc-space-4); }
 .pc-customer > h1 { margin-bottom: 16px; }
 .pc-customer > .pc-eyebrow { margin-top: 12px; }
@@ -422,7 +417,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
   .pc-customer .pc-empty { padding: 24px 20px; }
 }
 
-/* CUSTOMER: một nút details cho cả danh sách phụ và điều hướng thu gọn. */
 .pc-header .pc-customer-nav { display: flex; align-items: center; gap: var(--pc-space-1); }
 .pc-customer-nav ul { list-style: none; margin: 0; padding: 0; }
 .pc-customer-nav li { min-width: 0; }
@@ -454,7 +448,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
   .pc-customer-nav > .pc-brand,
   .pc-customer-nav > form { white-space: nowrap; }
 }
-/* Khi nút ở gần mép phải, danh sách mở về phía trái của nút. */
 @media (min-width: 1280px) and (max-width: 1399.98px) {
   .pc-customer-menu > .pc-customer-secondary { left: auto; right: 0; }
 }
@@ -472,7 +465,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
   .pc-customer-nav:not(:has(.pc-customer-menu[open])) > .pc-account-link,
   .pc-customer-nav:not(:has(.pc-customer-menu[open])) > form { display: none; }
 }
-/* Fallback: giữ thứ tự nhìn và Tab trùng DOM khi chưa có reading-flow. */
 @supports not (reading-flow: grid-rows) {
   @media (max-width: 1279.98px) {
     .pc-customer-primary { grid-row: 2; }
@@ -483,7 +475,6 @@ small, .text-muted { color: var(--pc-muted) !important; }
   }
 }
 
-/* Không gian STAFF / ADMIN: số liệu và thao tác dùng cùng ngôn ngữ thị giác. */
 .pc-workspace { padding-bottom: var(--pc-space-5); }
 .pc-workspace > .pc-eyebrow { margin-top: 12px; }
 .pc-workspace :is(section, article, form, fieldset, .row > *) { min-width: 0; }
@@ -584,6 +575,5 @@ small, .text-muted { color: var(--pc-muted) !important; }
   .pc-member-filter .form-select.w-auto { width: 100% !important; }
 }
 
-/* Định dạng trình bày chung cho tiền, giữ nguyên màu và cỡ chữ hiện có. */
 .money { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .table td.money, .table th.money { text-align: right; }

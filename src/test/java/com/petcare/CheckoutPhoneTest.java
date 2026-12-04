@@ -12,7 +12,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.*;
 import static org.assertj.core.api.Assertions.*;
 
-/** Form và domain cùng kiểm tra quy tắc đăng ký, domain chốt bản sao đã chuẩn hóa. */
 class CheckoutPhoneTest {
     private static ValidatorFactory validation;
     @BeforeAll static void openValidation() { validation = Validation.buildDefaultValidatorFactory(); }

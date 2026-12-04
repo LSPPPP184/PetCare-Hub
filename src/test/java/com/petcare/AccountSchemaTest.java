@@ -13,7 +13,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 import static org.assertj.core.api.Assertions.*;
 
-/** Hibernate update trên bảng cũ và DDL dialect SQL Server, không giả vờ đã kết nối SQL Server thật. */
 @SpringBootTest(properties = {"spring.datasource.url=jdbc:h2:mem:account_schema;MODE=MSSQLServer;DB_CLOSE_DELAY=-1",
     "spring.jpa.hibernate.ddl-auto=update", "spring.sql.init.mode=always",
     "spring.sql.init.schema-locations=classpath:schema/users-before-account.sql"})

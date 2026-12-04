@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 
-/** Bổ sung mẫu vòng đời bằng khóa ổn định; không đặt lại trạng thái người dùng đã sửa. */
 @Component @Profile("demo") @RequiredArgsConstructor
 public class ProductLifecycleDemoSeeder {
     private final ProductRepository products;

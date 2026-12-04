@@ -35,8 +35,7 @@ class UnicodePersistenceTest {
         assertThat(restored.getNote()).isEqualTo("Đặt hàng");
     }
 
-    /** Kiểm tra DDL SQL Server bằng metadata, không cần kết nối SQL Server thật. */
-    @Test void sqlServerStringColumnsUseNationalizedTypesAndKeepLengths() {
+        @Test void sqlServerStringColumnsUseNationalizedTypesAndKeepLengths() {
         var nationalized = environment.getRequiredProperty("spring.jpa.properties.hibernate.use_nationalized_character_data", Boolean.class);
         assertThat(nationalized).isTrue();
         var registry = new StandardServiceRegistryBuilder()

@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Hồ sơ là nguồn dữ liệu duy nhất; điểm/hạng luôn đọc trực tiếp, không tạo tài khoản điểm khi xem. */
 @Service @RequiredArgsConstructor @Transactional(readOnly = true)
 public class AccountService {
     private final CommerceAccess access;

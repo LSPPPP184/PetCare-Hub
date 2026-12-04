@@ -11,7 +11,6 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.*;
 
-/** Bất biến cá thể ở domain, kể cả gọi trực tiếp hoặc đọc giỏ lịch sử sai số lượng. */
 class PetQuantityTest {
     private Product product(ProductType type, long id) {
         var form = new ProductForm();

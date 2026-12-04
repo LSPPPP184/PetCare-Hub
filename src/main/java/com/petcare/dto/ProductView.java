@@ -8,8 +8,7 @@ public record ProductView(Long id,String name,String description,String imageUrl
         return imageUrl != null && !imageUrl.isEmpty() && ProductForm.isAllowedImageUrl(imageUrl);
     }
     public static ProductView summary(Product p) { return create(p, java.util.Map.of()); }
-    /** Chỉ bản sao dành cho giao diện được định dạng; chi tiết thô của domain giữ nguyên. */
-    public static ProductView from(Product p) {
+        public static ProductView from(Product p) {
         var details = new java.util.LinkedHashMap<>(p.getDetails());
         details.computeIfPresent("Phụ phí kích thước", (label, value) -> MoneyFormatter.format(new BigDecimal(value)));
         return create(p, details);

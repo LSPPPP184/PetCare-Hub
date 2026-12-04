@@ -1,6 +1,5 @@
 package com.petcare.domain;
 
-/** Bộ lọc danh mục quản lý; giá trị lạ luôn trở về danh sách đang bán. */
 public enum ProductVisibility {
     ACTIVE(true, "Đang bán"), HIDDEN(false, "Đã ẩn"), ALL(null, "Tất cả");
 

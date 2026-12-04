@@ -19,7 +19,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Kiểm tra projection và số truy vấn thật, không để N+1 bị che bởi persistence context. */
 @DataJpaTest(properties = {
     "spring.datasource.url=jdbc:h2:mem:order_summary_test;MODE=MSSQLServer;DB_CLOSE_DELAY=-1",
     "spring.jpa.properties.hibernate.generate_statistics=true",

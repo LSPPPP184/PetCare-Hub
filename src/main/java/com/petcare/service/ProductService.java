@@ -64,8 +64,7 @@ import java.util.*;
     public List<AppointmentServiceView> bookableServices() {
         return appointmentServices.findBookable().stream().map(AppointmentServiceView::from).toList();
     }
-    /** Khóa theo thứ tự ID, dùng chung với xóa để không tạo tham chiếu tới sản phẩm vừa bị xóa. */
-    private void lockServices(Collection<Long> ids) {
+        private void lockServices(Collection<Long> ids) {
         ids.stream().distinct().sorted(Comparator.nullsFirst(Comparator.naturalOrder())).forEach(id -> {
             if (id == null || id <= 0) throw new com.petcare.domain.appointment.AppointmentException("Dịch vụ áp dụng không hợp lệ.");
             try { locks.lock(Product.class, id); }
@@ -85,13 +84,7 @@ import java.util.*;
             .map(com.petcare.domain.appointment.AppointmentServices::require).toList();
         product.configureCoveredServices(selected);
     }
-    /**
-     * Ẩn/hiện không sửa tồn kho, trạng thái thú cưng, đơn hoặc quyền lợi đã cấp.
-     * Đọc trạng thái dưới khóa chung với checkout/đặt lịch/xóa trước khi kiểm tra version.
-     * Cùng trạng thái là thao tác lặp thành công dù version cũ, không ghi và không tăng version.
-     * Chỉ khi cần đổi trạng thái, @Version mới từ chối form cũ. Sửa và xóa giữ quy tắc riêng.
-     */
-    public String hide(Long id, long version) { return changeVisibility(id, version, false); }
+        public String hide(Long id, long version) { return changeVisibility(id, version, false); }
     public String show(Long id, long version) { return changeVisibility(id, version, true); }
     private String changeVisibility(Long id, long version, boolean active) {
         requireStaff();
@@ -102,8 +95,7 @@ import java.util.*;
         repository.flush();
         return (active ? "Đã hiển thị lại sản phẩm " : "Đã ẩn sản phẩm ") + product.getName() + ".";
     }
-    /** Kiểm tra và xóa trong một giao dịch; FK là hàng rào cuối cho các bên ghi ngoài ứng dụng. */
-    public void delete(Long id, long version) {
+        public void delete(Long id, long version) {
         var actor = requireAdmin();
         var product = lockedProduct(id);
         checkVersion(product, version);

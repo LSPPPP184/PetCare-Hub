@@ -4,7 +4,6 @@ import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
 import java.lang.annotation.*;
 
-/** Áp dụng cùng quy tắc số điện thoại; checkout bắt buộc, đăng ký cho phép để trống. */
 @Documented
 @Constraint(validatedBy = PhoneValidator.class)
 @Target({ElementType.FIELD, ElementType.PARAMETER})

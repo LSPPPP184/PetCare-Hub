@@ -5,7 +5,6 @@ import com.petcare.dto.AccountForm;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
-/** Áp dụng giới hạn sau khi cắt khoảng trắng; địa chỉ có thể trống hoàn toàn. */
 public class AccountProfileValidator implements ConstraintValidator<ValidAccountProfile, AccountForm> {
     @Override public boolean isValid(AccountForm form, ConstraintValidatorContext context) {
         if (form == null) return true;

@@ -9,13 +9,6 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
-/**
- * Một nơi kiểm tra mọi tham chiếu đến sản phẩm trước khi xóa dưới khóa sản phẩm.
- * PetProfile, bảng kế thừa và các dòng dịch vụ do gói sở hữu được JPA xóa cùng chủ sở hữu;
- * các tham chiếu từ bên ngoài (kể cả petId trong bản chụp quiz không có FK) phải được giữ.
- * Hiện không có bảng giao dịch kho: lịch sử thay đổi kho nằm ở Order/OrderItem.
- * OwnedPet là hồ sơ độc lập, không lưu mã Pet sản phẩm. Xem docs/product-lifecycle.md.
- */
 @Service
 @Transactional(propagation = Propagation.MANDATORY)
 public class ProductDeletionPolicy {

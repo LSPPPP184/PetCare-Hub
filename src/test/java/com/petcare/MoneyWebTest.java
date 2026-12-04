@@ -27,7 +27,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/** Kiểm tra HTML thật qua MVC và giữ nguyên giá trị tiền lưu, kể cả phần lẻ. */
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:money_web;MODE=MSSQLServer;DB_CLOSE_DELAY=-1")
 @AutoConfigureMockMvc @ActiveProfiles("test") @Transactional @Import(MoneyWebTest.Time.class)
 class MoneyWebTest {
@@ -75,8 +74,7 @@ class MoneyWebTest {
         return mvc.perform(request);
     }
 
-    /** Chọn đúng phần tử bằng thuộc tính ổn định, không tìm số tiền trên toàn HTML. */
-    private String elementContent(String html, String tag, String attribute, String value) {
+        private String elementContent(String html, String tag, String attribute, String value) {
         var matcher = java.util.regex.Pattern.compile("(?s)<" + tag + "\\b(?=[^>]*\\s"
             + attribute + "=\"" + java.util.regex.Pattern.quote(value) + "\")[^>]*>(.*?)</" + tag + ">")
             .matcher(html);

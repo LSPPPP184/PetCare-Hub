@@ -155,8 +155,7 @@ public class AppointmentService {
         appointment.finish();
         events.publishEvent(new com.petcare.event.AppointmentCompletedEvent(appointment.getId()));
     }
-    /** Nhân viên có thể hủy lịch BOOKED để xử lý sự cố; mốc hai tiếng chỉ áp dụng cho khách. */
-    @Transactional public void cancelByStaff(Long id) {
+        @Transactional public void cancelByStaff(Long id) {
         var a = assignedAndLocked(id); a.cancel(); subscriptions.restoreUse(a);
     }
 }

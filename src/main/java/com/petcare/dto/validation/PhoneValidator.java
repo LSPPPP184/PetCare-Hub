@@ -4,7 +4,6 @@ import com.petcare.domain.PhoneNumber;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
-/** Kiểm tra qua domain nhưng giữ nguyên giá trị form để người dùng sửa khi có lỗi. */
 public class PhoneValidator implements ConstraintValidator<ValidPhone, String> {
     private boolean required;
 

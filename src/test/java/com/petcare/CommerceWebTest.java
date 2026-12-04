@@ -23,7 +23,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/** Kiểm thử MVC qua transaction thật, tắt OSIV để view không dựa vào entity còn mở. */
 @SpringBootTest(properties = {"spring.datasource.url=jdbc:h2:mem:commerce_web;MODE=MSSQLServer;DB_CLOSE_DELAY=-1",
     "spring.jpa.open-in-view=false"})
 @AutoConfigureMockMvc @ActiveProfiles("test")

@@ -39,7 +39,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/** Hồi quy bốn mục review GĐ7: cấu hình, truy vấn đọc, phân quyền và cạnh tranh sự kiện. */
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:loyalty_review;MODE=MSSQLServer;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000")
 @ActiveProfiles("test") @AutoConfigureMockMvc @Import(LoyaltyReviewIntegrationTest.TestConfig.class)
 class LoyaltyReviewIntegrationTest {

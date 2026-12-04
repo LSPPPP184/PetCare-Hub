@@ -29,12 +29,7 @@ public final class MutableClock extends Clock {
 
     public void advanceTo(LocalDate date) { advanceAndRun(date, () -> {}); }
 
-    /**
-     * Chỉ công bố ngày mới sau khi tác vụ (gồm commit DB) thành công. Nếu lỗi, bỏ ngày tạm
-     * và giữ nguyên thời điểm cũ. Luồng khác không thấy ngày chưa commit, cũng không bị
-     * chặn đọc Clock khi đang giữ khóa DB. Các lần giả lập dùng chung một khóa điều phối.
-     */
-    public void advanceAndRun(LocalDate date, Runnable task) {
+        public void advanceAndRun(LocalDate date, Runnable task) {
         synchronized (state) {
             var next = nextInstant(date);
             state.pending.set(next);

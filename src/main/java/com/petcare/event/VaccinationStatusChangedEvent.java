@@ -23,6 +23,5 @@ public class VaccinationStatusChangedEvent extends ApplicationEvent {
         this.scheduledDate = record.getScheduledDate();
         this.vaccineName = record.getVaccineName();
     }
-    /** ID đã được JPA cấp khi Spring Data phát sự kiện, kể cả hồ sơ mới. */
-    public Long getRecordId() { return ((VaccinationRecord) getSource()).getId(); }
+        public Long getRecordId() { return ((VaccinationRecord) getSource()).getId(); }
 }

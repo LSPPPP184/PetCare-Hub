@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Objects;
 
-/** Bổ sung hồ sơ sau các runner demo; khóa email ổn định, không tạo tài khoản hay ghi đè hồ sơ đã sửa. */
 @Component @Profile("demo") @RequiredArgsConstructor
 public class AccountDemoSeeder {
     private final UserRepository users;

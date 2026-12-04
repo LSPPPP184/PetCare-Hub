@@ -13,7 +13,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 import static org.assertj.core.api.Assertions.*;
 
-/** Seed sau runner, nhận diện bằng email ổn định và không ghi lại hồ sơ đã sửa/xóa. */
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:account_demo;MODE=MSSQLServer;DB_CLOSE_DELAY=-1")
 @ActiveProfiles({"test", "demo"}) @Transactional
 class AccountDemoTest {

@@ -14,10 +14,8 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Quét template và kiểm chứng chính bộ quét bằng mẫu vi phạm, không cần thư viện HTML. */
 class MoneyTemplateTest {
-    /** Ngoại lệ duy nhất: QUIZ_SCORE_PERCENT, điểm phù hợp match.scorePercent làm tròn hai chữ số. */
-    private static final String QUIZ_SCORE_PERCENT = "${#numbers.formatDecimal(T(java.math.BigDecimal).valueOf(match.scorePercent)"
+        private static final String QUIZ_SCORE_PERCENT = "${#numbers.formatDecimal(T(java.math.BigDecimal).valueOf(match.scorePercent)"
         + ".setScale(2, T(java.math.RoundingMode).HALF_UP), 1, 2)}";
     private static final Pattern DISPLAY_ATTRIBUTE = Pattern.compile("(?s)\\bth:(?:text|utext)\\s*=\\s*([\"'])(.*?)\\1");
     private static final Pattern INLINE_EXPRESSION = Pattern.compile("(?s)\\[\\[(.*?)]]|\\[\\((.*?)\\)]");

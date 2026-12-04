@@ -10,14 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Lịch theo loài dùng registry dữ liệu: dữ liệu mẫu, không phải tư vấn thú y.
- * Chó/mèo có các mốc 6, 8, 12 tuần; nhắc hằng năm tính từ mốc 12 tuần.
- * Giả định khi đăng ký muộn: bỏ các mũi cơ bản đã qua, chỉ giữ mũi nhắc hằng năm
- * gần nhất đã đến hạn (nếu có, chưa biết đã tiêm) và N mũi nhắc tương lai theo cấu hình.
- * Mũi đã qua ngày hẹn là quá hạn; đúng ngày hẹn vẫn sắp đến hạn. Không suy diễn đã tiêm.
- * Thú cưng mới sinh vẫn có đủ 6, 8, 12 tuần và N mũi nhắc như trước.
- */
 public final class VaccinationScheduleTemplate {
     private static final Map<Species, String> VACCINES = Map.of(
         Species.DOG, "Vaccine tổng hợp cho chó (mẫu)", Species.CAT, "Vaccine tổng hợp cho mèo (mẫu)");

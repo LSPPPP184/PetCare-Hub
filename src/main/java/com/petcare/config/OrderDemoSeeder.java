@@ -44,8 +44,7 @@ public class OrderDemoSeeder {
         }
     }
 
-    /** Mô phỏng hai đơn lịch sử trước khi có cột số điện thoại, chỉ trong seed demo lần đầu. */
-    private void restoreLegacyPhone(Order order) {
+        private void restoreLegacyPhone(Order order) {
         entityManager.createNativeQuery("update orders set recipient_phone = null where seed_key = :key")
             .setParameter("key", order.getSeedKey()).executeUpdate();
         entityManager.refresh(order);

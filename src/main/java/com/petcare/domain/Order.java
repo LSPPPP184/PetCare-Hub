@@ -32,15 +32,13 @@ public class Order {
     @Column(nullable = false, precision = 19, scale = 2) private BigDecimal finalAmount;
     @Column(nullable = false, updatable = false) private LocalDateTime createdAt;
     @Column(nullable = false, length = 1000) private String shippingAddress;
-    /** Bản sao khi đặt hàng, cho phép null để đọc được đơn cũ trước khi thêm trường. */
-    @org.hibernate.annotations.Nationalized
+        @org.hibernate.annotations.Nationalized
     @Column(name = "recipient_phone", length = PhoneNumber.MAX_LENGTH, updatable = false)
     private String recipientPhone;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20)
     private OrderStatus stateName = OrderStatus.PENDING;
 
-    /** Lấy số lượng đã chuẩn hóa từ giỏ; OrderItem kiểm tra lại bất biến Pet bằng 1. */
-    public static Order fromCart(Cart cart, String shippingAddress, String recipientPhone) {
+        public static Order fromCart(Cart cart, String shippingAddress, String recipientPhone) {
         var normalizedPhone = PhoneNumber.requireRecipient(recipientPhone);
         if (cart.getItems().isEmpty()) throw new PurchaseException("Giỏ hàng đang trống.");
         if (cart.getItems().stream().filter(i -> i.getProduct().subscriptionPackage().isPresent()).count() > 1)

@@ -34,10 +34,8 @@ public class LoyaltyAccount {
     }
 
     public MembershipTier currentTier(LoyaltyProperties properties) { return properties.tierFor(totalPoints); }
-    /** Đồng bộ cột hạng trong giao dịch đã khóa đúng tài khoản cần cập nhật. */
-    public void synchronizeTier(LoyaltyProperties properties) { tier = currentTier(properties); }
-    /** Điều chỉnh âm chỉ trừ số dư; điểm tích lũy và hạng không bị giảm. */
-    public void adjust(long points, LoyaltyProperties properties) {
+        public void synchronizeTier(LoyaltyProperties properties) { tier = currentTier(properties); }
+        public void adjust(long points, LoyaltyProperties properties) {
         if (points >= 0) { credit(points, properties); return; }
         if (points < -currentPoints) throw new LoyaltyException("Điểm hiện có không đủ để điều chỉnh.");
         currentPoints += points;
