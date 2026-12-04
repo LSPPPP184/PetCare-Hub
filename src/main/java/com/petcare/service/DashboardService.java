@@ -37,10 +37,7 @@ public class DashboardService {
         this.clock = clock; this.healthClock = healthClock;
     }
 
-    /** Nhân viên xử lý toàn cửa hàng; chỉ trả số liệu công việc, không truy vấn doanh thu/thành viên.
-     * Đơn chờ xử lý là PENDING; mũi tiêm đếm theo bản ghi chưa hoàn tất và ngày sức khỏe.
-     */
-    public record WorkOverview(long pendingOrders, long appointmentsToday, long dueSoon, long overdue) {}
+        public record WorkOverview(long pendingOrders, long appointmentsToday, long dueSoon, long overdue) {}
     public WorkOverview workOverview() {
         var today = LocalDate.now(clock);
         var healthDate = LocalDate.now(healthClock);

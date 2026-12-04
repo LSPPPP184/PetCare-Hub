@@ -16,7 +16,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
 import static org.assertj.core.api.Assertions.*;
 
-/** Đếm SQL thật sau khi xóa persistence context; số truy vấn không tăng theo số khách. */
 @DataJpaTest(properties = {"spring.datasource.url=jdbc:h2:mem:customer_directory;MODE=MSSQLServer;DB_CLOSE_DELAY=-1",
     "spring.jpa.properties.hibernate.generate_statistics=true", "logging.level.org.hibernate.engine.internal.StatisticalLoggingSessionEventListener=OFF"}, showSql = false)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)

@@ -19,21 +19,18 @@ public class CommerceAccess {
         return users.findByEmail(auth.getName().strip().toLowerCase(Locale.ROOT)).orElseThrow(this::denied);
     }
     private AccessDeniedException denied() { return new AccessDeniedException("Bạn không có quyền thực hiện thao tác này."); }
-    /** Hồ sơ của mọi vai trò đều lấy từ phiên đăng nhập, không nhận ID từ request. */
-    public User currentUser() { return actor(); }
+        public User currentUser() { return actor(); }
     public User customer(Long customerId) {
         var actor = actor();
         if (actor.getRole() != Role.CUSTOMER || !actor.getId().equals(customerId)) throw denied();
         return actor;
     }
-    /** Lấy khách hiện tại từ phiên đăng nhập, không nhận ID khách từ form. */
-    public User currentCustomer() {
+        public User currentCustomer() {
         var actor = actor();
         if (actor.getRole() != Role.CUSTOMER) throw denied();
         return actor;
     }
-    /** Trang sản phẩm công khai chỉ tra giỏ riêng khi phiên hiện tại thuộc khách hàng đã lưu. */
-    public Optional<Long> currentCustomerIdIfPresent() {
+        public Optional<Long> currentCustomerIdIfPresent() {
         var auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || !auth.isAuthenticated()) return Optional.empty();
         return users.findByEmail(auth.getName().strip().toLowerCase(Locale.ROOT))

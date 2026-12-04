@@ -28,7 +28,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/** Kiểm thử HTML thật và dữ liệu đọc lại, không sửa kỳ vọng phân quyền của các tính năng cũ. */
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:account_web;MODE=MSSQLServer;DB_CLOSE_DELAY=-1")
 @AutoConfigureMockMvc @ActiveProfiles("test") @Transactional
 class AccountWebTest {

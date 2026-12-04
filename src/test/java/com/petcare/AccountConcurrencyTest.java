@@ -18,7 +18,6 @@ import org.springframework.transaction.support.TransactionTemplate;
 import java.util.concurrent.*;
 import static org.assertj.core.api.Assertions.*;
 
-/** Hai giao dịch độc lập dùng cùng phiên bản: chỉ một ghi thành công, không ghi đè trường khác. */
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:account_concurrency;MODE=MSSQLServer;DB_CLOSE_DELAY=-1")
 @ActiveProfiles("test")
 class AccountConcurrencyTest {

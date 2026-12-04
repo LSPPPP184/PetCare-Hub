@@ -3,11 +3,6 @@ package com.petcare.domain.purchase;
 import com.petcare.domain.*;
 import java.util.function.IntSupplier;
 
-/**
- * Thú cưng là cá thể duy nhất. Khi thêm/đọc giỏ, bỏ qua hoàn toàn số lượng được gửi,
- * kể cả thiếu hoặc sai định dạng; luôn dùng 1. Không cộng dồn hoặc sửa số lượng.
- * Dòng đơn mới vẫn phải được kiểm tra nghiêm ngặt, không tự sửa bản chụp đơn cũ.
- */
 public final class PetPurchasePolicy extends TypedPurchasePolicy<Pet> {
     public PetPurchasePolicy() { super(Pet.class); }
     @Override public boolean isIndividual() { return true; }

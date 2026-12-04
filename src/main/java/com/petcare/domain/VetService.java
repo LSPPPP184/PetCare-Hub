@@ -3,7 +3,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import java.math.BigDecimal;
 import com.petcare.dto.ProductForm;
-/** Giá niêm yết; riêng chăm sóc ngoại hình cộng phụ phí kích thước đã nhập. Không cộng phụ phí thú cưng ở GĐ2. */
 @Entity @Table(name="vetservice_products") @Getter public class VetService extends ServiceItem  {
     private String doctorName;
     @Override public BigDecimal calculatePrice() {

@@ -52,8 +52,7 @@ public class SubscriptionService {
         if (firstGranted != null) grants.saveAndFlush(new SubscriptionGrant(order, firstGranted));
     }
 
-    /** Gói đã cấp giữ quyền lợi dù sản phẩm gói bị ẩn; dịch vụ phải còn bán ở bước đặt lịch. */
-    @Transactional(propagation = Propagation.MANDATORY)
+        @Transactional(propagation = Propagation.MANDATORY)
     public Optional<Subscription> useOnce(User customer, ServiceItem service, LocalDate appointmentDate) {
         locks.lock(User.class, customer.getId());
         var today = LocalDate.now(clock);
@@ -69,16 +68,14 @@ public class SubscriptionService {
     private boolean appliesTo(Subscription s, Long serviceId, LocalDate appointmentDate, LocalDate today) {
         return s.getOwnedPet() == null && s.isUsableOn(today) && s.isUsableOn(appointmentDate) && s.covers(serviceId);
     }
-    /** Cùng điều kiện/thứ tự với useOnce: hạn sớm nhất rồi ID; không khóa, đổi trạng thái hay trừ lượt. */
-    @Transactional(readOnly = true)
+        @Transactional(readOnly = true)
     public Optional<com.petcare.dto.SubscriptionPreview> preview(Long serviceId, LocalDate appointmentDate) {
         var today = LocalDate.now(clock);
         return subscriptions.findByCustomerIdOrderByEndDateAscIdAsc(access.currentCustomer().getId()).stream()
             .filter(s -> appliesTo(s, serviceId, appointmentDate, today)).findFirst()
             .map(s -> new com.petcare.dto.SubscriptionPreview(s.getId(), s.getRemainingUses()));
     }
-    /** Lịch đã hủy chỉ hoàn một lần nhờ cờ lưu trên lịch và khóa lịch của AppointmentService. */
-    @Transactional(propagation = Propagation.MANDATORY)
+        @Transactional(propagation = Propagation.MANDATORY)
     public void restoreUse(Appointment appointment) {
         if (appointment.getSubscription() == null || appointment.isSubscriptionUseRefunded()) return;
         if (appointment.getStateName() != com.petcare.domain.appointment.AppointmentStatus.CANCELLED)
@@ -98,15 +95,13 @@ public class SubscriptionService {
         if (s.isRenewalPending()) throw new PurchaseException("Vui lòng xử lý đơn gia hạn đang chờ trước khi hủy gói.");
         s.cancel();
     }
-    /** Cùng thứ tự khóa đơn -> khách -> gói với hoàn tất đơn; hủy đơn mở lại quyền yêu cầu gia hạn. */
-    @Transactional(propagation = Propagation.MANDATORY)
+        @Transactional(propagation = Propagation.MANDATORY)
     public void releaseRenewal(Order order) {
         if (order.getRenewalSubscription() == null) return;
         locks.lock(User.class, order.getCustomer().getId());
         locks.lock(Subscription.class, order.getRenewalSubscription().getId()).releaseRenewal();
     }
-    /** Gia hạn chốt số từ hồ sơ; quyền lợi chỉ cộng khi nhân viên hoàn tất đơn mô phỏng riêng. */
-    public Long renew(Long id) {
+        public Long renew(Long id) {
         var s = ownedLocked(id);
         if (PhoneNumber.validationError(s.getCustomer().getPhone(), true) != null)
             throw new PurchaseException("Hồ sơ cần có số điện thoại hợp lệ để gia hạn gói chăm sóc.");
@@ -136,8 +131,7 @@ public class SubscriptionService {
             .map(s -> SubscriptionView.from(s, today)).toList();
         return new org.springframework.data.domain.PageImpl<>(rows, pageable, ids.getTotalElements());
     }
-    /** Mỗi gói một giao dịch ngắn; đọc lại dưới khóa để không ghi đè gia hạn hoặc hoàn lượt. */
-    public void expireIfDue(Long id, LocalDate today) {
+        public void expireIfDue(Long id, LocalDate today) {
         var s = locks.lock(Subscription.class, id);
         if (s.getStateName() == SubscriptionStatus.ACTIVE && s.isDue(today)) s.expire(today);
     }

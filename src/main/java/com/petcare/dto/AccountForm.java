@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-/** Form chỉ chứa trường hồ sơ được sửa; giữ nguyên dữ liệu nhập để hiển thị lỗi cạnh ô. */
 @Getter @Setter @ValidAccountProfile
 public class AccountForm {
     private String fullName;

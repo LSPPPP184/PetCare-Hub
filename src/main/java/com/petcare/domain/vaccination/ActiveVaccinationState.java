@@ -3,7 +3,6 @@ package com.petcare.domain.vaccination;
 import com.petcare.domain.VaccinationRecord;
 import java.time.LocalDate;
 
-/** Các State còn hiệu lực dùng chung quyền hoàn tất và đổi lịch, tránh lặp quy tắc. */
 public abstract class ActiveVaccinationState extends AbstractVaccinationState {
     public VaccinationStatus complete(VaccinationRecord record, LocalDate date) {
         validateDate(record, date);

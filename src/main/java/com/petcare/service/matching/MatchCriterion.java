@@ -4,7 +4,6 @@ import com.petcare.domain.PetProfile;
 import com.petcare.dto.QuizAnswers;
 import java.util.function.ToDoubleBiFunction;
 
-/** Mỗi tiêu chí tự tính độ khớp; không phân nhánh theo loại thú cưng. */
 public enum MatchCriterion {
     SIZE("Kích thước", (a, p) -> capacity(a.getHomeSize().getCapacity(), p.getSizeLevel())),
     SPACE("Không gian", (a, p) -> capacity(a.getHomeSize().getCapacity(), p.getSpaceNeed())),

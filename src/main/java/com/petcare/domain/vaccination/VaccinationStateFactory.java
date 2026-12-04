@@ -3,7 +3,6 @@ package com.petcare.domain.vaccination;
 import java.util.Map;
 import java.util.Objects;
 
-/** Factory dựng State từ tên lưu trong DB, dùng registry thay cho phân nhánh theo loại. */
 public final class VaccinationStateFactory {
     public static final int DEFAULT_DUE_SOON_DAYS = 7;
     private final Map<VaccinationStatus, VaccinationState> states;

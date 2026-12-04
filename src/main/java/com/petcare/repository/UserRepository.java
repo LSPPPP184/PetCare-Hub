@@ -11,8 +11,7 @@ public interface UserRepository extends JpaRepository<User,Long> {
  boolean existsByEmail(String email);
  java.util.List<User> findByRoleOrderByIdAsc(com.petcare.domain.Role role);
 
- /** Chỉ ghi trường hồ sơ; so sánh phiên bản và ghi diễn ra trong cùng một lệnh SQL nguyên tử. */
- @Modifying(clearAutomatically = true, flushAutomatically = true)
+  @Modifying(clearAutomatically = true, flushAutomatically = true)
  @Query("""
      update User u set u.fullName = :fullName, u.phone = :phone,
          u.street = :street, u.ward = :ward, u.district = :district, u.city = :city,
@@ -24,8 +23,7 @@ public interface UserRepository extends JpaRepository<User,Long> {
  interface CustomerSummary {
      Long getId(); String getFullName(); String getEmail(); String getPhone(); Long getTotalPoints();
  }
- /** Projection và count riêng: không tải entity, không khóa ghi và không sinh N+1. */
- @Query(value = """
+  @Query(value = """
      select u.id as id, u.fullName as fullName, u.email as email, u.phone as phone,
             coalesce(a.totalPoints, 0) as totalPoints
      from User u left join LoyaltyAccount a on a.customer = u

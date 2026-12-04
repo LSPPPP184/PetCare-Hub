@@ -24,8 +24,7 @@ public class Cart {
     }
     public List<CartItem> getItems() { return Collections.unmodifiableList(items); }
 
-    /** Chính sách Pet bỏ qua số lượng yêu cầu và từ chối thêm trùng cùng cá thể. */
-    public void add(Product product, int requestedQuantity) {
+        public void add(Product product, int requestedQuantity) {
         var policy = PurchasePolicies.forProduct(product);
         int quantity = policy.cartQuantity(() -> requestedQuantity);
         if (quantity <= 0) throw new PurchaseException("Số lượng phải lớn hơn 0.");

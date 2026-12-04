@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Locale;
 
-/** Danh bạ chỉ đọc: giới hạn tham số, tìm bằng truy vấn phân trang và không khóa khách hàng. */
 @Service @RequiredArgsConstructor @Transactional(readOnly = true)
 public class CustomerDirectoryService {
     private final CommerceAccess access;

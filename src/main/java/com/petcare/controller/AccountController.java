@@ -11,7 +11,6 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-/** Trang hồ sơ chỉ bind DTO được phép, tuyệt đối không nhận ID tài khoản cần sửa. */
 @Controller @RequiredArgsConstructor
 public class AccountController {
     private final AccountService accounts;

@@ -11,13 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/**
- * Điểm định dạng tiền duy nhất cho Java và Thymeleaf ({@code @money.format(amount)}).
- * Giả định: null hiển thị là 0 VNĐ; phần lẻ làm tròn HALF_UP đến đồng chỉ khi hiển thị,
- * không thay đổi BigDecimal đầu vào hay kết quả tính nghiệp vụ. Ký hiệu được đặt tường minh,
- * không phụ thuộc locale hoặc múi giờ máy chạy. Mỗi lần gọi tạo DecimalFormat riêng để
- * an toàn khi nhiều yêu cầu web chạy đồng thời.
- */
 @Component("money")
 public class MoneyFormatter {
     private static final Pattern TEXT_AMOUNT = Pattern.compile(
@@ -34,13 +27,7 @@ public class MoneyFormatter {
         return formatter.format(amount == null ? BigDecimal.ZERO : amount) + " VNĐ";
     }
 
-    /**
-     * Tách tiền đã có đơn vị VNĐ khỏi thông báo để view chỉ áp dụng .money cho số tiền.
-     * Không sửa, làm tròn hay sinh HTML từ chuỗi đầu vào, kể cả văn bản do người dùng nhập.
-     * View phải xuất từng phần bằng th:text để giữ escape HTML. Khoảng trắng thường được
-     * giữ nguyên như format(); CSS nowrap chịu trách nhiệm không ngắt số và đơn vị.
-     */
-    public static List<TextPart> parts(String text) {
+        public static List<TextPart> parts(String text) {
         if (text == null || text.isEmpty()) return List.of();
         var parts = new ArrayList<TextPart>();
         var matcher = TEXT_AMOUNT.matcher(text);
@@ -54,6 +41,5 @@ public class MoneyFormatter {
         return List.copyOf(parts);
     }
 
-    /** Mảnh văn bản thuần để template render an toàn, không phải đoạn HTML. */
-    public record TextPart(String text, boolean money) {}
+        public record TextPart(String text, boolean money) {}
 }

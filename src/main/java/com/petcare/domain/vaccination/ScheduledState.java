@@ -4,7 +4,6 @@ import com.petcare.domain.VaccinationRecord;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/** State còn xa hạn; cho phép đi thẳng tới quá hạn khi bộ lập lịch bỏ lỡ nhiều ngày. */
 public final class ScheduledState extends ActiveVaccinationState {
     private final int dueSoonDays;
     public ScheduledState(int dueSoonDays) {

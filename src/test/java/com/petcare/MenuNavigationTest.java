@@ -23,7 +23,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/** Kiểm tra menu render thật: đánh dấu đúng khu vực và giữ nguyên quyền truy cập. */
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:menu_navigation;MODE=MSSQLServer;DB_CLOSE_DELAY=-1")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

@@ -7,7 +7,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-/** Khu khách hàng chỉ đọc, dùng nguyên quyền STAFF/ADMIN của /staff/**. */
 @Controller @RequiredArgsConstructor
 @RequestMapping("/staff/customers")
 public class StaffCustomerController {

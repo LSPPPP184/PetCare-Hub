@@ -13,7 +13,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 import static org.assertj.core.api.Assertions.*;
 
-/** Khởi tạo bảng cũ bằng SQL trước Hibernate, kiểm tra update thêm cột mà không phá đơn cũ. */
 @SpringBootTest(properties = {
     "spring.datasource.url=jdbc:h2:mem:order_phone_schema;MODE=MSSQLServer;DB_CLOSE_DELAY=-1",
     "spring.jpa.hibernate.ddl-auto=update",

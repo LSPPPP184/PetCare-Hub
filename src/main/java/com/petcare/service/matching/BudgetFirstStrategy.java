@@ -3,7 +3,6 @@ package com.petcare.service.matching;
 import com.petcare.config.MatchingProperties;
 import org.springframework.stereotype.Component;
 
-/** Strategy ưu tiên chi phí: tăng trọng số ngân sách, giữ nguyên lọc cứng và cách chuẩn hóa. */
 @Component
 public class BudgetFirstStrategy extends AbstractScoreStrategy {
     public BudgetFirstStrategy(MatchingProperties properties) { super(properties); }

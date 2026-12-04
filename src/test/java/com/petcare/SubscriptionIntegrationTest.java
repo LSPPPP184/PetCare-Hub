@@ -291,8 +291,7 @@ class SubscriptionIntegrationTest {
         assertThatThrownBy(() -> as(email, () -> orderService.placeOrderFromCart(customerId, "Địa chỉ", "0901234567")))
             .isInstanceOf(com.petcare.domain.purchase.PurchaseException.class).hasMessageContaining("một loại");
     }
-    /** Mô phỏng các hàng đã có trước GĐ8 bằng SQL: không đi vòng quy tắc của API tạo đơn mới. */
-    Long legacyOrder(int firstQuantity, int secondQuantity) {
+        Long legacyOrder(int firstQuantity, int secondQuantity) {
         var otherForm = ProductFactoryTest.form(ProductType.MONTHLY, "Gói cũ thứ hai", "300000");
         otherForm.setIncludedUses(6); otherForm.setDurationMonths(2);
         var other = (MonthlyCarePackage) new ProductFactory().create(otherForm);
@@ -552,8 +551,7 @@ class SubscriptionIntegrationTest {
         mvc.perform(post("/subscriptions/{id}/cancel", id).with(user(email).roles("CUSTOMER")).with(csrf())).andExpect(redirectedUrl("/subscriptions"));
         assertThat(read(id).getStateName()).isEqualTo(SubscriptionStatus.CANCELLED);
     }
-    /** Mô phỏng gói cũ thiếu cấu hình, không dùng API mới vốn bắt buộc chọn dịch vụ. */
-    void removeLegacyCoverage() {
+        void removeLegacyCoverage() {
         db(() -> { entityManager.createNativeQuery("delete from monthly_package_services where package_id = :id")
             .setParameter("id", packId).executeUpdate(); return null; });
     }

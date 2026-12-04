@@ -1,6 +1,5 @@
 package com.petcare.domain;
 
-/** Địa chỉ hồ sơ gồm bốn phần; checkout chỉ nhận gợi ý đầy đủ dưới dạng văn bản sẵn có. */
 public record ProfileAddress(String street, String ward, String district, String city) {
     public ProfileAddress {
         street = optional(street);

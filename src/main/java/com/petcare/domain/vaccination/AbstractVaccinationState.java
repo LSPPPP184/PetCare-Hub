@@ -4,7 +4,6 @@ import com.petcare.domain.VaccinationRecord;
 import com.petcare.domain.order.InvalidStateTransitionException;
 import java.time.LocalDate;
 
-/** Mặc định từ chối thay đổi; các State chưa hoàn tất mở lại các thao tác được phép. */
 public abstract class AbstractVaccinationState implements VaccinationState {
     protected InvalidStateTransitionException invalid(String action) {
         return new InvalidStateTransitionException("Không thể " + action + " lịch tiêm ở trạng thái " + getLabel() + ".");

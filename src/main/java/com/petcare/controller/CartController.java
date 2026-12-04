@@ -38,8 +38,7 @@ public class CartController {
         flash.addFlashAttribute("success", "Đã cập nhật số lượng.");
         return "redirect:/cart";
     }
-    /** Trì hoãn báo lỗi form để policy Pet không phụ thuộc vào tham số số lượng. */
-    private int quantityValue(QuantityForm form, BindingResult errors) {
+        private int quantityValue(QuantityForm form, BindingResult errors) {
         if (errors.hasErrors()) throw new com.petcare.domain.purchase.PurchaseException(CommerceExceptionHandler.INVALID_INPUT_MESSAGE);
         return form.getQuantity();
     }

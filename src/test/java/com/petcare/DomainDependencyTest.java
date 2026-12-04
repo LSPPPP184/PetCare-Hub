@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Ngoại lệ cố định từ main ad9df56: giữ kiến trúc cũ, cấm formatter và phụ thuộc mới. */
 class DomainDependencyTest {
     private static final Pattern IMPORT = Pattern.compile(
         "(?m)^\\s*import\\s+(?:static\\s+)?(com\\.petcare\\.(?:config|dto|controller)\\.[\\w.*]+)\\s*;");
